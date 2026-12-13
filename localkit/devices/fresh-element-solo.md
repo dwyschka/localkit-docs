@@ -8,6 +8,12 @@ The Fresh Element Solo runs on an ESP32 chip and supports firmware updates over 
 
 The Petkit Fresh Element Solo is an automatic pet feeder. Localkit exposes its full feature set as Home Assistant entities via MQTT and supports scheduled feeding.
 
+## Installation
+
+Localkit is set up through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. The device then talks to Localkit directly, with no DNS redirect in between.
+
+Localkit's modified firmware is installed afterwards over the air — see [How to Flash Modified Firmware](#how-to-flash-modified-firmware).
+
 ## Supported Features
 
 - ✅ Manual feed trigger

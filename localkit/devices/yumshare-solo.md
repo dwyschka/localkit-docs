@@ -6,7 +6,9 @@ The Petkit Yumshare Solo is an automatic pet feeder with a built-in camera. In a
 
 ## Installation
 
-Localkit is installed through the **Provisioning** entry in the Web UI navigation. Once provisioning has succeeded, you are asked for a script — run the install script from the serial shell (see [Physical Access](#physical-access)), because telnet is not available until it completes:
+Localkit is installed through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. Once provisioning has succeeded, the device's built-in telnetd is running without you touching it, and the wizard offers to run the install script on the device, provided an install step has been configured.
+
+To run it by hand instead, use the device shell over telnet (see [How to connect](#how-to-connect)):
 
 ```shell
 wget -qO- http://tool.localkit.io/scripts/d4h/2.0.0/install | sh
@@ -184,11 +186,13 @@ The feeder supports time-based feeding schedules. Each schedule entry defines a 
 
 ## Physical Access
 
-::: info Soldering required
-Unlike the Gen 2 models, the Yumshare Solo offers no telnet access out of the box. The device must be opened and a serial connection soldered to gain a shell.
+::: info No soldering needed for a first install
+Opening the device and soldering a serial connection **used to be** the only way to get a shell on the Yumshare Solo. With provisioning it no longer is: once a device is provisioned over Bluetooth (see [Installation](#installation)), its heartbeat answer carries the command that starts the built-in `telnetd`, and the install script can be run over the network like on every other model.
+
+Serial access is still the fallback when that does not work — a device that never signs up, firmware too old to answer the heartbeat the way Localkit expects, or a device that was declouded by hand before Localkit knew about it.
 :::
 
-To access the device:
+To access the device over serial:
 
 1. Open the device casing to expose the PCB.
 2. Connect an FTDI adapter to the serial pins.

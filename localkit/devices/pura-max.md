@@ -8,6 +8,12 @@ The Pura Max runs on an ESP32 chip and supports firmware updates over the air (O
 
 The Petkit Pura Max is an automatic self-cleaning litter box. Localkit exposes its full feature set as Home Assistant entities via MQTT.
 
+## Installation
+
+Localkit is set up through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. The device then talks to Localkit directly, with no DNS redirect in between.
+
+Localkit's modified firmware is installed afterwards over the air — see [How to Flash Modified Firmware](#how-to-flash-modified-firmware).
+
 ## Supported Features
 
 - ✅ Auto cleaning cycle

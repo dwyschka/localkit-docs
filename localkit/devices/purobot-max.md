@@ -16,7 +16,7 @@ The PetKit app calls this model the T5 and uses device type `21` for it; the Pur
 
 ## Installation
 
-Localkit is installed through the **Provisioning** entry in the Web UI navigation. The Purobot Max is declouded over telnet, like the other Ingenic/embedded Linux models: once provisioning has succeeded, the device's built-in telnetd is running and you reach the device shell with the credentials from [How to connect](#how-to-connect).
+Localkit is installed through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. The Purobot Max is declouded over telnet, like the other Ingenic/embedded Linux models: put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. Once provisioning has succeeded, the device's built-in telnetd is running without you touching it, and you reach the device shell with the credentials from [How to connect](#how-to-connect). The wizard also offers to run the install script on the device, provided an install step has been configured.
 
 In that shell, run the Localkit install script for the T5. The scripts are published per model from the Localkit tool host as `/scripts/<model>/<version>/install`, where `<model>` is the device's model code — `t7` for the Crystal, `w7h` for the Eversweet Ultra, and so on. The Purobot Max's model code is `t5`. Use the script version the Provisioning console prints; that output is authoritative over any version number written down elsewhere.
 

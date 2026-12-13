@@ -3,7 +3,9 @@
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.
 
 ::: info
-ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) or via serial access (Yumshare Solo).
+ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra, Yumshare Solo).
+
+Every model is set up through **Provisioning** in the Web UI: the device gets its WiFi credentials and this server's address over Bluetooth, and the answer to its heartbeat starts the built-in `telnetd`. **No device has to be opened or soldered for a first install.** See each device page for the install script.
 :::
 
 ## Petkit Pura Max (ESP32)
@@ -96,7 +98,7 @@ Supported:
 ![Petkit Yumshare Solo](./public/yumshare-solo.png)
 
 ::: warning
-No OTA support. To enable local control, you need to open the device and connect via serial.
+No OTA support. To enable local control, provision the device over Bluetooth and run the install script over telnet — the device does not have to be opened or soldered. Serial access remains the fallback if the device cannot be provisioned.
 :::
 
 Automatic pet feeder with a built-in camera, motion detection, and AI-based pet and eating detection.
