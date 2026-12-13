@@ -42,7 +42,7 @@ Services are started and stopped under **System → Services** in the Web UI: th
 
 ## Entity Types
 
-Localkit publishes devices via MQTT autodiscovery using a broad set of Home Assistant entity types — switches, sensors, binary sensors, buttons, numbers, selects, images, and **event** entities, among others. Each device's documentation lists the exact entities it exposes.
+Localkit publishes devices via MQTT autodiscovery using a broad set of Home Assistant entity types — switches, sensors, binary sensors, buttons, numbers, selects, and **event** entities, among others. Each device's documentation lists the exact entities it exposes.
 
 All settable entities (switches, numbers, selects) write their values straight back to the device, so changes made in Home Assistant take effect immediately. A change made on the device page in the Web UI is pushed to the device the same way.
 
