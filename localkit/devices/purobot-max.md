@@ -158,15 +158,17 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 | Name | Technical Name | Options | Default | Description |
 |------|-----------------|---------|---------|-------------|
 | Time Interval Of Each Cleaning | `auto_interval_min` | `0`, `300`, `600`, `900`, `1800`, `2700`, `3600`, `4500`, `5400`, `6300`, `7200` | 0 | Minimum time between cleaning cycles, in seconds |
-| Delayed Cleaning | `still_time` | `0`, `30`, `60`, `120`, `180`, `240`, `300`, `600`, `900`, `1800`, `2700`, `3600` | 0 | Wait time after a visit before cleaning starts, in seconds |
+| Delayed Cleaning | `still_time` | `0`, `30`, `60`, `300`, `600`, `900`, `1200`, `1800`, `2400`, `3000`, `3600` | 0 | Wait time after a visit before cleaning starts, in seconds |
 | Litter Type | `sand_type` | Not set (0), Bentonite / Ore (1), Tofu (2), Mixed (3) | 0 | Adjusts sensor thresholds and cycle behavior |
 | Weight Unit | `unit` | Kilogram (0), Pound (1) | 0 | Weight display unit |
 | Volume | `volume` | `1`–`9` | 7 | Speaker volume |
 | Move Sensitivity | `move_sensitivity` | `0`–`9` | 0 | Sensitivity of motion tracking |
 | Pet Sensitivity | `pet_sensitivity` | `0`–`9` | 0 | Sensitivity of pet detection |
 
-::: warning The interval lists are T5-specific
-The `still_time` and `auto_interval_min` options in the table above are the Purobot Max's own values. The Petkit Purobot Crystal (T7) accepts different sets for the same two settings, so do not carry the Crystal's numbers over. Both lists are in **seconds**, including `auto_interval_min`: the firmware reads that key as seconds even though its name says "min".
+::: warning Only `auto_interval_min` is T5-specific
+`still_time` uses the shared Delayed Cleaning list (`DelayedCleaningOptions::VALUES`), identical to the Pura Max, the Purobot Crystal and the Purobot Ultra. `auto_interval_min` is a different firmware setting and keeps the Purobot Max's own values — do not carry those over to the other litter boxes.
+
+Both lists are in **seconds**, including `auto_interval_min`: the firmware reads that key as seconds even though its name says "min".
 :::
 
 ## Actions in the Web UI
