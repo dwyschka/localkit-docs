@@ -32,7 +32,7 @@
 ### Technical
 
 - The camera stack moved from **go2rtc to raptor**. The device stream is plain RTSP (`rtsp://<ip>:8554/stream0`), localkit remuxes it with ffmpeg to MPEG-TS for playback in the browser, and the go2rtc binary and its config were removed from the device payloads. Pan control goes through raptor's `rptz`.
-- Per-device configuration and entity definitions were split into shared concerns, so the same entity, snapshot, camera-stream, cleaning-option and schedule logic is no longer copied into every device class.
+- Per-device configuration and entity definitions were split into shared concerns, so the same entity, camera-stream, cleaning-option and schedule logic is no longer copied into every device class.
 - Time settings are entered with minute and second pickers in the panel, so the schedule and cleaning delays use the unit the firmware expects.
 
 ## 1.2.0 — August 30, 2026
