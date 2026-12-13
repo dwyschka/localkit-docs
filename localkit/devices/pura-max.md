@@ -94,7 +94,7 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 | Delayed Cleaning | `still_time` | 0, 30, 60, 300, 600, 900, 1200, 1800, 2400, 3000, 3600 | 30 | Wait time after a visit before cleaning starts, in seconds |
 | Stop Time | `stop_time` | 0, 30, 60, 300, 600, 900, 1800, 3600 | 600 | Stop time in seconds; the firmware's meaning is not documented |
 
-`auto_interval_min` and `stop_time` share one value list, `auto_interval_min` is the same list the Crystal and Ultra accept, and `still_time` is the longer delayed-cleaning list those two also use. All three are in seconds. The Crystal and the Ultra default `still_time` to `1200`; the Pura Max's own default is `30`.
+All three lists are in seconds. `auto_interval_min` and `stop_time` share one value list — the same one the Crystal and the Ultra accept for `auto_interval_min` — while `still_time` uses the longer delayed-cleaning list those two also use. The Crystal and the Ultra default `still_time` to `1200`; the Pura Max's own default is `30`, so this device is the exception here.
 
 ## Number Controls
 
