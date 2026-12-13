@@ -8,9 +8,9 @@ The device has no speaker — voice and volume settings exist in the firmware bu
 
 ## Installation
 
-Localkit is installed through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. Once provisioning has succeeded, the device's built-in telnetd is running without you touching it, and the wizard offers to run the install script on the device, provided an install step has been configured.
+Localkit is installed through the **Provisioning** entry in the Web UI navigation — see [Bluetooth Provisioning](../overview/provisioning). The device does **not** need to be opened: provisioning hands it your WiFi credentials and this server's address over Bluetooth, and while it is being set up Localkit answers every heartbeat with a command that starts the device's built-in telnetd. When the run is finished, telnet is up and you reach the device shell with the credentials from [How to connect](#how-to-connect).
 
-To run it by hand instead, use the device shell over telnet (see [How to connect](#how-to-connect)):
+In that shell, run the install script for your model:
 
 ```shell
 wget -qO- http://tool.localkit.io/scripts/t7/2.0.0/install | sh

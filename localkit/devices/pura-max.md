@@ -10,7 +10,9 @@ The Petkit Pura Max is an automatic self-cleaning litter box. Localkit exposes i
 
 ## Installation
 
-Localkit is set up through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. The device then talks to Localkit directly, with no DNS redirect in between.
+This model needs no telnet access and no install script — its firmware is updated over the air (OTA).
+
+Its WiFi credentials and the address of this Localkit server can be handed to it directly with **[Bluetooth Provisioning](../overview/provisioning)**, straight from the panel: no PetKit app, no cloud account and no DNS redirect. After the device has joined, Localkit answers its sign-up and the device appears in the device list.
 
 Localkit's modified firmware is installed afterwards over the air — see [How to Flash Modified Firmware](#how-to-flash-modified-firmware).
 

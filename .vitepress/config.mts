@@ -21,6 +21,7 @@ export default defineConfig({
           { text: 'Installation', link: '/overview/installation' },
           { text: 'DNS', link: '/overview/dns' },
           { text: 'Web UI', link: '/overview/web-ui' },
+          { text: 'Bluetooth Provisioning', link: '/overview/provisioning' },
           { text: 'Media & Object Storage', link: '/overview/media' },
           { text: 'Activity Log', link: '/overview/activity-log' },
           { text: 'FAQ', link: '/overview/faq' },

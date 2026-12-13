@@ -9,6 +9,7 @@
 | DNS Server | [AdGuard Home](https://adguard.com/de/adguard-home/overview.html) / [Pi-hole](https://pi-hole.net/) | Yes |
 | Home Assistant | [home-assistant.io](https://www.home-assistant.io/) | Optional |
 | Generic MQTT Broker | | Optional |
+| Chrome or Edge | [google.com/chrome](https://www.google.com/chrome/) / [microsoft.com/edge](https://www.microsoft.com/edge) | Optional (only for [Bluetooth provisioning](./provisioning)) |
 
 ### Hardware
 
@@ -17,6 +18,8 @@ A soldering iron, FTDI adapter, and terminal are only required for devices that 
 ::: info
 For most devices, no additional hardware is needed beyond your network setup.
 :::
+
+The embedded Linux models (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) are set up with [Bluetooth provisioning](./provisioning) and then reach their shell over telnet — no opening, soldering or FTDI adapter is involved. The **Yumshare Solo** is the exception and is documented [on its page](../devices/yumshare-solo#physical-access).
 
 ### Why does my device need a manipulated firmware?
 

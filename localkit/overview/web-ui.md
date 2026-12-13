@@ -8,21 +8,30 @@ Devices are shown as a **card grid** (without pagination), which refreshes every
 
 - The device type and custom name
 - The working-state badge and error badge (if any)
+- An **unknown device** badge when Localkit has no implementation for the device's type (see [Unsupported Device Types](#unsupported-device-types))
 - An MQTT-connected indicator and any linked Bluetooth device
 - An OTA-available icon when a firmware update is pending
 - For camera devices: a live **camera tile** — a cached still frame grabbed from the device's rtsp stream
 
 Every device action (**Start Feeding**, **Start Cleaning**, **Deep Clean**, **Reboot**, …) is available directly on the card, and the **Activities** button opens the device's [activity timeline](./activity-log).
 
-The device edit page groups common fields into **Device** and **OTA** sections, followed by the device-specific configuration form. The header holds a **Reset Config** action (danger, with confirmation) that resets the device's schedule and settings back to defaults.
+Almost every action only appears while the device is **connected over MQTT** — a command sent to a device that is not listening would wait for a reply forever. The exception is **Reboot (Telnet)**, which is offered while the device is unreachable over MQTT: it uses the device's telnet login and is exactly the recovery path you would reach for when MQTT is the thing that is stuck.
+
+Each card only shows the actions its device supports, so an idle litter box offers *Start Cleaning* while a feeder never does. Actions that are only meaningful in a particular state appear when that state is reached — *Stop Maintenance* while maintenance is running, *Reset Error* while the device reports an error.
+
+The device edit page groups common fields into **Device** and **OTA** sections, followed by the device-specific configuration form. The header holds a **Reset Config** action (danger, with confirmation) that overwrites the device's stored configuration — settings, schedule, everything — with its type's defaults and pushes the reset to the device. It cannot be undone.
 
 ::: info Debug mode
-Each device has a `debug_mode` toggle in its edit form. When enabled, all HTTP requests from that device are logged to a per-device log file — useful for troubleshooting (see [Logs page](#logs-page)).
+Each device has a `debug_mode` toggle in its edit form. When enabled, all HTTP requests from that device and all MQTT messages it publishes are logged to a per-device log file, `storage/logs/device_<serial_number>.log` — useful for troubleshooting (see [Logs page](#logs-page)).
 :::
+
+## Provisioning
+
+The **Provisioning** entry in the top navigation (and the **Provision Device** button on the device list) opens the wizard that sets a factory-fresh device up over Bluetooth — WiFi credentials, server address and timezone, without the PetKit app or a DNS redirect. See [Bluetooth Provisioning](./provisioning) for the details.
 
 ## Pets
 
-Pets are shown as cards with the pet's first photo, species, weight, and gender. Pet photos are uploaded in the edit form with a square crop enforced by the image editor — they double as the reference photos for [pet recognition](./activity-log#pet-recognition-discern).
+Pets are shown as cards with the pet's first photo, species, weight, gender and colour. Pet photos are uploaded in the edit form with a square crop enforced by the image editor and a minimum of 512×512 pixels — they double as the reference photos for [pet recognition](./activity-log#pet-recognition-discern).
 
 ## Dashboard
 
@@ -40,10 +49,25 @@ The **Logs** page (System → Logs) is a viewer over the application logs in `st
 - **Download** a log file
 - **Clear** a file (empties it, the file is kept) or **Delete** it entirely
 
+The per-device debug logs and `localkit_unknown_topics.log` appear in the same dropdown, so a device's traffic can be read without shell access to the container.
+
 ## Media Page
 
 The **Media** page (System → Media) browses the object storage that camera devices upload to — see [Media & Object Storage](./media#media-page) for details.
 
+## Unsupported Device Types
+
+A device whose type Localkit has no implementation for is not rejected. Its sign-up, server info, device info and heartbeat are answered with the parts of the protocol that do not depend on the type, so the device stays on your server instead of going back to the PetKit cloud. It shows up in the device list as **Unknown Device (`<type>`)** with an **unknown device** badge.
+
+What it cannot do is anything device-specific:
+
+- **No actions** — none of the device card's buttons are offered.
+- **No settings and no state parsing** — no configuration is pushed to it, and no MQTT message from it is interpreted.
+- **No OTA** — the OTA section is hidden and the OTA check is not offered, because the firmware repository is indexed by device type.
+- **Its IP address is not reported.** The edit form shows an *Unsupported device* notice and a single **IP Address** field; nothing fills it in, so set it by hand if you need it.
+
+Everything such a device publishes over MQTT is written to `storage/logs/localkit_unknown_topics.log` — the raw material for adding real support for the type. Only its status and error sensors are published to Home Assistant.
+
 ## Feeding Schedules
 
-Feeding schedules are edited in each feeder's device form. Each schedule item defines a time of day and a portion amount; dual-hopper feeders (Yumshare Dual) set an amount **per hopper**. Changes are sent to the device immediately when saved.
+Feeding schedules are edited in each feeder's device form. A schedule is a set of groups; each group picks the **days of the week** and one or more **times**, and each time carries a portion amount. Dual-hopper feeders (Yumshare Dual) set an amount **per hopper** for each entry. Changes are sent to the device immediately when saved.
