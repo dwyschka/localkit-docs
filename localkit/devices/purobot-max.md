@@ -213,7 +213,7 @@ Each period is edited as one or more from/till minute pairs. `distrubMultiRange`
 - **N50/N60 resets are reminders only.** See the warning under [Actions](#actions-buttons).
 - **Scheduled cleaning and deodorizing are enable toggles only.** `fixed_time_clear` and `fixed_time_spray` switch the cloud-managed schedules on and off. The schedule rows themselves are not editable in Localkit, and Localkit answers the device's schedule request with an empty list so an unconfigured schedule cannot start cycles.
 - **Uninterrupted rotation is unverified.** The field (`downpos`) is accepted by the firmware, but the meaning of its values is not documented, and the T5 app hides that row. The toggle is available in the Localkit Web UI only, with no Home Assistant entity.
-- **`stop_time` and `soft_mode` are not modelled.** Both names appear in the firmware's device info and in payloads the app sends, but `ctrl_t5` has no setter for them, so they are neither exposed nor documented as settings.
+- **`stopTime` and `softMode` are not modelled.** Both names appear in the firmware's device info and in payloads the app sends, but `ctrl_t5` has no setter for them, so they are neither exposed nor documented as settings.
 - **No waste bag and no sealing door.** The T5 has no bag/NFC mechanism (`ctrl_t5`'s trash-bag authentication handler is an empty stub), so there is no *Pack Waste Bag* or *Toggle Door* action, unlike the Purobot Ultra (T6).
 - **The selected sound needs the app's sound list.** `selected_sound` accepts a raw sound id; the names are provided by the PetKit app, not by Localkit.
 
