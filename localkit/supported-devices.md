@@ -3,7 +3,7 @@
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.
 
 ::: info
-ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Eversweet Ultra) or via serial access (Yumshare Solo).
+ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Eversweet Ultra) or via serial access (Yumshare Solo).
 :::
 
 ## Petkit Pura Max (ESP32)
@@ -136,6 +136,34 @@ Supported:
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/purobot-crystal)
+
+---
+
+## Petkit Purobot Max (Ingenic / Embedded Linux)
+
+::: warning
+No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
+:::
+
+Self-cleaning litter box with a built-in camera, the N50 purifying-liquid spray module, and the N60 deodorizer cartridge. Distinct from the Purobot Crystal: it has the spray module, and its camera is cloud/P2P based, so there is no live stream and no snapshots.
+
+Supported:
+- ✅ Automatic and manual cleaning cycles, with pause/resume/terminate
+- ✅ Litter dumping, smoothing, recovering, and calibration
+- ✅ Maintenance mode
+- ✅ N50 spray module (auto, deep, scheduled)
+- ✅ N60 cartridge tracking
+- ✅ Light unit (start/stop)
+- ✅ Litter weight, fill level, and usage monitoring
+- ✅ Kitten protection mode
+- ✅ Camera and microphone settings, night vision, timestamp overlay
+- ✅ Motion, pet appearance, and toilet-use detection
+- ✅ pH detection
+- ✅ Speech settings and do-not-disturb periods
+- ✅ Child lock
+- ✅ Bluetooth Proxy
+
+[Full documentation →](./devices/purobot-max)
 
 ---
 

@@ -45,6 +45,7 @@ export default defineConfig({
           { text: 'Petkit Yumshare Dual (Gen 2)', link: '/devices/yumshare-dual2' },
           { text: 'Petkit Yumshare Solo (Gen 1)', link: '/devices/yumshare-solo' },
           { text: 'Petkit Purobot Crystal', link: '/devices/purobot-crystal' },
+          { text: 'Petkit Purobot Max', link: '/devices/purobot-max' },
           { text: 'Petkit Eversweet Ultra', link: '/devices/eversweet-ultra' },
         ]
       },
