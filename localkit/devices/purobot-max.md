@@ -187,7 +187,7 @@ Besides the four buttons above, the device page offers the T5's own work modes. 
 | Stop Lightning | 7 | The light is on |
 | Pause / Continue / Terminate | running work mode | A cycle or maintenance is running |
 
-Pause, continue, and terminate echo the code of the cycle that is currently running, which is how `ctrl_t5` expects them. *Calibrate Litter* asks for confirmation before it starts the litter-weight calibration. *Reset State* clears the stored work mode and light state if a cycle got stuck, and *Reset Error* clears the error sensor when there is one — both are available to every device.
+Pause, continue, and terminate echo the code of the cycle that is currently running, which is how `ctrl_t5` expects them. *Calibrate Litter* asks for confirmation before it starts the litter-weight calibration. *Reset State* clears the stored work mode and light state if a cycle got stuck; *Reset Error* clears the error sensor whenever there is one to clear.
 
 ## Settings without Home Assistant entities
 
