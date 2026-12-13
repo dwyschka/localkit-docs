@@ -25,6 +25,10 @@
 - OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
 - Camera previews are grabbed straight from the device's RTSP stream.
 
+### Removed / Breaking changes
+
+- The **snapshot capture** was removed from every camera device. The `last_snapshot` **Image** entity is gone from the Purobot Crystal and the Yumshare Solo, the two devices that published it; Eversweet Ultra, Yumshare Dual and Purobot Ultra never published one. The cause was that the capture had no trigger left: the action existed in the device definition but no panel button or Home Assistant entity reached it, so the image could never be filled. **If you have `image.<device>_last_snapshot` in Home Assistant, delete the orphaned entity** — it will not come back. The RTSP live stream, camera thumbnails and the **Stream URL** sensor are unaffected.
+
 ### Technical
 
 - The camera stack moved from **go2rtc to raptor**. The device stream is plain RTSP (`rtsp://<ip>:8554/stream0`), localkit remuxes it with ffmpeg to MPEG-TS for playback in the browser, and the go2rtc binary and its config were removed from the device payloads. Pan control goes through raptor's `rptz`.

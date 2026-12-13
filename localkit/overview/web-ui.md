@@ -12,7 +12,7 @@ Devices are shown as a **card grid** (without pagination), which refreshes every
 - An OTA-available icon when a firmware update is pending
 - For camera devices: a live **camera tile** — a cached still frame grabbed from the device's rtsp stream
 
-Every device action (**Start Feeding**, **Start Cleaning**, **Take Snapshot**, **Deep Clean**, **Reboot**, …) is available directly on the card, and the **Activities** button opens the device's [activity timeline](./activity-log).
+Every device action (**Start Feeding**, **Start Cleaning**, **Deep Clean**, **Reboot**, …) is available directly on the card, and the **Activities** button opens the device's [activity timeline](./activity-log).
 
 The device edit page groups common fields into **Device** and **OTA** sections, followed by the device-specific configuration form. The header holds a **Reset Config** action (danger, with confirmation) that resets the device's schedule and settings back to defaults.
 
