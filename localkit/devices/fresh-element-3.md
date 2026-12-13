@@ -16,19 +16,22 @@ The Petkit Fresh Element 3 is an automatic pet feeder. Localkit exposes its full
 
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
-- ✅ Food level warning
-- ✅ Desiccant tracking
+- ✅ Food level warning (reported through the `error` sensor as `food_empty`)
+- ✅ Desiccant tracking and reset
 - ✅ Child lock
-- ✅ Feed sound prompt
+- ✅ Indicator light
+- ✅ Voice prompts, volume, and do-not-disturb
+- ✅ Surplus food control
 - ✅ Bluetooth Proxy
 
 ## Actions (Buttons)
 
 These appear as **Button** entities in Home Assistant.
 
-| Name | Description |
-|------|-------------|
-| Feed | Dispenses one portion of food immediately |
+| Name | Technical Name | Description |
+|------|----------------|-------------|
+| Feed | `action_feed` | Dispenses one portion of food immediately |
+| Reset Desiccant | `action_reset_desiccant` | Restarts the desiccant countdown from today |
 
 ## Sensors (Read-only)
 
@@ -37,8 +40,13 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Name | Technical Name | Unit | Description |
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
-| Error | `error` | — | Active error: `food_empty`, `door_closed`, or `null` |
+| Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` when there is none |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
+| Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
+| Num Limit | `num_limit` | — | Firmware limit on the stored number of events |
+| Selected Sound | `selected_sound` | — | Raw sound id chosen for voice prompts, `-1` when none |
+
+`num_limit` and `selected_sound` are reported metadata; neither can be written over MQTT.
 
 ## Switches
 
@@ -46,18 +54,21 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Default | Description |
 |------|---------------|---------|-------------|
-| Refill Alarm | `food_warn` | On | Sends a notification when the food hopper is running low |
-| Food Dispense Prompt Tone | `feed_sound` | Off | Plays a sound when food is dispensed |
-| Indicator Light | `light_mode` | Off | Turns the status LED on or off |
-| Child Lock | `manual_lock` | Off | Locks the physical buttons on the device |
+| Indicator Light | `light_mode` | On | Turns the status LED on or off |
+| Child lock | `manual_lock` | Off | Locks the physical buttons on the device |
+| Voice for Food Dispensing | `sound_enable` | Off | Plays a voice prompt when food is dispensed |
+| Voice Prompt | `system_sound_enable` | On | Enables system voice guidance and status announcements |
+| Surplus Control | `surplus_control` | On | Enables the leftover food check |
+| Do Not Disturb | `disturb_mode` | Off | Suppresses sounds during the quiet period |
 
 ## Select Controls
 
 These appear as **Select** entities in Home Assistant under the `config` category.
 
-| Name | Technical Name | Options | Description |
-|------|---------------|---------|-------------|
-| Amount | `amount` | 10, 15, 20, 25, 30, 35, 40, 45, 50 | Portion size per dispense in grams |
+| Name | Technical Name | Options | Default | Description |
+|------|---------------|---------|---------|-------------|
+| Amount | `amount` | 10, 15, 20, 25, 30, 35, 40, 45, 50 | 10 | Portion size per dispense in grams |
+| Language | `language` | `en_US`, `zh_CN` | `en_US` | Voice prompt language |
 
 ## Number Controls
 
@@ -66,6 +77,12 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 | Name | Technical Name | Range | Step | Default | Description |
 |------|---------------|-------|------|---------|-------------|
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days. Used to calculate the next change reminder. |
+| Surplus | `surplus` | 0–100 | 10 | 60 | Threshold of leftover food before a surplus is reported |
+| Volume | `volume` | 0–9 | 1 | 4 | Speaker volume for voice prompts and dispense sounds |
+
+## Activity Events
+
+Feeding and errors are published as one **Event** entity per device — `history_event`, shown as *Activity* — with an `event_type` attribute rather than as binary sensors. Feeders fire `dispense` (with `source` and `success` attributes) and `error_start` / `error_over`. See [Activity Events](../overview/homeassistant#activity-events).
 
 ## How to Flash Modified Firmware
 

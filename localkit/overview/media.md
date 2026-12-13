@@ -81,6 +81,22 @@ If remuxing fails, the original `.ts` is kept and can be retried later.
 
 Camera devices each run their own rtsp server. Localkit grabs a still frame, converts it with ffmpeg, and shows it as a **camera tile** on the device cards in the Web UI. Thumbnails are cached briefly (`CAMERA_THUMBNAIL_TTL`, default 10 s) so the device list stays fast. The live stream is available in the device's edit view under Media.
 
+## Camera Configuration
+
+Camera handling is configured through `config/camera.php`; `.env.example` lists the same values, commented out.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CAMERA_RTSP_PORT` | `8554` | RTSP port on the device |
+| `CAMERA_RTSP_PATH` | `stream0` | RTSP path |
+| `CAMERA_RTSP_TRANSPORT` | `tcp` | RTSP transport. UDP drops packets on busy WiFi, and the corrupt frames that causes are worse than the extra latency |
+| `CAMERA_THUMBNAIL_TTL` | `10` | Seconds a generated thumbnail is cached |
+| `CAMERA_THUMBNAIL_TIMEOUT` | `10` | ffmpeg timeout, in seconds, for one thumbnail |
+| `CAMERA_LIVE_AUDIO` | `true` | Re-encode the device's G.711/PCM audio to AAC, which the browser can decode |
+| `CAMERA_LIVE_MAX_DURATION` | `3600` | Hard cap, in seconds, on one live viewer |
+
+The device serves one stream, so the URL is always `rtsp://<device-ip>:<CAMERA_RTSP_PORT>/<CAMERA_RTSP_PATH>`. Pan control has its own settings; see the Purobot Ultra (T6) page.
+
 ## Media Page
 
 The **Media** page in the Web UI (System → Media) is a file browser over the object storage disk:

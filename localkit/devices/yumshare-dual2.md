@@ -43,6 +43,7 @@ These appear as **Button** entities in Home Assistant.
 | Name | Technical Name | Description |
 |------|-----------------|-------------|
 | Feed | `action_feed` | Dispenses the configured amounts from both hoppers immediately |
+| Reset Desiccant | `action_reset_desiccant` | Restarts the desiccant countdown from today |
 
 ## Sensors (Read-only)
 
@@ -57,7 +58,10 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
 | Surplus Food Control | `surplus_control` | — | Surplus food control state |
+| Surplus Food Standard | `surplus_standard` | — | Leftover food standard reported by the firmware |
 | Schedule Change Time | `c_time` | — | Last time the feeding schedule was changed |
+| Logo CN | `logo_cn` | — | Firmware logo flag |
+| Stream URL | `stream_url` | — | The device's RTSP URL (see [Camera Stream](#camera-stream)) |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
 
 ## Switches
@@ -66,22 +70,23 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Default | Description |
 |------|---------------|---------|-------------|
-| Refill Alarm | `food_warn` | On | Sends a notification when a hopper is running low |
+| Refill Alarm | `food_warn` | Off | Sends a notification when a hopper is running low |
 | Child Lock | `manual_lock` | Off | Locks the physical buttons on the device |
-| Indicator Light | `light_mode` | Off | Turns the status LED on or off |
+| Indicator Light | `light_mode` | On | Turns the status LED on or off |
 | Camera Switch | `camera` | On | Enables or disables the camera module |
 | Microphone | `microphone` | On | Enables or disables the built-in microphone |
-| Night Vision | `night` | Off | Switches the camera to infrared night vision mode |
-| Timestamp Display | `timeDisplay` | Off | Overlays the current time on the camera image |
-| Move Detection | `move_detection` | On | Enables motion-triggered detection and alerts |
+| Night Vision | `night` | On | Switches the camera to infrared night vision mode |
+| Timestamp Display | `timeDisplay` | On | Overlays the current time on the camera image |
+| Move Detection | `move_detection` | Off | Enables motion-triggered detection and alerts |
 | Pet Visit Detection | `pet_detection` | On | Enables AI-based pet recognition |
 | Pet Eat Detection | `eat_detection` | On | Enables detection of eating behavior |
 | Do Not Disturb | `tone_mode` | Off | Suppresses sounds during the quiet period |
-| Voice for Food Dispensing | `sound_enable` | On | Plays a voice prompt when food is dispensed |
+| Voice for Food Dispensing | `sound_enable` | Off | Plays a voice prompt when food is dispensed |
 | Voice Prompt | `system_sound_enable` | On | Enables system voice guidance and status announcements |
 | Feed Completion Sound | `feed_sound` | On | Plays a sound when a feeding finishes |
-| Pet Tracking | `smart_frame` | Off | Automatically frames and follows the pet in the camera view |
-| Feeding Photo | `feed_picture` | Off | Captures a photo when food is dispensed |
+| Pet Tracking | `smart_frame` | On | Automatically frames and follows the pet in the camera view |
+| Feeding Photo | `feed_picture` | On | Captures a photo when food is dispensed |
+| Share Open | `share_open` | Off | Firmware share flag |
 
 ## Number Controls
 
@@ -91,15 +96,24 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 |------|---------------|-------|------|---------|-------------|
 | Feed Amount Hopper 1 | `amount1` | 0–50 | 1 | 1 | Portion size per dispense from hopper 1 |
 | Feed Amount Hopper 2 | `amount2` | 0–50 | 1 | 1 | Portion size per dispense from hopper 2 |
-| Hopper 1 Calibration Factor | `factor1` | 1–100 | 1 | — | Calibrates the dispensed amount of hopper 1 |
-| Hopper 2 Calibration Factor | `factor2` | 1–100 | 1 | — | Calibrates the dispensed amount of hopper 2 |
+| Hopper 1 Calibration Factor | `factor1` | 0–100 | 1 | 1 | Calibrates the dispensed amount of hopper 1 (0 is allowed) |
+| Hopper 2 Calibration Factor | `factor2` | 0–100 | 1 | 1 | Calibrates the dispensed amount of hopper 2 (0 is allowed) |
 | Move Sensitivity | `move_sensitivity` | 1–9 | 1 | 1 | Sensitivity of the motion detection |
 | Pet Visit Sensitivity | `pet_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the pet recognition AI |
 | Pet Eat Sensitivity | `eat_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the eating detection AI |
-| Detection Interval | `detect_interval` | 0–300 | 1 | — | Minimum seconds between detections |
-| Volume | `volume` | 0–9 | 1 | 4 | Speaker volume for voice prompts |
-| Surplus Food Standard | `surplus_standard` | 0–100 | 1 | — | Threshold for leftover food detection |
+| Detection Interval | `detect_interval` | 0–300 | 1 | 0 | Minimum seconds between detections |
+| Volume | `volume` | 0–9 | 1 | 3 | Speaker volume for voice prompts |
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days |
+
+## Camera Stream
+
+The camera feed can be pulled directly as an **RTSP** stream:
+
+```text
+rtsp://<device-ip>:8554/stream0
+```
+
+The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases.
 
 ## Feeding Schedules
 

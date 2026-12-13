@@ -42,10 +42,10 @@ Once the script has finished, the feeder restarts and telnet is enabled. You can
 
 These appear as **Button** entities in Home Assistant.
 
-| Name | Description |
-|------|-------------|
-| Feed | Dispenses one portion of food immediately |
-| Take Snapshot | Captures a photo from the built-in camera |
+| Name | Technical Name | Description |
+|------|----------------|-------------|
+| Feed | `action_feed` | Dispenses one portion of food immediately |
+| Reset Desiccant | `action_reset_desiccant` | Restarts the desiccant countdown from today |
 
 ## Sensors (Read-only)
 
@@ -58,19 +58,32 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | IP Address | `ip_address` | — | The device's local IP address |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
+| Calibration Factor | `factor` | — | Device-side calibration factor the dispensed amount is divided by |
+| Detection Interval | `detect_interval` | s | Minimum seconds between detections |
+| Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
+| Num Limit | `num_limit` | — | Firmware limit on the stored number of events |
+| Selected Sound | `selected_sound` | — | Raw sound id chosen for voice prompts, `-1` when none |
+| Service Status | `service_status` | — | Service status reported by the firmware |
+| Stream URL | `stream_url` | — | The device's RTSP URL (see [Camera Stream](#camera-stream)) |
+| Surplus Food Control | `surplus_control` | — | Threshold before leftover food is reported |
+| Surplus Food Standard | `surplus_standard` | — | Leftover food standard reported by the firmware |
+| Type Code | `type_code` | — | Device type code reported by the firmware |
+
+`factor`, `num_limit`, `selected_sound`, `surplus_control`, `surplus_standard`, `type_code`, `service_status` and `hertz` are reported metadata; none of them can be written over MQTT.
 
 ## Binary Sensors (Read-only)
 
-These appear as **Binary Sensor** entities in Home Assistant under the `diagnostic` category.
+These appear as **Binary Sensor** entities in Home Assistant.
 
-| Name | Technical Name | Device Class | Description |
-|------|---------------|-------------|-------------|
-| Move Detected | `move_detected` | motion | `true` when movement is detected in front of the feeder |
-| Pet Detected | `pet_detected` | motion | `true` when the camera identifies a pet |
-| Eat Detected | `eat_detected` | — | `true` when the camera detects eating behavior |
-| Door | `door` | — | `true` when the food tray door is open |
-| Infrared | `infrared` | — | `true` when the infrared night vision is active |
+| Name | Technical Name | Category | Description |
+|------|----------------|----------|-------------|
+| Cloud Upload | `upload` | diagnostic | `on` while the device is allowed to upload recordings to the cloud |
+| Feeding Photo | `feed_picture` | diagnostic | `on` when a photo is taken for each feeding |
+| Auto Upgrade | `auto_upgrade` | diagnostic | `on` when the firmware may update itself automatically |
+| Infrared | `infrared` | — | `on` while the infrared night vision is active |
+
+`upload`, `feed_picture` and `auto_upgrade` are reported by the device and cannot be written over MQTT.
 
 ## Snapshot
 
@@ -80,15 +93,17 @@ The most recent snapshot taken appears as an **Image** entity in Home Assistant.
 |------|---------------|-------------|
 | Snapshot | `last_snapshot` | The latest image captured from the camera |
 
+The capture itself is triggered with the **Take Snapshot** device action in the Localkit Web UI; the resulting image is what this entity publishes.
+
 ## Camera Stream
 
-The camera feed can also be pulled directly as an **RTSP** stream:
+The camera feed can be pulled directly as an **RTSP** stream:
 
 ```text
 rtsp://<device-ip>:8554/stream0
 ```
 
-Replace `<device-ip>` with the device's local IP address. The stream can be used in any RTSP-capable client — for example go2rtc or VLC — or added to a Home Assistant dashboard as described in [Camera Streams](../overview/homeassistant#camera-streams).
+The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases. The stream can be used in any RTSP-capable client — for example go2rtc or VLC — or added to a Home Assistant dashboard as described in [Camera Streams](../overview/homeassistant#camera-streams).
 
 ## Switches
 
@@ -96,26 +111,31 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Default | Description |
 |------|---------------|---------|-------------|
-| Refill Alarm | `food_warn` | On | Sends a notification when the food hopper is running low |
+| Refill Alarm | `food_warn` | Off | Sends a notification when the food hopper is running low |
 | Child Lock | `manual_lock` | Off | Locks the physical buttons on the device |
-| Camera | `camera` | On | Enables or disables the camera module |
+| Indicator Light | `light_mode` | Off | Turns the status LED on or off |
+| Multi Config | `multi_config` | On | Firmware multi-config flag |
+| Share Open | `share_open` | Off | Firmware share flag |
+| Camera Switch | `camera` | On | Enables or disables the camera module |
 | Microphone | `microphone` | On | Enables or disables the built-in microphone |
-| Night Vision | `night` | Off | Switches the camera to infrared night vision mode |
-| Timestamp Display | `time_display` | Off | Overlays the current time on the camera image |
-| Move Detection | `move_detection` | On | Enables motion-triggered detection and alerts |
+| Night Vision | `night` | On | Switches the camera to infrared night vision mode |
+| Timestamp Display | `time_display` | On | Overlays the current time on the camera image |
+| YUMSHARE Video/Photo Upload | `eat_video` | Off | Uploads the video/photo of a feeding to the cloud |
+| Move Detection | `move_detection` | On | Enables motion-triggered detection |
 | Pet Visit Detection | `pet_detection` | On | Enables AI-based pet recognition |
 | Pet Eat Detection | `eat_detection` | On | Enables detection of eating behavior |
-| Voice for Food Dispensing | `sound_enable` | On | Plays a voice prompt when food is dispensed |
-| Voice Prompt | `system_sound_enable` | On | Enables system voice guidance and status announcements |
-| Pet Tracking | `smart_frame` | Off | Automatically frames and follows the pet in the camera view |
+| Do Not Disturb | `tone_mode` | Off | Suppresses sounds during the quiet period |
+| Voice for Food Dispensing | `sound_enable` | Off | Plays a voice prompt when food is dispensed |
+| Voice Prompt | `system_sound_enable` | Off | Enables system voice guidance and status announcements |
+| Pet Tracking | `smart_frame` | On | Highlights the pet in the camera view |
 
 ## Select Controls
 
 These appear as **Select** entities in Home Assistant under the `config` category.
 
-| Name | Technical Name | Options | Description |
-|------|---------------|---------|-------------|
-| Feed Amount | `amount` | 10, 15, 20, 25, 30, 35, 40, 45, 50 | Portion size per dispense in grams |
+| Name | Technical Name | Options | Default | Description |
+|------|---------------|---------|---------|-------------|
+| Feed Amount | `amount` | 10, 15, 20, 25, 30, 35, 40, 45, 50 | 10 | Portion size per dispense in grams |
 
 ## Number Controls
 
@@ -129,9 +149,38 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 | Pet Eat Sensitivity | `eat_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the eating detection AI |
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days. Used to calculate the next change reminder. |
 
+## Activity Events
+
+Movement, pet visits, eating and feeding are **not** binary sensors. Localkit publishes one **Event** entity per device — `history_event`, shown as *Activity* — and fires it with an `event_type` attribute. That is the entity to use in an automation trigger:
+
+| Event type | Fires when |
+|------------|------------|
+| `eat_start` | A pet started eating from the bowl |
+| `eat_over` | A pet stopped eating |
+| `detect` | A pet was detected by the camera |
+| `dispense` | Food was dispensed, whether manually or by a schedule. Extra attributes: `source` (`manual` / `remote` / `schedule`), `success`, `real_amount` |
+| `error_start` / `error_over` | A device error started or cleared; the `error` attribute carries the code |
+
+```yaml
+automation:
+  - alias: "Cat started eating"
+    trigger:
+      - trigger: state
+        entity_id: event.yumshare_solo_activity
+    condition:
+      - condition: template
+        value_template: "{{ trigger.to_state.attributes.event_type == 'eat_start' }}"
+    action:
+      - action: notify.mobile_app_phone
+        data:
+          message: "The cat is eating."
+```
+
+See [Activity Events](../overview/homeassistant#activity-events) for the shared event types and the [Activity Log](../overview/activity-log) for the recorded history.
+
 ## Feeding Schedules
 
-The feeder supports time-based feeding schedules. Each schedule entry defines a time of day and a portion amount. Schedules are stored in dedicated schedule tables and processed by Localkit to trigger feed actions at the configured times.
+The feeder supports time-based feeding schedules. Each schedule entry defines a time of day and a portion amount. Schedules are stored in dedicated schedule tables and processed by Localkit to trigger feed actions at the configured times. Every dispense — manual, from the app, or from the device's own schedule — is reported as a `dispense` activity event.
 
 ## Physical Access
 

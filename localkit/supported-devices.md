@@ -181,7 +181,7 @@ Supported:
 - ✅ Automatic drain & refill / drain & flush cycles
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
-- ✅ Camera, snapshots, and live stream
+- ✅ Camera and live stream; snapshots are taken with the panel's **Take Snapshot** action and are not published to Home Assistant
 - ✅ Pet appearance and drinking detection with pet recognition (discern)
 - ✅ Water tank monitoring with alerts
 - ✅ Bluetooth Proxy

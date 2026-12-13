@@ -46,6 +46,7 @@ Every device activity — feeding, drinking, pet detection, cleaning cycles, err
 | `detect` | A pet was detected by a camera |
 | `in_use_start` / `in_use_over` | A pet entered / left a litter box |
 | `cleaning` | A litter box cleaning cycle started |
+| `dispense` | Food was dispensed by a feeder. Extra attributes: `source` (`manual`, `remote` or `schedule`), `success`, `real_amount` |
 | `maintenance` | A maintenance cycle ran |
 | `error_start` / `error_over` | A device error started / cleared |
 
@@ -74,48 +75,42 @@ Activities are also recorded in Localkit's [Activity Log](./activity-log), with 
 
 Localkit camera streams can be viewed in a Home Assistant dashboard and exposed as a virtual **Media Player** for audio or TTS playback on devices that support camera two-way audio.
 
-This setup uses the [WebRTC integration](https://github.com/AlexxIT/WebRTC) and [add-on](https://github.com/AlexxIT/hassio-addons), which provide the Home Assistant WebRTC camera card, `webrtc` media player platform, and go2rtc stream configuration.
+This setup uses the third-party [WebRTC integration](https://github.com/AlexxIT/WebRTC) and [add-on](https://github.com/AlexxIT/hassio-addons), which provide the Home Assistant WebRTC camera card and the `webrtc` media player platform. That add-on brings its own go2rtc — Localkit does not ship or configure go2rtc.
+
+Every camera device exposes a plain RTSP stream on its local IP:
+
+```text
+rtsp://<device-ip>:8554/stream0
+```
+
+The port and path come from `config/camera.php` (`CAMERA_RTSP_PORT`, `CAMERA_RTSP_PATH`) and the URL is derived from the device's IP. Each camera device publishes it as the `stream_url` diagnostic sensor, so read the address from there instead of hard-coding it. Localkit's own panel plays the same stream as MPEG-TS; there is no WebRTC and no stream index to query.
 
 ### Requirements
 
 - WebRTC [integration](https://github.com/AlexxIT/WebRTC) and [add-on](https://github.com/AlexxIT/hassio-addons)
 - A Localkit device with an RTSP stream and two-way audio support
 
-### Configure go2rtc
-
-Add the device stream to `go2rtc.yaml` in your Home Assistant configuration folder.
-
-Example:
-
-```yaml
-streams:
-  cat_feeder:
-    - rtsp://10.0.0.190:8554/stream0#backchannel=1
-    - ffmpeg:cat_feeder#audio=opus
-```
-
-Replace `10.0.0.190` with the IP address of your Localkit device.
-
 ### View the Stream
 
-Use the WebRTC camera card to view the stream in a Home Assistant dashboard.
-
-Example:
+Use the WebRTC camera card to view the stream in a Home Assistant dashboard. The card accepts the RTSP URL directly, and the add-on's go2rtc proxies it:
 
 ```yaml
 - type: custom:webrtc-camera
-  streams:
-    - url: cat_feeder
-      name: Watch
-      mode: webrtc
-      media: video,audio,microphone
-  
-  # Optional: Use visibility to hide when the camera is off 
+  url: rtsp://10.0.0.190:8554/stream0#backchannel=1
+  name: Watch
+  mode: webrtc
+  media: video,audio,microphone
+
+  # Optional: Use visibility to hide when the camera is off
   visibility:
     - condition: state
       entity: switch.cat_feeder_camera_switch
       state: 'on'
 ```
+
+Replace `10.0.0.190` with the IP address of your Localkit device, or use the value of its `stream_url` sensor. The `#backchannel=1` fragment enables two-way audio.
+
+If you prefer a named stream, add the URL to your WebRTC add-on's own stream list and reference that name from the card instead — that list belongs to the add-on, not to Localkit.
 
 ### Create a Media Player
 
@@ -133,10 +128,12 @@ Example:
 media_player:
   - platform: webrtc   # Required
     name: Cat Feeder   # Any name you chose
-    stream: cat_feeder # Must match the stream name from `go2rtc.yaml`
+    stream: cat_feeder # Name of the stream in your WebRTC add-on's stream list
     audio: pcma        # Highest quality that YumShare Dual Supports
 ```
 
-After changing `configuration.yaml` or `go2rtc.yaml`, restart Home Assistant or reload the affected configuration.
+The `stream` name must match a stream you defined in the WebRTC add-on — either the RTSP URL itself or a name you gave it there.
+
+After changing `configuration.yaml` or your WebRTC add-on's stream list, restart Home Assistant or reload the affected configuration.
 
 Source: [WebRTC streaming to cameras and virtual media players](https://github.com/AlexxIT/WebRTC#stream-to-camera)
