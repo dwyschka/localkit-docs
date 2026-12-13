@@ -3,7 +3,7 @@
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.
 
 ::: info
-ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Eversweet Ultra) or via serial access (Yumshare Solo).
+ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) or via serial access (Yumshare Solo).
 :::
 
 ## Petkit Pura Max (ESP32)
@@ -164,6 +164,33 @@ Supported:
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/purobot-max)
+
+---
+
+## Petkit Purobot Ultra (Ingenic / Embedded Linux)
+
+::: warning
+No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
+:::
+
+Self-cleaning litter box with a built-in camera, a **waste-packaging unit** with NFC bag authentication, a **sealing door**, and a **pan motor**. Derived from the Purobot Crystal and using the same protocol, but it has no N60 cartridge, no liner, and no spray unit — it packages the waste and seals the door instead.
+
+Supported:
+- ✅ Automatic and manual cleaning cycles, with pause/resume/terminate
+- ✅ Litter leveling and recovering (pan motor back to its parked position)
+- ✅ Waste-packaging unit (pack a bag, with NFC bag authentication)
+- ✅ Sealing door toggle
+- ✅ Lightning (UV) light unit (start/stop)
+- ✅ Desiccant tracking
+- ✅ Camera: live RTSP stream, snapshots, and pan control
+- ✅ Camera and microphone settings, night vision, timestamp overlay
+- ✅ Motion, pet appearance, wander, and toilet-use detection
+- ✅ pH detection and loose stool mode
+- ✅ Speech settings and do-not-disturb periods
+- ✅ Child lock and home mode overrides
+- ✅ Bluetooth Proxy
+
+[Full documentation →](./devices/purobot-ultra)
 
 ---
 
