@@ -27,7 +27,7 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ Automatic drain & refill and drain & flush cycles
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
-- ✅ Camera control (enable/disable) and live stream as Home Assistant entities; a still snapshot is captured with the **Take Snapshot** device action and shown in the device's panel preview, but it is **not** published to Home Assistant (there is no `last_snapshot` entity)
+- ✅ Camera control (enable/disable) and live stream as Home Assistant entities
 - ✅ Pet appearance detection with pet recognition (discern)
 - ✅ Drinking detection (start/over)
 - ✅ Clean/waste water tank monitoring with alerts
