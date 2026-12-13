@@ -27,7 +27,7 @@
 
 ### Removed / Breaking changes
 
-- The **snapshot capture** was removed from every camera device. The `last_snapshot` **Image** entity is gone from the Purobot Crystal and the Yumshare Solo, the two devices that published it; Eversweet Ultra, Yumshare Dual and Purobot Ultra never published one. The cause was that the capture had no trigger left: the action existed in the device definition but no panel button or Home Assistant entity reached it, so the image could never be filled. **If you have `image.<device>_last_snapshot` in Home Assistant, delete the orphaned entity** — it will not come back. The RTSP live stream, camera thumbnails and the **Stream URL** sensor are unaffected.
+- The **snapshot capture** was removed from every camera device. The `last_snapshot` **Image** entity is gone from the **Purobot Crystal, Purobot Ultra and Yumshare Solo** — the three devices that published it; Eversweet Ultra and Yumshare Dual never did. The cause was that the capture had no trigger left: the action existed in the device definition but no panel button or Home Assistant entity reached it, so the image could never be filled. **If you have `image.<device>_last_snapshot` in Home Assistant, delete the orphaned entity** — it will not come back. The RTSP live stream, camera thumbnails and the **Stream URL** sensor are unaffected.
 
 ### Technical
 
