@@ -26,7 +26,6 @@ Once the script has finished, the feeder restarts and telnet is enabled. You can
 - ✅ Feeding schedules
 - ✅ Camera control (enable/disable)
 - ✅ Live stream (RTSP)
-- ✅ Snapshot capture
 - ✅ Motion detection
 - ✅ Pet visit detection
 - ✅ Eating detection
@@ -84,16 +83,6 @@ These appear as **Binary Sensor** entities in Home Assistant.
 | Infrared | `infrared` | — | `on` while the infrared night vision is active |
 
 `upload`, `feed_picture` and `auto_upgrade` are reported by the device and cannot be written over MQTT.
-
-## Snapshot
-
-The most recent snapshot taken appears as an **Image** entity in Home Assistant.
-
-| Name | Technical Name | Description |
-|------|---------------|-------------|
-| Snapshot | `last_snapshot` | The latest image captured from the camera |
-
-The capture itself is triggered with the **Take Snapshot** device action in the Localkit Web UI; the resulting image is what this entity publishes.
 
 ## Camera Stream
 

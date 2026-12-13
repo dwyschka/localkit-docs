@@ -24,6 +24,10 @@
 - Daily automatic cleanup of old activity entries and media, with configurable retention (`LOCALKIT_ACTIVITY_RETENTION_DAYS`, `LOCALKIT_MEDIA_RETENTION_DAYS`)
 - Docker: bundled Garage S3 storage service in `docker-compose.yml`
 
+### Removed / Breaking changes
+
+- The **snapshot capture** was removed from every camera device. The `last_snapshot` **Image** entity is gone from the Purobot Crystal and the Yumshare Solo, the two devices that published it; Eversweet Ultra, Yumshare Dual and Purobot Ultra never published one. The cause was that the capture had no trigger left: the action existed in the device definition but no panel button or Home Assistant entity reached it, so the image could never be filled. **If you have `image.<device>_last_snapshot` in Home Assistant, delete the orphaned entity** — it will not come back. The RTSP live stream, camera thumbnails and the **Stream URL** sensor are unaffected.
+
 ### Technical
 
 - Upgraded to Laravel 13 and Filament 5

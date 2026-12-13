@@ -32,7 +32,7 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ Kitten protection mode
 - ✅ Delayed cleaning and cleaning interval configuration
 - ✅ Camera control (enable/disable)
-- ✅ Snapshots and pet visit detection
+- ✅ Pet visit detection
 - ✅ Health monitoring (urine pH detection, occult blood detection, loose stool recognition)
 - ✅ Toilet video recording
 - ✅ Bluetooth Proxy
@@ -80,16 +80,6 @@ These appear as **Binary Sensor** entities in Home Assistant under the `diagnost
 | Share Open | `share_open` | — | Firmware share flag |
 | Multi Config | `multi_config` | — | Firmware multi-config flag |
 | Auto Upgrade | `auto_upgrade` | — | Firmware auto-upgrade flag |
-
-## Snapshot
-
-The most recent snapshot appears as an **Image** entity in Home Assistant.
-
-| Name | Technical Name | Description |
-|------|-----------------|-------------|
-| Snapshot | `last_snapshot` | The latest image captured from the camera |
-
-The capture itself is triggered with the **Take Snapshot** device action in the Localkit Web UI; the resulting image is what this entity publishes.
 
 ## Switches
 

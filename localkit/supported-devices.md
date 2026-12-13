@@ -105,7 +105,6 @@ Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
 - ✅ Camera, microphone, night vision
-- ✅ Snapshot capture
 - ✅ Motion, pet visit, and eating detection
 - ✅ Adjustable detection sensitivity
 - ✅ Volume control
@@ -131,7 +130,7 @@ Supported:
 - ✅ Litter leveling
 - ✅ N60 deodorant crystal and cardboard tray tracking
 - ✅ Kitten protection mode
-- ✅ Camera, snapshots, and pet visit detection
+- ✅ Camera and pet visit detection
 - ✅ Health monitoring (urine pH, occult blood, loose stool recognition)
 - ✅ Bluetooth Proxy
 
@@ -182,7 +181,7 @@ Supported:
 - ✅ Sealing door toggle
 - ✅ Lightning (UV) light unit (start/stop)
 - ✅ Desiccant tracking
-- ✅ Camera: live RTSP stream, snapshots, and pan control
+- ✅ Camera: live RTSP stream and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay
 - ✅ Motion, pet appearance, wander, and toilet-use detection
 - ✅ pH detection and loose stool mode
@@ -208,7 +207,7 @@ Supported:
 - ✅ Automatic drain & refill / drain & flush cycles
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
-- ✅ Camera and live stream; snapshots are taken with the panel's **Take Snapshot** action and are not published to Home Assistant
+- ✅ Camera and live stream
 - ✅ Pet appearance and drinking detection with pet recognition (discern)
 - ✅ Water tank monitoring with alerts
 - ✅ Bluetooth Proxy
