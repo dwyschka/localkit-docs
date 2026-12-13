@@ -14,11 +14,13 @@
 ### Features
 
 - New devices can be pointed at Localkit **over Bluetooth, straight from the panel**: open **Provisioning**, put the device into pairing mode and hand it your WiFi credentials, this server's address and its timezone. No PetKit app, no cloud account and no DNS redirect. Web Bluetooth needs a secure page and a Chromium-based browser; the credentials go from the browser to the device and never reach this server.
+- A provisioned device is told to start its built-in `telnetd` through the heartbeat answer, and the wizard offers to run the install script on it directly. Setting a device up no longer requires opening it or soldering on a serial header first.
 - **Activity events** for the feeders: every feed publishes a `dispense` event with source (schedule/remote/manual), success, real amount(s), result and error code, and the documented error events are published for all devices rather than only the Purobot Crystal.
 - **Delayed Cleaning** offers the same interval list on all four litter boxes instead of four different ones. The Purobot Max keeps its separate `auto_interval_min` setting.
 - **Reset Desiccant** is available as a Home Assistant button for the four feeders, instead of only in the device list.
-- **Petkit W5**: the short state report the Bluetooth proxy relays on its own is merged over the last known state, so settings it does not carry are no longer blanked; a report echoed back can no longer undo a change that has just been sent; the binary sensors publish the `on`/`off` payloads Home Assistant expects; writes wait until the proxy holds a connection to the fountain instead of being dropped; and Eversweet Max Cordless (`CTW3`) status frames are decoded as well. The hopper-based feeders also handle their surplus setting correctly.
-- The timezone is configurable (`APP_TIMEZONE`) instead of being fixed, and activity timestamps follow the 12/24-hour preference.
+- **Petkit W5**: the short state report the Bluetooth proxy relays on its own is merged over the last known state, so settings it does not carry are no longer blanked; a report echoed back can no longer undo a change that has just been sent; the binary sensors publish the `on`/`off` payloads Home Assistant expects; writes wait until the proxy holds a connection to the fountain instead of being dropped; and Eversweet Max Cordless (`CTW3`) CMD 230 status frames are decoded as well.
+- The hopper-based feeders (D4H/D4SH) handle their surplus setting correctly, and a feed that the surplus control skips now says so in the activity log.
+- Activity timestamps now honour `APP_TIMEZONE` instead of a hardcoded `Europe/Berlin`, and are formatted for the configured app locale.
 - Schedule fixes: the `:18` offset that kept D4SH scheduled feeds from firing is gone, schedule times are normalised to whole minutes, and the edit form no longer resets times to `00:01` or drops unsubmitted configuration.
 - OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
 - Camera previews are grabbed straight from the device's RTSP stream.
