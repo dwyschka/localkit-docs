@@ -182,7 +182,7 @@ Supported:
 - ✅ Sealing door toggle
 - ✅ Lightning (UV) light unit (start/stop)
 - ✅ Desiccant tracking
-- ✅ Camera: live RTSP stream, snapshots, and pan control
+- ✅ Camera: live RTSP stream and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay
 - ✅ Motion, pet appearance, wander, and toilet-use detection
 - ✅ pH detection and loose stool mode

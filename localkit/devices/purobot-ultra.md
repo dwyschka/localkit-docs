@@ -53,7 +53,7 @@ Every install script has a matching uninstall script at the same path with `unin
 - ✅ Sealing door toggle
 - ✅ Lightning (UV) light unit, start and stop
 - ✅ Desiccant consumable tracking (a local Localkit reminder)
-- ✅ Camera: RTSP live stream, snapshots, and pan control
+- ✅ Camera: RTSP live stream and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay, camera light
 - ✅ Motion, pet appearance, wander, and toilet-use detection with sensitivity
 - ✅ pH detection and loose stool mode
@@ -94,18 +94,6 @@ These appear as **Binary Sensor** entities in Home Assistant under the `diagnost
 | Auto Upgrade | `auto_upgrade` | — | Firmware auto-upgrade flag |
 
 `share_open`, `multi_config`, and `auto_upgrade` are reported by the device and cannot be written over MQTT.
-
-## Snapshot
-
-The most recent still frame appears as an **Image** entity in Home Assistant.
-
-| Name | Technical Name | Description |
-|------|-----------------|-------------|
-| Snapshot | `last_snapshot` | The latest image captured from the camera |
-
-Only three devices in Localkit publish this entity: the Purobot Crystal, the Purobot Ultra, and the Yumshare Solo. It is deliberately absent on the Eversweet Ultra and the Yumshare Dual, so a missing `last_snapshot` on a sibling page is not an omission.
-
-The frame is grabbed from the device's RTSP stream. There is no *Take Snapshot* button on the device card and no Home Assistant button entity, so in normal use the entity keeps showing the most recent frame that was taken. The `action/start` MQTT topic does accept a `snapshot` payload for an external client.
 
 ## Switches
 
@@ -210,7 +198,7 @@ Each action is only offered while it makes sense: a start action needs an idle d
 
 Several panel actions that other litter boxes have are **not** offered for the Ultra, because this device's command set does not expose them: *Dump Litter*, *Start Odour*, *Smooth Litter*, *Calibrate Litter*, *Start Maintenance* / *Stop Maintenance*, and *Power On* / *Power Off*. Dumping is a work mode the device enters on its own during a cleaning cycle (see [Known limitations](#known-limitations)), and *Deep Cleaning* is a setting (the switch above), not a one-shot command.
 
-The same actions are also reachable over MQTT on the device's `action/start` topic, so an external MQTT client can trigger them even though Home Assistant has no buttons for them. The accepted payloads are `start_cleaning`, `snapshot`, `deodorize`, `level`, `start_lightning`, `stop_lightning`, `pack_waste_bag`, `recover`, `toggle_door`, `pause_clean`, `continue_clean`, and `terminate_clean`.
+The same actions are also reachable over MQTT on the device's `action/start` topic, so an external MQTT client can trigger them even though Home Assistant has no buttons for them. The accepted payloads are `start_cleaning`, `deodorize`, `level`, `start_lightning`, `stop_lightning`, `pack_waste_bag`, `recover`, `toggle_door`, `pause_clean`, `continue_clean`, and `terminate_clean`.
 
 ## Camera
 
@@ -218,7 +206,8 @@ The Ultra has a local RTSP server, but no WebRTC and no HTTP API — there is no
 
 - **Live stream:** `rtsp://<ip>:8554/stream0`. The URL is derived from the device's IP, so it follows the device across DHCP leases, and it is also published as the `stream_url` diagnostic sensor so it can be pasted into a generic/ffmpeg camera. Localkit streams RTSP over TCP.
 - **Panel live view:** the Media section shows a live view that ffmpeg remuxes into MPEG-TS for the browser, with a cached still frame as the poster. Playback starts on click, because each viewer holds an RTSP session open on the device.
-- **Snapshots:** the `last_snapshot` Image entity, see [Snapshot](#snapshot).
+
+The camera publishes no image entity and takes no snapshots. This device has no *Take Snapshot* action and no `#[Image]` entity, so unlike the Purobot Crystal there is no `last_snapshot` and no snapshot payload on `action/start`.
 
 Both the live view and the poster need a known IP address. The device normally reports one; if it stays empty or wrong, set it on the device page — the device overwrites it as soon as it reports an address itself.
 
