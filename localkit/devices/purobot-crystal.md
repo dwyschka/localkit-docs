@@ -135,7 +135,7 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 | Name | Technical Name | Options (seconds) | Default | Description |
 |------|-----------------|-------------------|---------|-------------|
 | Time Interval Of Each Cleaning | `auto_interval_min` | 0, 30, 60, 300, 600, 900, 1800, 3600 | — | How often a cleaning cycle runs |
-| Delayed Cleaning | `still_time` | 0, 30, 60, 300, 600, 900, 1800, 3600 | 1200 | Wait time after a visit before cleaning starts |
+| Delayed Cleaning | `still_time` | 0, 30, 60, 300, 600, 900, 1200, 1800, 2400, 3000, 3600 | 1200 | Wait time after a visit before cleaning starts |
 
 ## How to connect
 
