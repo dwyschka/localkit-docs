@@ -25,7 +25,7 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ Automatic drain & refill and drain & flush cycles
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
-- ✅ Camera control (enable/disable), live stream, snapshots
+- ✅ Camera control (enable/disable) and live stream as Home Assistant entities; a still snapshot is captured with the **Take Snapshot** device action and shown in the device's panel preview, but it is **not** published to Home Assistant (there is no `last_snapshot` entity)
 - ✅ Pet appearance detection with pet recognition (discern)
 - ✅ Drinking detection (start/over)
 - ✅ Clean/waste water tank monitoring with alerts
@@ -70,6 +70,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Disinfect State | `disinfect_state` | — | Disinfect cycle state |
 | Disinfect Time | `disinfect_time` | s | Disinfect cycle duration |
 | Next Cube Change in Days | `cube_durability_in_days` | d | Days remaining until the cube should be replaced |
+| Stream URL | `stream_url` | — | The device's RTSP URL (see [Camera Stream](#camera-stream)) |
 
 ### Error Codes
 
@@ -102,23 +103,23 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Default | Description |
 |------|---------------|---------|-------------|
-| Refill | `add_water_switch` | Off | Manually triggers a refill cycle |
-| Auto Drain & Refill | `auto_water_change` | Off | Drains the tray during the scheduled period, then refills |
-| Auto Drain & Flush | `auto_flush` | Off | Automatic drain & flush cycles |
+| Refill | `add_water_switch` | On | Manually triggers a refill cycle |
+| Auto Drain & Refill | `auto_water_change` | On | Drains the tray during the scheduled period, then refills |
+| Auto Drain & Flush | `auto_flush` | On | Automatic drain & flush cycles |
 | Heater | `heater_switch` | Off | Enables the water heater |
 | Camera Switch | `camera` | On | Enables or disables the camera module |
 | Microphone | `microphone` | On | Enables or disables the built-in microphone |
-| Night Vision | `night` | Off | Switches the camera to infrared night vision mode |
-| Camera Indicator Light | `camera_light` | — | Camera indicator light |
-| Microphone Indicator Light | `micro_light` | — | Microphone indicator light |
-| Light Mode | `light_mode` | — | Indicator light active during the configured light period |
+| Night Vision | `night` | On | Switches the camera to infrared night vision mode |
+| Camera Indicator Light | `camera_light` | On | Camera indicator light |
+| Microphone Indicator Light | `micro_light` | On | Microphone indicator light |
+| Light Mode | `light_mode` | On | Indicator light active during the configured light period |
 | Child Lock | `manual_lock` | Off | Locks the control panel on the device |
 | Pet Appearance Detection | `pet_detection` | On | Enables AI-based pet recognition |
 | Drinking Detection | `drink_detection` | On | Enables detection of drinking behavior |
-| Pet Tracking | `smart_frame` | Off | Automatically frames and follows the pet in the camera view |
-| System Sound | `system_sound_enable` | On | Enables system voice guidance |
+| Pet Tracking | `smart_frame` | On | Automatically frames and follows the pet in the camera view |
+| System Sound | `system_sound_enable` | Off | Enables system voice guidance |
 | Do Not Disturb | `disturb_mode` | Off | Turns the fountain off during the quiet period |
-| Prompt Tone Do Not Disturb | `tone_mode` | Off | Suppresses prompt tones in the quiet period |
+| Prompt Tone Do Not Disturb | `tone_mode` | On | Suppresses prompt tones in the quiet period |
 | Water Level Alert Do Not Disturb | `wl_disturb_mode` | Off | Indicator light stays off for water-level alerts in the quiet period |
 | Add Water Alert Do Not Disturb | `aw_disturb_mode` | Off | Auto-refill disabled in the quiet period |
 
@@ -128,15 +129,15 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Range | Step | Default | Description |
 |------|---------------|-------|------|---------|-------------|
-| Add Water Mode | `add_water_mode` | 0–5 | 1 | — | Refill mode |
-| Drain & Refill Cycle | `water_change_cycle` | 1–30 | 1 | — | Days between automatic water changes |
-| Drain & Refill Time | `water_change_time` | 0–86399 | 60 | — | Time of day for the water change (seconds since midnight) |
-| Drain & Flush Time | `flush_time` | 0–86399 | 60 | — | Time of day for the flush cycle (seconds since midnight) |
-| Drain & Flush Cycle | `flush_cycle` | 1–24 | 1 | — | Hours between automatic flush cycles |
-| Flow Run Time Preset | `fountain_time` | 1–10 | 1 | — | Flow run time preset |
-| Sleep Time Preset | `sleep_time` | 1–10 | 1 | — | Sleep time preset |
-| Heater Target Temperature | `heater_temp` | 15.0–40.0 | 1.0 | — | Target water temperature in °C |
-| Volume | `volume` | 0–100 | 1 | — | Speaker volume |
+| Add Water Mode | `add_water_mode` | 0–5 | 1 | 2 | Refill mode |
+| Drain & Refill Cycle | `water_change_cycle` | 1–30 | 1 | 1 | Days between automatic water changes |
+| Drain & Refill Time | `water_change_time` | 0–86399 | 60 | 32400 | Time of day for the water change (seconds since midnight; 32400 = 09:00) |
+| Drain & Flush Time | `flush_time` | 0–86399 | 60 | 36000 | Time of day for the flush cycle (seconds since midnight; 36000 = 10:00) |
+| Drain & Flush Cycle | `flush_cycle` | 1–24 | 1 | 1 | Hours between automatic flush cycles |
+| Flow Run Time Preset | `fountain_time` | 1–10 | 1 | 3 | Flow run time preset |
+| Sleep Time Preset | `sleep_time` | 1–10 | 1 | 3 | Sleep time preset |
+| Heater Target Temperature | `heater_temp` | 150–400 | 10 | 300 | Target water temperature in deci-Celsius: `300` = 30.0 °C, so the entity range is 15.0–40.0 °C |
+| Volume | `volume` | 0–100 | 1 | 5 | Speaker volume |
 | Cube Durability | `cube_durability` | 0–90 | 1 | 30 | Expected lifespan of the cube in days |
 
 ## Select Controls
@@ -145,12 +146,24 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Options | Description |
 |------|-----------------|---------|-------------|
-| Flushing Intensity | `flush_intensity` | 1, 2, 3 | Intensity of the flush cycle |
-| Flow Mode | `fountain_mode` | Off, Continuous, Interval, Sensor | Fountain flow mode |
+| Flushing Intensity | `flush_intensity` | `1`, `2`, `3` | Intensity of the flush cycle (default `2`) |
+| Flow Mode | `fountain_mode` | `0`, `1`, `2`, `3` | Fountain flow mode: `0` Off, `1` Continuous, `2` Interval, `3` Sensor (default `1`) |
+
+The flow-mode labels are the panel's (`UI.php` infers the order from the app), while the Home Assistant entity publishes the raw codes.
 
 ## Drinking & Pet Detection
 
 The camera detects pets and drinking behavior. Each detection is published as a Home Assistant **Event** entity (see [Activity Events](../overview/homeassistant#activity-events)) and recorded in the [Activity Log](../overview/activity-log), including the recognized pet's name. The `drink_start`/`drink_over` events share one activity entry and record the drinking duration.
+
+## Camera Stream
+
+The camera feed can be pulled directly as an **RTSP** stream:
+
+```text
+rtsp://<device-ip>:8554/stream0
+```
+
+The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases.
 
 ## How to connect
 

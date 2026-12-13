@@ -16,7 +16,8 @@
 - **Pet recognition (discern)**: pet photos are served to camera devices for identification; recognized pet names appear on activities and as "Last Used By"
 - **Activity log**: per-device and per-pet activity timelines with attached camera recordings, plus dashboard widgets (Recent Activity, Pet Event Counts per day)
 - **Object storage emulation** (S3/Garage): devices upload event images and videos locally; media is decrypted in place and `.ts` recordings are automatically converted to browser-playable MP4
-- Camera thumbnails (go2rtc still frames) on the device cards and a live stream in the device edit view
+- Camera thumbnails (an ffmpeg still frame from the device's RTSP stream, cached) on the device cards and a live stream in the device edit view
+- The camera stack moved from go2rtc to raptor: the device stream is plain RTSP (`rtsp://<ip>:8554/stream0`), the panel plays it as MPEG-TS, and the go2rtc binary and its config were removed from the device payloads
 - New **Media** page to browse, download, and delete uploaded media, and a new **Logs** page to view, download, clear, and delete log files
 - Redesigned Web UI: top-bar navigation, card-based Devices & Pets pages, device actions on the cards, per-device debug mode, and a "Reset Config" action
 - Feeding schedules are now stored in dedicated database tables and pushed reliably to the device (extensive wire-format fixes, per-hopper amounts `a1`/`a2` for the Yumshare Dual)
