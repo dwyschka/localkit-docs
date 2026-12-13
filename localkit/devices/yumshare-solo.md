@@ -67,11 +67,11 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Selected Sound | `selected_sound` | — | Raw sound id chosen for voice prompts, `-1` when none |
 | Service Status | `service_status` | — | Service status reported by the firmware |
 | Stream URL | `stream_url` | — | The device's RTSP URL (see [Camera Stream](#camera-stream)) |
-| Surplus Food Control | `surplus_control` | — | Threshold before leftover food is reported |
-| Surplus Food Standard | `surplus_standard` | — | Leftover food standard reported by the firmware |
+| Surplus Food Control | `surplus_control` | — | Whether scheduled feeds pause while the camera sees leftover food (`0` off, `1` on) |
+| Surplus Food Standard | `surplus_standard` | — | How much leftover food counts as "enough": `1` Low, `2` Moderate, `3` Full |
 | Type Code | `type_code` | — | Device type code reported by the firmware |
 
-`factor`, `num_limit`, `selected_sound`, `surplus_control`, `surplus_standard`, `type_code`, `service_status` and `hertz` are reported metadata; none of them can be written over MQTT.
+`factor`, `num_limit`, `selected_sound`, `surplus_control`, `surplus_standard`, `type_code`, `service_status` and `hertz` are reported metadata; none of them can be written over MQTT. **Surplus Food Control** is edited on the device page instead — an on/off switch plus a Low/Moderate/Full level, the same three levels the PetKit app offers. Localkit turns them into the percentage the firmware compares the camera's leftover estimate against (`30`, `60` or `80`), because sending the app's raw `1` made the check skip every feed.
 
 ## Binary Sensors (Read-only)
 

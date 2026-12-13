@@ -4,9 +4,9 @@ The Petkit Yumshare Dual is an automatic pet feeder with **two food hoppers** an
 
 ## Installation
 
-Localkit is installed through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. Once provisioning has succeeded, the device's built-in telnetd is running without you touching it, and the wizard offers to run the install script on the device, provided an install step has been configured.
+Localkit is installed through the **Provisioning** entry in the Web UI navigation — see [Bluetooth Provisioning](../overview/provisioning). The device does **not** need to be opened: provisioning hands it your WiFi credentials and this server's address over Bluetooth, and while it is being set up Localkit answers every heartbeat with a command that starts the device's built-in telnetd. When the run is finished, telnet is up and you reach the device shell with the credentials from [How to connect](#how-to-connect).
 
-To run it by hand instead, use the device shell over telnet (see [How to connect](#how-to-connect)):
+In that shell, run the install script for your model:
 
 ```shell
 wget -qO- http://tool.localkit.io/scripts/d4sh2/2.0.0/install | sh
@@ -59,8 +59,8 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
-| Surplus Food Control | `surplus_control` | — | Surplus food control state |
-| Surplus Food Standard | `surplus_standard` | — | Leftover food standard reported by the firmware |
+| Surplus Food Control | `surplus_control` | — | Whether scheduled feeds pause while the camera sees leftover food (`0` off, `1` on) |
+| Surplus Food Standard | `surplus_standard` | — | How much leftover food counts as "enough": `1` Low, `2` Moderate, `3` Full |
 | Schedule Change Time | `c_time` | — | Last time the feeding schedule was changed |
 | Logo CN | `logo_cn` | — | Firmware logo flag |
 | Stream URL | `stream_url` | — | The device's RTSP URL (see [Camera Stream](#camera-stream)) |
