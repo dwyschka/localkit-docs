@@ -24,6 +24,7 @@
 - Schedule fixes: the `:18` offset that kept D4SH scheduled feeds from firing is gone, schedule times are normalised to whole minutes, and the edit form no longer resets times to `00:01` or drops unsubmitted configuration.
 - OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
 - Camera previews are grabbed straight from the device's RTSP stream.
+- **Pura Max**: the `unit` and `language` selects now keep their chosen value. *Pound* was sent as the value the state template reads back as *Kilogram*, so the weight unit could not be switched; *Japanese* was sent as `js_JP`, which is not a locale, so the select fell back to *French*. Both selects store the value the device expects again. The Purobot Max and Purobot Ultra are unaffected — they publish `unit` as a plain `0`/`1` and translate nothing.
 
 ### Removed / Breaking changes
 
