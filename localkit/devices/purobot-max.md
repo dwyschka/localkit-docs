@@ -72,7 +72,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `CLEANING`, `MAINTENANCE`, `IN USE` |
 | Error | `error` | — | Active error, or `Ok` when there is none |
-| IP Address | `ip_address` | — | The device's local IP address |
+| IP Address | `ip_address` | — | The device's local IP address, from its own state report or from the broker |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the litter box |
 | Litter Weight | `litter_weight` | g | Current weight of the litter |
 | Litter Percentage | `litter_percent` | — | Litter fill level (0–100) |
