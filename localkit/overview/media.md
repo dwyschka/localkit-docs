@@ -45,6 +45,8 @@ These configure the disk that Localkit writes objects to (container-to-container
 | `LOCALKIT_S3_BUCKET` | `localkit` | Bucket name. |
 | `LOCALKIT_S3_KEY` | (bundled Garage key) | S3 access key. |
 | `LOCALKIT_S3_SECRET` | (bundled Garage secret) | S3 secret key. |
+| `LOCALKIT_S3_DRIVER` | `s3` | Laravel filesystem driver for the disk. Leave at `s3` for any S3-compatible backend. |
+| `LOCALKIT_S3_PATH_STYLE` | `true` | Use path-style URLs (`endpoint/bucket/key`) instead of virtual-hosted ones. Garage and MinIO need this; most hosted providers also accept it. |
 
 ::: info AWS variables are unused
 `config/filesystems.php` also contains a stock Laravel `s3` disk fed by `AWS_*` variables. That is unused boilerplate — configure the camera storage exclusively via `LOCALKIT_S3_*` / `LOCALKIT_STORAGE_*`.
@@ -79,7 +81,28 @@ If remuxing fails, the original `.ts` is kept and can be retried later.
 
 ## Camera Thumbnails
 
-Camera devices each run their own go2rtc server. Localkit grabs a still frame from go2rtc, converts it with ffmpeg, and shows it as a **camera tile** on the device cards in the Web UI. Thumbnails are cached briefly (`GO2RTC_THUMBNAIL_TTL`, default 10 s) so the device list stays fast. The live stream is available in the device's edit view under Media.
+Camera devices each run their own rtsp server. Localkit grabs a still frame, converts it with ffmpeg, and shows it as a **camera tile** on the device cards in the Web UI. Thumbnails are cached briefly (`CAMERA_THUMBNAIL_TTL`, default 10 s) so the device list stays fast. The live stream is available in the device's edit view under Media.
+
+## Camera Configuration
+
+Camera handling is configured through `config/camera.php`; `.env.example` lists the same values, commented out.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CAMERA_RTSP_PORT` | `8554` | RTSP port on the device |
+| `CAMERA_RTSP_PATH` | `stream0` | RTSP path |
+| `CAMERA_RTSP_TRANSPORT` | `tcp` | RTSP transport. UDP drops packets on busy WiFi, and the corrupt frames that causes are worse than the extra latency |
+| `FFMPEG_BINARY` | `ffmpeg` | The ffmpeg executable Localkit runs — from `PATH` unless you give a full path |
+| `CAMERA_THUMBNAIL_TTL` | `10` | Seconds a generated thumbnail is cached |
+| `CAMERA_THUMBNAIL_TIMEOUT` | `10` | ffmpeg timeout, in seconds, for one thumbnail |
+| `CAMERA_LIVE_AUDIO` | `true` | Re-encode the device's G.711/PCM audio to AAC, which the browser can decode |
+| `CAMERA_LIVE_MAX_DURATION` | `3600` | Hard cap, in seconds, on one live viewer |
+
+The device serves one stream, so the URL is always `rtsp://<device-ip>:<CAMERA_RTSP_PORT>/<CAMERA_RTSP_PATH>`. Pan control has its own settings; see the Purobot Ultra (T6) page.
+
+All of this needs **ffmpeg** on the Localkit host: it grabs the thumbnails and remuxes the live view. The official container image installs it; on a bare-metal install, install it yourself or point `FFMPEG_BINARY` at a binary.
+
+Each thumbnail and live view also needs the device's **IP address**. Camera devices publish it as the `ip_address` sensor once they report it; if it stays empty, set it on the device page.
 
 ## Media Page
 
@@ -94,7 +117,7 @@ If the S3 backend is unreachable, the page shows a notice instead of failing.
 
 ## Cleanup & Retention
 
-A daily scheduled job (`app:cleanup-activity-log`) deletes old data:
+A daily job (`app:cleanup-activity-log`, scheduled in `routes/console.php`) deletes old data:
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -107,11 +130,14 @@ Additional maintenance commands (both support `--dry-run`):
 
 ```bash
 php artisan app:cleanup-activity-log --dry-run  # preview the daily cleanup
+php artisan app:cleanup-activity-log --force    # clean up now, without the confirmation prompt
 php artisan app:media-delete-unlinked --dry-run # find recordings with no matching activity
 ```
+
+`app:media-delete-unlinked` also takes `--force`. The cleanup deletes each recording's object **and** its browser-playable MP4 remux, then the rows themselves.
 
 ## Verifying It Works
 
 1. Start the Docker stack — the `localkit-storage` (Garage) service must be running.
 2. Enable `debug_mode` on a camera device (device form in the Web UI) and watch the storage responses and subsequent PUT/GET requests in the device log (see [Logs page](./web-ui#logs-page)).
-3. Successful uploads appear as objects in the bucket and in the media/snapshot views in the device form.
+3. Successful uploads appear as objects in the bucket and in the media view of the device form.

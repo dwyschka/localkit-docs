@@ -13,8 +13,11 @@ Localkit records everything your devices observe — feeding, drinking, cleaning
 | `CLEANING` | A litter box ran a cleaning cycle |
 | `MAINTENANCE` | A maintenance cycle ran (e.g. flush, deep clean) |
 | `ERROR` | A device reported an error (`error_start` / `error_over`) |
+| `WORKING` | A feeder dispensed food (`feed_start` / `feed_over`) |
 
 Start/over pairs share one entry, so a single activity records the full duration. Every event carries the device's `event_id`, which is used as the deduplication key — a redelivered event never creates a duplicate entry.
+
+A feeding is recorded from the `feed_over` report, because a scheduled feed only ever sends that one. Its entry shows the dispensed portions (`2` for a single hopper, `3 + 2` for a dual-hopper feeder) and the outcome: completed, cancelled, a hopper that ran empty, food jammed in the dispenser, or a feed that **Surplus Food Control** paused because the camera saw leftovers in the bowl. That last one is worth knowing about: the feed is skipped by design, and the entry says so.
 
 ## Pet Recognition (Discern)
 
@@ -39,6 +42,8 @@ Recordings uploaded by camera devices are linked to their activity via the share
 - **Per device:** open a device card and press **Activities** — a timeline grouped by day, showing each event with its type, recognized pet, and at most one preview image and one video per activity.
 - **Per pet:** open a pet card and press **Activities** — the same timeline, scoped to one pet across every device that recognized it.
 - **Dashboard:** the Recent Activity widget shows the 8 latest entries across all devices, and the Pet Event Counts widget shows how many events each pet had per day over the last 3 days.
+
+Each timeline entry can show one preview image and one video; the full list of files for an event lives on a detail page. That detail page exposes raw MQTT parameters, per-file object keys and the segment breakdown, so it is only reachable while `APP_DEBUG` is on; with debugging off, the info icon on an entry returns 404.
 
 ## Home Assistant Events
 
