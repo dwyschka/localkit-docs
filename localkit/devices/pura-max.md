@@ -109,6 +109,13 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 
 All three lists are in seconds. `auto_interval_min` and `stop_time` share one value list — the same one the Crystal and the Ultra accept for `auto_interval_min` — while `still_time` uses the longer delayed-cleaning list those two also use. The Crystal and the Ultra default `still_time` to `1200`; the Pura Max's own default is `30`, so this device is the exception here.
 
+`unit` and `language` translate between a stored value and the label Home Assistant shows: the state template turns the stored value into a label, the command template turns the chosen label back into a value. Both directions must be inverses, otherwise a choice comes back as a different label as soon as the device reports its state.
+
+- **`unit`** stores `0` for Kilogram and `1` for Pound.
+- **`language`** stores a locale: `en_US`, `de_DE`, `es_ES`, `zh_CN`, `ja_JP`, `it_IT`, `pt_PT`, `tr_TR`, `ru_RU` and `fr_FR`.
+
+The Purobot Max and the Purobot Ultra declare `unit` as the raw options `0` and `1` and pass the value through, so no translation exists there that could disagree.
+
 ## Number Controls
 
 These appear as **Number** entities in Home Assistant under the `config` category.

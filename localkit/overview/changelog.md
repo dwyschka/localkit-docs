@@ -25,6 +25,7 @@
 - OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
 - Camera previews are grabbed straight from the device's RTSP stream.
 - **Every device now learns its IP address from the MQTT broker.** The broker publishes the source address of each connected client on `localkit/clients`, and Localkit stores it for the device with the matching serial number. This is the only automatic source for the ESP32 models (Pura Max, Fresh Element 3, Fresh Element Solo), whose firmware never reports an address: they gain an `ip_address` diagnostic sensor and an **IP Address** field under **Network** in the device page. The value stays `unknown` until the first connect, is kept across a disconnect, and a manual entry is used until the next connect delivers a real address. The Purobot Max keeps its **Keep manual IP** switch, which stops the learned address from replacing a typed one.
+- **Pura Max**: the `unit` and `language` selects now keep their chosen value. *Pound* was sent as the value the state template reads back as *Kilogram*, so the weight unit could not be switched; *Japanese* was sent as `js_JP`, which is not a locale, so the select fell back to *French*. Both selects store the value the device expects again. The Purobot Max and Purobot Ultra are unaffected — they publish `unit` as a plain `0`/`1` and translate nothing.
 
 ### Removed / Breaking changes
 
