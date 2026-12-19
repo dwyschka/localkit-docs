@@ -55,7 +55,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error (see below) or `Ok` |
-| IP Address | `ip_address` | — | The device's local IP address |
+| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the fountain |
 | Camera Status | `camera_status` | — | Camera status code |
 | Heater Run State | `heat_state` | — | Current heater state |
