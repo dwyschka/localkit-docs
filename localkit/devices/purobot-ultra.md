@@ -56,6 +56,7 @@ Every install script has a matching uninstall script at the same path with `unin
 - ✅ Camera: RTSP live stream and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay, camera light
 - ✅ Motion, pet appearance, wander, and toilet-use detection with sensitivity
+- ✅ Pet recognition (discern)
 - ✅ pH detection and loose stool mode
 - ✅ Screen and toilet light, cleaning light assist
 - ✅ Voice prompt and do-not-disturb periods
@@ -193,6 +194,12 @@ Each action is only offered while it makes sense: a start action needs an idle d
 *Pack Waste Bag* is a single command that triggers the device's NFC bag-authentication call to the Petkit cloud; it completes on `package_over`. It is deliberately **not** interruptible by pause/continue/terminate: the app's generic switch only understands work modes 0, 1, 3, and 4, so packing a bag cannot be paused on the real device either.
 
 *Toggle Sealing Door* is one toggle, not an open/close pair. The app always sends `start_action: 11` regardless of the door's current state, and the device decides which way to move from its own hall sensors. There is no dedicated completion topic; the door state comes back on the top-level `door` field of the state report, and `door_closed` is what the **Error** sensor shows when it reports closed.
+
+::: info The door field is only read when it is present
+Not every report from this device carries the top-level `door` field — a `pet_discern` post, for example, does not. Localkit now raises `door_closed` only when the field is there and equals `0`.
+
+A report without the field used to be read as "door is `0`", so a doorless report made the **Error** sensor report `door_closed` on a device with the door shut — and it stayed there until the next report that did carry the field. Those reports now report no door error at all.
+:::
 
 *Reset Error* is not specific to this device: it appears whenever the device has an error to clear. *Reboot (Telnet)* is offered because this device is camera-equipped; it uses the built-in root credentials over telnet.
 

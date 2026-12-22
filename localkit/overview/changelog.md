@@ -25,6 +25,8 @@
 - OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
 - Camera previews are grabbed straight from the device's RTSP stream.
 - **Pura Max**: the `unit` and `language` selects now keep their chosen value. *Pound* was sent as the value the state template reads back as *Kilogram*, so the weight unit could not be switched; *Japanese* was sent as `js_JP`, which is not a locale, so the select fell back to *French*. Both selects store the value the device expects again. The Purobot Max and Purobot Ultra are unaffected — they publish `unit` as a plain `0`/`1` and translate nothing.
+- **Fresh Element Solo**: `food_empty` now clears as soon as a refilled hopper reports food again, instead of lingering until the device's next full state report. The Solo's `feed_start` and `feed_over` reports carry a `state` block with only the fields that changed, and its `food` value is applied directly — `0` sets `food_empty`, `1` clears it only if that is the current error, and a report without a `food` field leaves the error alone.
+- **Purobot Ultra**: the **Error** sensor no longer reports `door_closed` for reports that carry no door field. A `pet_discern` post, for example, used to be read as "door is `0`" and set the error on a device with the door shut; the door field is now only evaluated when the report actually contains it.
 
 ### Removed / Breaking changes
 
