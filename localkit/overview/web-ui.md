@@ -27,6 +27,8 @@ Each card only shows the actions its device supports, so an idle litter box offe
 
 The device edit page groups common fields into **Device** and **OTA** sections, followed by the device-specific configuration form. The header holds a **Reset Config** action (danger, with confirmation) that overwrites the device's stored configuration — settings, schedule, everything — with its type's defaults and pushes the reset to the device. It cannot be undone.
 
+The device's **IP address** is shown under **Network**. Localkit learns it from the broker, which publishes the source address of every connected client on `localkit/clients`, and stores it under the device's serial number. The value stays empty until the device has connected once and is kept while the device is offline; you can type an address in by hand, and the next connect that reports one replaces it unless the device offers a **Keep manual IP** switch and it is on.
+
 ::: info Debug mode
 Each device has a `debug_mode` toggle in its edit form. When enabled, all HTTP requests from that device and all MQTT messages it publishes are logged to a per-device log file, `storage/logs/device_<serial_number>.log` — useful for troubleshooting (see [Logs page](#logs-page)).
 :::
@@ -70,7 +72,7 @@ What it cannot do is anything device-specific:
 - **No actions** — none of the device card's buttons are offered.
 - **No settings and no state parsing** — no configuration is pushed to it, and no MQTT message from it is interpreted.
 - **No OTA** — the OTA section is hidden and the OTA check is not offered, because the firmware repository is indexed by device type.
-- **Its IP address is not reported.** The edit form shows an *Unsupported device* notice and a single **IP Address** field; nothing fills it in, so set it by hand if you need it.
+- **Its IP address is only known once it connects.** The edit form shows an *Unsupported device* notice and a single **IP Address** field. Localkit fills it in from the broker's client list on the device's first connect; set it by hand if it stays empty.
 
 Everything such a device publishes over MQTT is written to `storage/logs/localkit_unknown_topics.log` — the raw material for adding real support for the type. Only its status and error sensors are published to Home Assistant.
 

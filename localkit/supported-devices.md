@@ -27,6 +27,7 @@ Supported:
 - ✅ Do-not-disturb scheduling
 - ✅ Kitten protection mode
 - ✅ Error reporting
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/pura-max)
@@ -46,6 +47,7 @@ Supported:
 - ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Feed sound, indicator light, and child lock
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/fresh-element-solo)
@@ -70,6 +72,7 @@ Supported:
 - ✅ Desiccant tracking
 - ✅ Child lock
 - ✅ Feed sound prompt
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/fresh-element-3)
@@ -193,6 +196,7 @@ Supported:
 - ✅ Camera: live RTSP stream and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay
 - ✅ Motion, pet appearance, wander, and toilet-use detection
+- ✅ Pet recognition (discern)
 - ✅ pH detection and loose stool mode
 - ✅ Speech settings and do-not-disturb periods
 - ✅ Child lock and home mode overrides

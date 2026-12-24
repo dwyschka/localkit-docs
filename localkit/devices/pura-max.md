@@ -52,6 +52,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING`, `CLEANING`, `MAINTENANCE`, `PET_IN` |
 | Error | `error` | — | Active error message, `Ok` when no error |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the litter box |
 | Litter Weight | `litter_weight` | g | Current weight of litter in grams |
 | Litter Percentage | `litter_percent` | — | How full the litter box is (0–100) |
@@ -59,6 +60,10 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Next N50 Change in Days | `durabilityInDays` | d | Days remaining until the N50 deodorizer filter should be replaced |
 | Scheduled Cleaning | `fixed_time_clear` | — | State of the cloud-managed cleaning schedule |
 | Type Code | `type_code` | — | Device type code reported by the firmware |
+
+::: info Where the IP address comes from
+The Pura Max firmware never reports its own address, so Localkit learns it from the MQTT broker: the broker publishes the source address of every connected client on `localkit/clients`, and Localkit stores it for the matching serial number. The sensor stays `unknown` until the device has connected once. If the broker only ever sees a Docker gateway address, set the address by hand in the **Network** section of the device page — the next connect that carries a real address overwrites it.
+:::
 
 ## Binary Sensors (Read-only)
 

@@ -55,7 +55,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` |
-| IP Address | `ip_address` | — | The device's local IP address |
+| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |

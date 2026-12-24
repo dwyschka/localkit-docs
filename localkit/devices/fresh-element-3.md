@@ -50,6 +50,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `food_low`, `door_closed`, or `Ok` when there is none |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Num Limit | `num_limit` | — | Firmware limit on the stored number of events |
@@ -65,6 +66,8 @@ The hopper level reports `0` (empty), `1` (running low) or `2` (enough). The **F
 
 ::: info Bowl weight
 The bowl-scale reading arrives in the device's eat and feed event reports (and a `weight` field on a property report), so **Bowl Weight** keeps the last reading it received; a report without one does not overwrite it. The device form shows the same reading in a read-only **Bowl Weight** field — press the bowl reset button on the device, with the bowl in place, to zero the scale.
+::: info Where the IP address comes from
+The D3 firmware never reports its own address, so Localkit learns it from the MQTT broker: the broker publishes the source address of every connected client on `localkit/clients`, and Localkit stores it for the matching serial number. The sensor stays `unknown` until the device has connected once. If the broker only ever sees a Docker gateway address, set the address by hand in the **Network** section of the device page — the next connect that carries a real address overwrites it.
 :::
 
 ## Switches
