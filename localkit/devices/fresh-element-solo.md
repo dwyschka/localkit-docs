@@ -51,6 +51,12 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 
 `factor` is reported by the device and cannot be written over MQTT.
 
+::: info When `food_empty` clears
+The Fresh Element Solo attaches a `state` block to its `feed_start` and `feed_over` reports that carries only the fields which changed since the last report. `food` is in it when the hopper has just run empty or been refilled, and absent otherwise.
+
+Localkit applies that field as it arrives: `food: 0` sets the **Error** sensor to `food_empty`, `food: 1` clears it again — but only if `food_empty` is the error currently shown, never any other error. A report without a `food` field leaves the error untouched instead of reading the missing value as `0`.
+
+Without this, a refilled hopper kept reporting `food_empty` until the device's next full state report, which can be hours later. The other feeders already evaluated the state block on their feed reports, so they never showed the stale error.
 ::: info Where the IP address comes from
 The Fresh Element Solo firmware never reports its own address, so Localkit learns it from the MQTT broker: the broker publishes the source address of every connected client on `localkit/clients`, and Localkit stores it for the matching serial number. The sensor stays `unknown` until the device has connected once. If the broker only ever sees a Docker gateway address, set the address by hand in the **Network** section of the device page — the next connect that carries a real address overwrites it.
 :::
