@@ -98,8 +98,8 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 |------|---------------|-------|------|---------|-------------|
 | Feed Amount Hopper 1 | `amount1` | 0–50 | 1 | 1 | Portion size per dispense from hopper 1 |
 | Feed Amount Hopper 2 | `amount2` | 0–50 | 1 | 1 | Portion size per dispense from hopper 2 |
-| Hopper 1 Calibration Factor | `factor1` | 0–100 | 1 | 1 | Calibrates the dispensed amount of hopper 1 (0 is allowed) |
-| Hopper 2 Calibration Factor | `factor2` | 0–100 | 1 | 1 | Calibrates the dispensed amount of hopper 2 (0 is allowed) |
+| Hopper 1 Calibration Factor | `factor1` | 0–100 | 1 | 1 | Grams per portion for hopper 1. The feeder dispenses whole portions (`amount / factor1`, rounded down) and reports each one as this many grams; `0` turns the conversion off, so amounts count portions. |
+| Hopper 2 Calibration Factor | `factor2` | 0–100 | 1 | 1 | Grams per portion for hopper 2. The feeder dispenses whole portions (`amount / factor2`, rounded down) and reports each one as this many grams; `0` turns the conversion off, so amounts count portions. |
 | Move Sensitivity | `move_sensitivity` | 1–9 | 1 | 1 | Sensitivity of the motion detection |
 | Pet Visit Sensitivity | `pet_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the pet recognition AI |
 | Pet Eat Sensitivity | `eat_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the eating detection AI |

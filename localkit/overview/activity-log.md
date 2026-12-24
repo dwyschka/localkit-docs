@@ -39,9 +39,27 @@ Recordings uploaded by camera devices are linked to their activity via the share
 
 ## Activity Pages in the Web UI
 
-- **Per device:** open a device card and press **Activities** — a timeline grouped by day, showing each event with its type, recognized pet, and at most one preview image and one video per activity.
-- **Per pet:** open a pet card and press **Activities** — the same timeline, scoped to one pet across every device that recognized it.
-- **Dashboard:** the Recent Activity widget shows the 8 latest entries across all devices, and the Pet Event Counts widget shows how many events each pet had per day over the last 3 days.
+Activities are browsed on one **Activities** page in the top navigation — it lists all logged events across every device and pet as a day-grouped timeline. The **Activities** button on a device card or in a pet card opens the same page scoped to that device or pet. Old per-device and per-pet `activities` URLs redirect to the matching filter.
+
+### Activity Filters
+
+The toolbar above the timeline carries the filters; each is a pill that shows its selected value while active and has its own clear segment, and **Reset filters** in the section header clears them all. The filters are also kept in the page URL, so a filtered view can be bookmarked or shared.
+
+| Filter | What it does |
+|---|---|
+| Devices | One or more devices. Shows the first selected name and a `+N` count. |
+| Pets | One or more pets, plus **Unknown** for events that belong to no pet. |
+| Types | The activity types present in the log, named as they appear on the timeline (Eating, Drinking, Motion detected, Error, …). |
+| Media | **Videos**, **Photos / Snapshots**, or **Info Only (No Media)** — whether an event has a recording or still, or neither. |
+| Date | From and to dates, with presets for **Today**, **Yesterday**, **Last 7 days**, and **Last 30 days**. |
+| Time | A time-of-day window — **Early Morning** (05:00–08:00), **Morning** (08:00–12:00), **Afternoon** (12:00–17:00), **Evening** (17:00–21:00), **Night** (21:00–06:00) — or a custom window. A window that ends before it starts crosses midnight. |
+| Max Events | A cap on how many events the result includes: 25 (default), 50, 100, 250, 500, 1000, all, or a custom limit. |
+
+The timeline shows **Per page** sizes of 10, 15 (default), 25, 50, 100 or all. A timeline entry's type, its device tag and its pet tag are links that apply the matching filter, so a click narrows the view instead of leaving the page.
+
+Entries with a duration show how long the event took (for example `1m 15s`). The device's own timestamps — `event_start`/`event_end`, `time_in`/`time_out` or `start_time`/`over_time` — are preferred; without them the time between the event's first and last report is used.
+
+- **Dashboard:** the **Last Activity** widget shows the 8 latest entries across all devices with a **View all** button to the Activities page, and the **Pet Activity by Day** widget lists, per pet and per day over the last 3 days, how many events of each type occurred and how long they lasted; each day has a **View Day** button, and the pet names and type badges link into the Activities page with the matching date and filter. Device-level states (such as `IDLE` or `WORKING`) are left out of this widget; events without a pet are grouped as **Unknown**.
 
 Each timeline entry can show one preview image and one video; the full list of files for an event lives on a detail page. That detail page exposes raw MQTT parameters, per-file object keys and the segment breakdown, so it is only reachable while `APP_DEBUG` is on; with debugging off, the info icon on an entry returns 404.
 

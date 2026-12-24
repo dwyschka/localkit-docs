@@ -26,7 +26,17 @@ The server address is sent as plain `http://` even if you type `https://`, becau
 
 If every device joins the same network, prefill the first two fields with `LOCALKIT_PROVISIONING_WIFI_SSID` and `LOCALKIT_PROVISIONING_WIFI_PASSWORD` (see [Environment Variables](#environment-variables)).
 
-The server address defaults to `http://<PETKIT_LOCAL_IP>/6/` — the same address the devices are pointed at everywhere else — and the timezone to the panel's own `APP_TIMEZONE`, rounded to the quarter hour the picker offers. Both are only defaults; what you type wins for that run.
+The server address defaults to what `dev_serverinfo` hands the device — the same answer over HTTP and over MQTT, so a device is never told two different addresses. The address is resolved in this order:
+
+1. `PETKIT_PROVISION_SERVER` — a whole URL (an `https` endpoint, a port or a reverse-proxy name are allowed). It wins when set.
+2. `PETKIT_LOCAL_IP` — the older knob, just this host's LAN address; it is wrapped in `http://<ip>/6/`. A scheme in the value is tolerated.
+3. otherwise `http://api-eu.petkt.com/6/` — PetKit's own European API, right for a setup where DNS still redirects that name to Localkit.
+
+Do not set both; the whole URL wins. The timezone defaults to the panel's own `APP_TIMEZONE`, rounded to the quarter hour the picker offers. Both are only defaults; what you type wins for that run.
+
+::: info The container's HTTPS side
+The panel offers the same page over `https://` in a banner when it is reached over plain HTTP, which is also the quickest way to get a secure page for Web Bluetooth — see [Web UI](./web-ui#https-hint). The certificate is self-signed, so your browser warns once.
+:::
 
 ## What Happens After the Handshake
 
@@ -61,6 +71,8 @@ The shell login uses `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD`, which 
 | `LOCALKIT_PROVISIONING_TELNET_COMMAND` | `telnetd &` | Root shell command the heartbeat sends to a device that is still being provisioned. If your firmware starts telnetd itself, or you want the command to never stack processes across heartbeats, use the idempotent variant from `.env.example`: `pidof telnetd >/dev/null 2>&1 || busybox telnetd`. |
 | `LOCALKIT_DEVICE_ID_BASE` | `10000000` | Where Localkit starts numbering devices that sign up without an id of their own. |
 | `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD` | vendor root account | Login the wizard, the install-step runner and **Reboot** use on the device. |
+| `PETKIT_PROVISION_SERVER` | (unset) | Whole URL devices are told to call; wins over `PETKIT_LOCAL_IP`. Allows `https`, a port or a proxy name. |
+| `PETKIT_LOCAL_IP` | (unset) | The older knob: this host's LAN address, wrapped in `http://<ip>/6/`. With neither set, `http://api-eu.petkt.com/6/` is used. |
 
 `localkit.provisioning.install_steps` is configured in `config/localkit.php`, not through the environment.
 

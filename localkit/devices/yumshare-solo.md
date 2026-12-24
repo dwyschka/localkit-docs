@@ -34,6 +34,7 @@ Once the script has finished, the feeder restarts and telnet is enabled. You can
 - ✅ Night vision
 - ✅ Microphone
 - ✅ Food level warning
+- ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Volume control
 - ✅ Sensitivity tuning
@@ -59,7 +60,6 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | IP Address | `ip_address` | — | The device's local IP address |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
-| Calibration Factor | `factor` | — | Device-side calibration factor the dispensed amount is divided by |
 | Detection Interval | `detect_interval` | s | Minimum seconds between detections |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
@@ -71,7 +71,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Surplus Food Standard | `surplus_standard` | — | How much leftover food counts as "enough": `1` Low, `2` Moderate, `3` Full |
 | Type Code | `type_code` | — | Device type code reported by the firmware |
 
-`factor`, `num_limit`, `selected_sound`, `surplus_control`, `surplus_standard`, `type_code`, `service_status` and `hertz` are reported metadata; none of them can be written over MQTT. **Surplus Food Control** is edited on the device page instead — an on/off switch plus a Low/Moderate/Full level, the same three levels the PetKit app offers. Localkit turns them into the percentage the firmware compares the camera's leftover estimate against (`30`, `60` or `80`), because sending the app's raw `1` made the check skip every feed.
+`num_limit`, `selected_sound`, `surplus_control`, `surplus_standard`, `type_code`, `service_status` and `hertz` are reported metadata; none of them can be written over MQTT. **Surplus Food Control** is edited on the device page instead — an on/off switch plus a Low/Moderate/Full level, the same three levels the PetKit app offers. Localkit turns them into the percentage the firmware compares the camera's leftover estimate against (`30`, `60` or `80`), because sending the app's raw `1` made the check skip every feed.
 
 ## Binary Sensors (Read-only)
 
@@ -134,11 +134,16 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Range | Step | Default | Description |
 |------|---------------|-------|------|---------|-------------|
+| Calibration Factor | `factor` | 0–100 | 1 | 10 | Grams per portion. The feeder dispenses whole portions (`amount / factor`, rounded down) and reports each one as this many grams; `0` turns the conversion off, so amounts count portions. |
 | Volume | `volume` | 0–9 | 1 | 4 | Speaker volume for voice prompts and dispense sounds |
 | Move Sensitivity | `move_sensitivity` | 1–9 | 1 | 1 | Sensitivity of the motion detection (1 = least sensitive, 9 = most sensitive) |
 | Pet Visit Sensitivity | `pet_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the pet recognition AI |
 | Pet Eat Sensitivity | `eat_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the eating detection AI |
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days. Used to calculate the next change reminder. |
+
+::: info Calibration Factor
+The firmware stores `factor` unchecked: a feeding divides `amount` by it (integer division) into whole portions, and `real_amount` multiplies the portions back. Both steps are skipped when `factor` is `0`, so amounts are then counted in portions unchanged. Set it to your measured portion weight so the amounts shown in Home Assistant and the activity log read true. The device form edits the same value (0–100); the former read-only diagnostic sensor is replaced by this Number entity.
+:::
 
 ## Activity Events
 
