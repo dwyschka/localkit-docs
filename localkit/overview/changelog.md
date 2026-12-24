@@ -24,6 +24,7 @@
 - Schedule fixes: the `:18` offset that kept D4SH scheduled feeds from firing is gone, schedule times are normalised to whole minutes, and the edit form no longer resets times to `00:01` or drops unsubmitted configuration.
 - OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
 - Camera previews are grabbed straight from the device's RTSP stream.
+- **Every device now learns its IP address from the MQTT broker.** The broker publishes the source address of each connected client on `localkit/clients`, and Localkit stores it for the device with the matching serial number. This is the only automatic source for the ESP32 models (Pura Max, Fresh Element 3, Fresh Element Solo), whose firmware never reports an address: they gain an `ip_address` diagnostic sensor and an **IP Address** field under **Network** in the device page. The value stays `unknown` until the first connect, is kept across a disconnect, and a manual entry is used until the next connect delivers a real address. The Purobot Max keeps its **Keep manual IP** switch, which stops the learned address from replacing a typed one.
 - **Pura Max**: the `unit` and `language` selects now keep their chosen value. *Pound* was sent as the value the state template reads back as *Kilogram*, so the weight unit could not be switched; *Japanese* was sent as `js_JP`, which is not a locale, so the select fell back to *French*. Both selects store the value the device expects again. The Purobot Max and Purobot Ultra are unaffected — they publish `unit` as a plain `0`/`1` and translate nothing.
 
 ### Removed / Breaking changes
@@ -35,6 +36,7 @@
 - The camera stack moved from **go2rtc to raptor**. The device stream is plain RTSP (`rtsp://<ip>:8554/stream0`), localkit remuxes it with ffmpeg to MPEG-TS for playback in the browser, and the go2rtc binary and its config were removed from the device payloads. Pan control goes through raptor's `rptz`.
 - Per-device configuration and entity definitions were split into shared concerns, so the same entity, camera-stream, cleaning-option and schedule logic is no longer copied into every device class.
 - Time settings are entered with minute and second pickers in the panel, so the schedule and cleaning delays use the unit the firmware expects.
+- The broker publishes client addresses on `localkit/clients` in a second payload shape next to the bare client id; Localkit accepts both, so an old app keeps working against a new broker and the reverse. An IPv4-mapped IPv6 prefix (`::ffff:`) is stripped from the address, and the address is written together with the connection flag in one save, only when it changed.
 
 ## 1.2.0 — August 30, 2026
 

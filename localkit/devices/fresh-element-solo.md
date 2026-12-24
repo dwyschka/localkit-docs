@@ -44,11 +44,16 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` when there is none |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
 | Calibration Factor | `factor` | — | Device-side calibration factor the dispensed amount is divided by |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 
 `factor` is reported by the device and cannot be written over MQTT.
+
+::: info Where the IP address comes from
+The Fresh Element Solo firmware never reports its own address, so Localkit learns it from the MQTT broker: the broker publishes the source address of every connected client on `localkit/clients`, and Localkit stores it for the matching serial number. The sensor stays `unknown` until the device has connected once. If the broker only ever sees a Docker gateway address, set the address by hand in the **Network** section of the device page — the next connect that carries a real address overwrites it.
+:::
 
 ## Switches
 

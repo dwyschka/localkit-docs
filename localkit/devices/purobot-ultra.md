@@ -71,7 +71,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: in practice `IDLE` or `CLEANING` |
 | Error | `error` | — | Active error (e.g. `door_closed`), or `Ok` when there is none |
-| IP Address | `ip_address` | — | The device's local IP address, parsed out of its own state report |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker or parsed out of its own state report |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the litter box |
 | Stream URL | `stream_url` | — | The device's RTSP URL, derived from the IP address |
 | Type Code | `type_code` | — | Device type code reported by the firmware |

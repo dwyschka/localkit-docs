@@ -27,6 +27,7 @@ Supported:
 - ✅ Do-not-disturb scheduling
 - ✅ Kitten protection mode
 - ✅ Error reporting
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/pura-max)
@@ -45,6 +46,7 @@ Supported:
 - ✅ Food level warning
 - ✅ Desiccant tracking
 - ✅ Feed sound, indicator light, and child lock
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/fresh-element-solo)
@@ -68,6 +70,7 @@ Supported:
 - ✅ Desiccant tracking
 - ✅ Child lock
 - ✅ Feed sound prompt
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/fresh-element-3)
