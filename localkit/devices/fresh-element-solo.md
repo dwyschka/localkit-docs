@@ -21,6 +21,7 @@ Localkit's modified firmware is installed afterwards over the air — see [How t
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
 - ✅ Food level warning
+- ✅ Editable calibration factor
 - ✅ Desiccant tracking and reset
 - ✅ Indicator light control
 - ✅ Child lock
@@ -46,7 +47,6 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` when there is none |
 | IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
-| Calibration Factor | `factor` | — | Device-side calibration factor the dispensed amount is divided by |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 
 `factor` is reported by the device and cannot be written over MQTT.
@@ -88,7 +88,12 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Range | Step | Default | Description |
 |------|---------------|-------|------|---------|-------------|
+| Calibration Factor | `factor` | 0–100 | 1 | 10 | Grams per portion. The feeder dispenses whole portions (`amount / factor`, rounded down) and reports each one as this many grams; `0` turns the conversion off, so amounts count portions. |
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days. Used to calculate the next change reminder. |
+
+::: info Calibration Factor
+The firmware stores `factor` unchecked: a feeding divides `amount` by it (integer division) into whole portions, and `real_amount` multiplies the portions back. Both steps are skipped when `factor` is `0`, so amounts are then counted in portions unchanged. Set it to your measured portion weight (about 8.9 g on a Fresh Element Solo) so the amounts shown in Home Assistant and the activity log read true. The same value is editable in the device form; the former read-only diagnostic sensor is replaced by this Number entity.
+:::
 
 ## Activity Events
 

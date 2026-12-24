@@ -44,6 +44,7 @@ Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
 - ✅ Food level warning
+- ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Feed sound, indicator light, and child lock
 - ✅ IP address, learned from the broker
@@ -66,7 +67,8 @@ Automatic pet feeder with portion control and feeding schedules.
 Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
-- ✅ Food level warning
+- ✅ Food level warning (with a **Food Level** sensor and a `food_low` state)
+- ✅ Bowl weight sensor
 - ✅ Desiccant tracking
 - ✅ Child lock
 - ✅ Feed sound prompt
@@ -117,6 +119,7 @@ Supported:
 - ✅ Motion, pet visit, and eating detection
 - ✅ Adjustable detection sensitivity
 - ✅ Volume control
+- ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Bluetooth Proxy
 

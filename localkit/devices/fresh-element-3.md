@@ -24,7 +24,8 @@ Localkit's modified firmware is installed afterwards over the air — see [How t
 
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
-- ✅ Food level warning (reported through the `error` sensor as `food_empty`)
+- ✅ Food level warning (reported through the `error` sensor as `food_empty` and `food_low`, plus the **Food Level** sensor)
+- ✅ Bowl weight sensor
 - ✅ Desiccant tracking and reset
 - ✅ Child lock
 - ✅ Indicator light
@@ -48,15 +49,23 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Name | Technical Name | Unit | Description |
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
-| Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` when there is none |
+| Error | `error` | — | Active error: `food_empty`, `food_low`, `door_closed`, or `Ok` when there is none |
 | IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Num Limit | `num_limit` | — | Firmware limit on the stored number of events |
 | Selected Sound | `selected_sound` | — | Raw sound id chosen for voice prompts, `-1` when none |
+| Bowl Weight | `bowl_weight` | g | Last reading reported by the bowl scale |
+| Food Level | `food_level` | — | Hopper level: `Empty`, `Low`, `Ok`, or `Unknown` |
 
 `num_limit` and `selected_sound` are reported metadata; neither can be written over MQTT.
 
+::: info Food level and the error sensor
+The hopper level reports `0` (empty), `1` (running low) or `2` (enough). The **Food Level** sensor maps it to `Empty`, `Low`, `Ok` or `Unknown`, and the same level drives the **Error** sensor: `0` sets `food_empty`, `1` sets `food_low`, and `2` clears a food warning (`food_empty` or `food_low`) without touching another fault such as a bowl or motor error.
+:::
+
+::: info Bowl weight
+The bowl-scale reading arrives in the device's eat and feed event reports (and a `weight` field on a property report), so **Bowl Weight** keeps the last reading it received; a report without one does not overwrite it. The device form shows the same reading in a read-only **Bowl Weight** field — press the bowl reset button on the device, with the bowl in place, to zero the scale.
 ::: info Where the IP address comes from
 The D3 firmware never reports its own address, so Localkit learns it from the MQTT broker: the broker publishes the source address of every connected client on `localkit/clients`, and Localkit stores it for the matching serial number. The sensor stays `unknown` until the device has connected once. If the broker only ever sees a Docker gateway address, set the address by hand in the **Network** section of the device page — the next connect that carries a real address overwrites it.
 :::
@@ -90,7 +99,7 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 | Name | Technical Name | Range | Step | Default | Description |
 |------|---------------|-------|------|---------|-------------|
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days. Used to calculate the next change reminder. |
-| Surplus | `surplus` | 0–100 | 10 | 60 | Threshold of leftover food before a surplus is reported |
+| Surplus | `surplus` | 0–500 | 10 | 60 | Scheduled feeds are skipped while the bowl is above this; manual feeds bypass the check |
 | Volume | `volume` | 0–9 | 1 | 4 | Speaker volume for voice prompts and dispense sounds |
 
 ## Activity Events

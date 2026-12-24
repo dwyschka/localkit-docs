@@ -1,6 +1,12 @@
 # Web UI
 
-The Localkit Web UI is built around a **top-bar navigation** (instead of a sidebar) to leave more room for content, with the navigation centered between the logo and the user menu.
+The Localkit Web UI is built around a **top-bar navigation** (instead of a sidebar) to leave more room for content, with the navigation centered between the logo and the user menu. The ungrouped entries run **Devices → Bluetooth Devices → Pets → Activities**, followed by **Provisioning**; the **System** group holds **Logs**, **Services** and **Media**.
+
+## HTTPS Hint
+
+The container serves HTTP and HTTPS side by side with a self-signed certificate baked into the image. When the panel is opened over plain HTTP, a banner at the top of every page — including the login page — offers the same page over `https://`: the current path and query are kept, and the host is whichever one you reached the panel by. It is not shown over HTTPS, on a loopback address (`localhost`, `127.0.0.1`, `::1`), or when the hint is switched off. Dismissing it is remembered in the session only, so it comes back once the session has expired; a form post dismisses it and returns to the page it was shown on.
+
+The port is configurable because the shipped `docker-compose.yml` publishes HTTP and HTTPS on different ports (`8080:80` and `8081:443`), so a plain scheme swap would hit the HTTP port with a TLS handshake. `LOCALKIT_HTTPS_PORT` sets the port the link carries and that file sets it to `8081`; `0` drops the hint, and unset keeps a non-standard request port while omitting it at 80/443. Behind another reverse proxy that terminates TLS, set `LOCALKIT_TRUSTED_PROXIES` so the panel trusts the proxy's `X-Forwarded-*` headers and knows the connection is already encrypted — by default no proxy is trusted.
 
 ## Devices
 
@@ -13,7 +19,7 @@ Devices are shown as a **card grid** (without pagination), which refreshes every
 - An OTA-available icon when a firmware update is pending
 - For camera devices: a live **camera tile** — a cached still frame grabbed from the device's rtsp stream
 
-Every device action (**Start Feeding**, **Start Cleaning**, **Deep Clean**, **Reboot**, …) is available directly on the card, and the **Activities** button opens the device's [activity timeline](./activity-log).
+Every device action (**Start Feeding**, **Start Cleaning**, **Deep Clean**, **Reboot**, …) is available directly on the card, and the **Activities** button opens the [Activities page](./activity-log#activity-pages-in-the-web-ui) filtered to that device.
 
 Almost every action only appears while the device is **connected over MQTT** — a command sent to a device that is not listening would wait for a reply forever. The exception is **Reboot (Telnet)**, which is offered while the device is unreachable over MQTT: it uses the device's telnet login and is exactly the recovery path you would reach for when MQTT is the thing that is stuck.
 
@@ -39,8 +45,8 @@ Pets are shown as cards with the pet's first photo, species, weight, gender and 
 
 The dashboard shows two widgets:
 
-- **Recent Activity** — the 8 latest activity entries across all devices, each linking to the owning pet's or device's activity page
-- **Pet Event Counts** — per pet, per day, how many events of each type occurred over the last 3 days
+- **Last Activity** — the 8 latest activity entries across all devices, each with its device and pet tags, and a **View all** button that opens the [Activities page](./activity-log#activity-pages-in-the-web-ui)
+- **Pet Activity by Day** — per pet, per day, how many events of each type occurred over the last 3 days and how long they lasted; each day, pet and type opens the Activities page filtered to it, and device-level states such as `IDLE` or `WORKING` are left out
 
 ## Logs Page
 
