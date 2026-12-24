@@ -49,12 +49,17 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` when there is none |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Num Limit | `num_limit` | — | Firmware limit on the stored number of events |
 | Selected Sound | `selected_sound` | — | Raw sound id chosen for voice prompts, `-1` when none |
 
 `num_limit` and `selected_sound` are reported metadata; neither can be written over MQTT.
+
+::: info Where the IP address comes from
+The D3 firmware never reports its own address, so Localkit learns it from the MQTT broker: the broker publishes the source address of every connected client on `localkit/clients`, and Localkit stores it for the matching serial number. The sensor stays `unknown` until the device has connected once. If the broker only ever sees a Docker gateway address, set the address by hand in the **Network** section of the device page — the next connect that carries a real address overwrites it.
+:::
 
 ## Switches
 

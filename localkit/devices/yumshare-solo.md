@@ -56,7 +56,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `null` |
-| IP Address | `ip_address` | — | The device's local IP address |
+| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
 | Calibration Factor | `factor` | — | Device-side calibration factor the dispensed amount is divided by |

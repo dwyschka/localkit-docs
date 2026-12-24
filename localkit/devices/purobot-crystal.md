@@ -61,7 +61,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `CLEANING` |
 | Error | `error` | — | Active error (e.g. `door_closed`) or `Ok` |
-| IP Address | `ip_address` | — | The device's local IP address |
+| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
 | Last Used By | `last_used_by` | — | Pet detected at the litter box, if known |
 | Hertz | `hertz` | — | Camera frequency setting |
 | Scheduled Cleaning | `fixed_time_clear` | — | Scheduled cleaning state |

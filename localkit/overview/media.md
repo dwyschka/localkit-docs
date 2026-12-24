@@ -102,7 +102,7 @@ The device serves one stream, so the URL is always `rtsp://<device-ip>:<CAMERA_R
 
 All of this needs **ffmpeg** on the Localkit host: it grabs the thumbnails and remuxes the live view. The official container image installs it; on a bare-metal install, install it yourself or point `FFMPEG_BINARY` at a binary.
 
-Each thumbnail and live view also needs the device's **IP address**. Camera devices publish it as the `ip_address` sensor once they report it; if it stays empty, set it on the device page.
+Each thumbnail and live view also needs the device's **IP address**. Every device publishes it as the `ip_address` sensor: the broker reports the source address of each client on `localkit/clients` and Localkit stores it, so even the ESP32 models that never report an address in their state payload get one on their first connect. If the sensor stays `unknown`, set the address on the device page.
 
 ## Media Page
 
