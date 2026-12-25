@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased (beta)
-
-*The version number and release date of this section are not decided yet.*
+## 1.3.0 — December 25, 2026
 
 ### Devices
 

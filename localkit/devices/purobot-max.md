@@ -1,17 +1,9 @@
-# Petkit Purobot Max
+# 🔨 Petkit Purobot Max
 
 The Petkit Purobot Max is a self-cleaning litter box with a built-in camera, an **N50 purifying-liquid spray module**, and an **N60 deodorizer cartridge**. Localkit exposes its settings, state, and control actions as Home Assistant entities via MQTT.
 
-::: info No live stream, no snapshots
-The T5 camera is cloud/P2P based. Its firmware has no RTSP server, so Localkit publishes neither a stream nor a snapshot — only the camera *settings* are available. See [Known limitations](#known-limitations).
-:::
-
-::: info Not the Crystal
-The Purobot Max is a different device from the Purobot Crystal (T7) and the Purobot Ultra (T6). It has the N50 spray module, no waste-bag/NFC mechanism, and no sealing door. Some settings also accept different values than the other litter boxes — see [Select Controls](#select-controls).
-:::
-
-::: info Device type
-The PetKit app calls this model the T5 and uses device type `21` for it; the Purobot Ultra is `27`. The device-side controller binary Localkit talks to is called `ctrl_t5`, and where this page says the firmware has no setter for a key, `ctrl_t5` is the source.
+::: warning BETA
+The Integration of this device is currently in BETA, please report any issues you encounter on Github
 :::
 
 ## Installation
@@ -84,7 +76,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Service Status | `service_status` | — | Service status reported by the firmware |
 | Hertz | `hertz` | — | Camera frequency setting |
 
-`type_code`, `service_status`, and `hertz` are reported metadata; `ctrl_t5` has no setter for any of them.
+`type_code`, `service_status`, and `hertz` are reported metadata; `ctrl` has no setter for any of them.
 
 ## Binary Sensors (Read-only)
 
@@ -189,7 +181,7 @@ Besides the four buttons above, the device page offers the T5's own work modes. 
 | Stop Lightning | 7 | The light is on |
 | Pause / Continue / Terminate | running work mode | A cycle or maintenance is running |
 
-Pause, continue, and terminate echo the code of the cycle that is currently running, which is how `ctrl_t5` expects them. *Calibrate Litter* asks for confirmation before it starts the litter-weight calibration. *Reset State* clears the stored work mode and light state if a cycle got stuck; *Reset Error* clears the error sensor whenever there is one to clear.
+Pause, continue, and terminate echo the code of the cycle that is currently running, which is how `ctrl` expects them. *Calibrate Litter* asks for confirmation before it starts the litter-weight calibration. *Reset State* clears the stored work mode and light state if a cycle got stuck; *Reset Error* clears the error sensor whenever there is one to clear.
 
 ## Settings without Home Assistant entities
 
@@ -211,12 +203,11 @@ Each period is edited as one or more from/till minute pairs. `distrubMultiRange`
 
 ## Known limitations
 
-- **No camera stream and no snapshots.** The T5 camera is cloud/P2P based. Its firmware ships a local HTTP-FLV server but no RTSP server, so `camera`, `microphone`, `night`, `time_display`, `camera_light`, and the camera working-time window are everything that is exposed. There is no `stream`, no `last_snapshot`, and no recording trigger.
 - **N50/N60 resets are reminders only.** See the warning under [Actions](#actions-buttons).
 - **Scheduled cleaning and deodorizing are enable toggles only.** `fixed_time_clear` and `fixed_time_spray` switch the cloud-managed schedules on and off. The schedule rows themselves are not editable in Localkit, and Localkit answers the device's schedule request with an empty list so an unconfigured schedule cannot start cycles.
 - **Uninterrupted rotation is unverified.** The field (`downpos`) is accepted by the firmware, but the meaning of its values is not documented, and the T5 app hides that row. The toggle is available in the Localkit Web UI only, with no Home Assistant entity.
-- **`stopTime` and `softMode` are not modelled.** Both names appear in the firmware's device info and in payloads the app sends, but `ctrl_t5` has no setter for them, so they are neither exposed nor documented as settings.
-- **No waste bag and no sealing door.** The T5 has no bag/NFC mechanism (`ctrl_t5`'s trash-bag authentication handler is an empty stub), so there is no *Pack Waste Bag* or *Toggle Door* action, unlike the Purobot Ultra (T6).
+- **`stopTime` and `softMode` are not modelled.** Both names appear in the firmware's device info and in payloads the app sends, but `ctrl` has no setter for them, so they are neither exposed nor documented as settings.
+- **No waste bag and no sealing door.** The T5 has no bag/NFC mechanism (`ctrl`'s trash-bag authentication handler is an empty stub), so there is no *Pack Waste Bag* or *Toggle Door* action, unlike the Purobot Ultra (T6).
 - **The selected sound needs the app's sound list.** `selected_sound` accepts a raw sound id; the names are provided by the PetKit app, not by Localkit.
 
 ## How to connect

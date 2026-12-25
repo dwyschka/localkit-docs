@@ -1,26 +1,22 @@
-# Petkit Purobot Ultra
+# 🔨 Petkit Purobot Ultra
 
 The Petkit Purobot Ultra is a self-cleaning litter box with a built-in camera, a **waste-packaging unit** that packages the waste into a bag (with NFC bag authentication), a **sealing door**, and a **pan motor** for the camera. Localkit exposes its settings, state, and control actions as Home Assistant entities via MQTT.
+
+::: warning BETA
+The Integration of this device is currently in BETA, please report any issues you encounter on Github
+:::
 
 ::: info Waste packing, not spraying
 The Ultra has no purifying-liquid spray module, no N60 deodorizer cartridge, and no cardboard liner. Instead of spraying, it packages the waste into a bag and seals the door. See [How it differs from the other Purobot models](#how-it-differs-from-the-other-purobot-models).
 :::
 
-::: info Not the Crystal, not the Max
-The Purobot Ultra is a different device from the Purobot Crystal (T7) and the Purobot Max (T5). It is derived from the Crystal and speaks the same Aliyun thing-model protocol, but it adds the waste-packaging unit, the sealing door, and the pan motor, and it drops the N60 cartridge and the spray unit.
-:::
-
-::: info Device type
-The PetKit app calls this model the T6 and uses device type `27` for it; the Purobot Max is `21`. The device-side controller binary Localkit talks to is called `ctrl_t6`, and where this page says the firmware has no setter for a key, `ctrl_t6` is the source.
-:::
-
 ## How it differs from the other Purobot models
 
 - **No N60 cartridge and no cardboard liner.** Neither consumable exists on this device, so there is no *Reset N60*, no *Reset Cardboard*, and no "next change" sensor for either. The only consumable localkit tracks is a locally bookkept desiccant reminder.
-- **No spray unit.** There is no spray topic (`spray_over`) and no spray-specific settings. A cycle finishes on `dump_over`, `smooth_over`, `melt_over`, `correct_over`, `sand_correct_over`, or `package_over` instead — the names come from `ctrl_t6`'s own event symbols. Each of them clears the working state; without that, a cycle would leave the device stuck on `CLEANING`.
+- **No spray unit.** There is no spray topic (`spray_over`) and no spray-specific settings. A cycle finishes on `dump_over`, `smooth_over`, `melt_over`, `correct_over`, `sand_correct_over`, or `package_over` instead — the names come from `ctrl`'s own event symbols. Each of them clears the working state; without that, a cycle would leave the device stuck on `CLEANING`.
 
   The *Deodorize* action (work mode `2`) still exists — it is a family-shared code, confirmed on the Pura Max and the Crystal. But `Device.php` notes that the codes `2`, `4`, and `7` are "already reported through their own dedicated `*_over` topics", and on this device there is no `spray_over`; the class does not say which topic completes a deodorize cycle. The action is offered, but its completion is genuinely ambiguous in the source. The **Purifying Liquid Reminder** toggle (`spray_tip`) is likewise an inherited firmware field, not evidence of a spray module.
-- **A waste-packaging unit.** Packing a bag is the only command that makes `ctrl_t6` call out to the Petkit cloud for NFC bag authentication. It completes on `package_over`.
+- **A waste-packaging unit.** Packing a bag is the only command that makes `ctrl` call out to the Petkit cloud for NFC bag authentication. It completes on `package_over`.
 - **A sealing door.** It is a single toggle, not an open/close pair — see [Actions (Web UI)](#actions-web-ui).
 - **Its own `wander` events.** The firmware posts `wander_over` for a pet loitering around the box without using it; the Crystal does not have this.
 - **A pan motor.** The Crystal and Max have a fixed camera. The Ultra can pan — with the caveat in [Pan control](#pan-control).
@@ -30,19 +26,19 @@ The PetKit app calls this model the T6 and uses device type `27` for it; the Pur
 
 Localkit is installed through the **Provisioning** entry in the Web UI navigation — see [Bluetooth Provisioning](../overview/provisioning). The Purobot Ultra is declouded over telnet, like the other Ingenic/embedded Linux models, and it does **not** need to be opened: provisioning hands it your WiFi credentials and this server's address over Bluetooth, and while it is being set up Localkit answers every heartbeat with a command that starts the device's built-in telnetd. Once provisioning has succeeded, that telnetd is running and you reach the device shell with the credentials from [How to connect](#how-to-connect).
 
-In that shell, run the Localkit install script for the T6. The scripts are published per model from the Localkit tool host as `/scripts/<model>/<version>/install`, where `<model>` is the device's model code — `t7` for the Crystal, `t5` for the Max, and so on. The Purobot Ultra's model code is `t6`, so the path has the shape:
+In that shell, run the install script for the T6:
 
+```shell
+wget -qO- http://tool.localkit.io/scripts/t6/1.0.0/install | sh
 ```
-http://tool.localkit.io/scripts/t6/<version>/install
-```
-
-Use the script version the **Provisioning console prints**; that output is authoritative. This page deliberately does not pin a version: `tool.localkit.io` was answering HTTP 500 on every path, including already-documented ones, when this page was written, so no T6 script version could be verified. If the console shows a version, substitute it for `<version>`.
 
 The script downloads all necessary files, places them in the correct directory, and patches the app-run script. Reboot the device afterwards to activate the changes.
 
-::: info Uninstall
-Every install script has a matching uninstall script at the same path with `uninstall` instead of `install`, which removes the files again and restores the original app-run script.
-:::
+To remove Localkit again:
+
+```shell
+wget -qO- http://tool.localkit.io/scripts/t6/1.0.0/uninstall | sh
+```
 
 ## Supported Features
 
@@ -81,7 +77,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
 | Next Desiccant Change in Days | `desiccant_durability_in_days` | d | Days remaining until the desiccant should be replaced |
 
-`type_code`, `service_status`, and `hertz` are reported metadata; `ctrl_t6` has no setter for any of them. `desiccant_durability_in_days` is computed by Localkit from its own bookkeeping — the device has no desiccant counter.
+`type_code`, `service_status`, and `hertz` are reported metadata; `ctrl` has no setter for any of them. `desiccant_durability_in_days` is computed by Localkit from its own bookkeeping — the device has no desiccant counter.
 
 ## Binary Sensors (Read-only)
 
@@ -270,9 +266,6 @@ The litter and packaging thresholds (`sandSetUseConfig`, `sandFullWeight`, `pack
 - **The desiccant is a local reminder.** `desiccant_durability` and `desiccant_durability_in_days` are Localkit bookkeeping. No app screen or wire key for a desiccant was found on this device.
 - **`melt` has no known trigger.** The firmware emits `melt_over` and Localkit listens for it so a cycle cannot get stuck, but no button for it exists in the app under any label, so it is not offered anywhere.
 - **Dumping is not separately triggered.** Work mode `1` is documented in the firmware path, but the app has no button that starts it — the device enters it on its own during a cleaning cycle.
-- **The install-script version is not pinned.** See [Installation](#installation).
-- **The tool host was unavailable.** `tool.localkit.io` returned HTTP 500 on every path, including already-documented ones, when this page was written. That is why the install path is shown as a shape rather than a working URL.
-
 ## How to connect
 
 To access the device:
