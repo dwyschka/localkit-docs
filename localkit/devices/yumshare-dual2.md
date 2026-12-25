@@ -23,6 +23,7 @@ The script downloads all necessary files, places them in the correct directory, 
 ## Supported Features
 
 - ✅ Manual feed trigger with per-hopper amounts
+- ✅ Home Assistant feed buttons for each hopper
 - ✅ Feeding schedules with per-hopper amounts
 - ✅ Per-hopper calibration factors
 - ✅ Camera control (enable/disable)
@@ -45,7 +46,13 @@ These appear as **Button** entities in Home Assistant.
 | Name | Technical Name | Description |
 |------|-----------------|-------------|
 | Feed | `action_feed` | Dispenses the configured amounts from both hoppers immediately |
+| Feed Hopper 1 | `action_feed_hopper_1` | Dispenses the configured **Feed Amount Hopper 1** from hopper 1 only, leaving hopper 2 at `0` |
+| Feed Hopper 2 | `action_feed_hopper_2` | Dispenses the configured **Feed Amount Hopper 2** from hopper 2 only, leaving hopper 1 at `0` |
 | Reset Desiccant | `action_reset_desiccant` | Restarts the desiccant countdown from today |
+
+::: info Feeding a single hopper
+**Feed Hopper 1** and **Feed Hopper 2** read the same **Feed Amount Hopper 1** / **Feed Amount Hopper 2** number entities the **Feed** button uses, but send `0` for the other hopper. This lets you top up one hopper without dispensing the other. Both buttons publish on the device's `action/start` topic with the payloads `{"action": "feed_hopper_1"}` and `{"action": "feed_hopper_2"}`.
+:::
 
 ## Sensors (Read-only)
 
