@@ -9,6 +9,7 @@
 - **Petkit Purobot Ultra** (T6, device type `27`) — self-cleaning litter box with a waste-packaging unit, a sealing door and a pan motor. The live view gets pan controls, served by the device's own `rptz` server, and the device takes part in pet recognition (`discern`).
 - A device whose type has no implementation yet is no longer rejected: sign-up, server info, device info and the heartbeat are answered, so it stays on this server instead of going back to the PetKit cloud. It is listed as *Unknown Device (`<type>`)* with an **unknown device** badge, gets no actions, settings or state parsing, and everything it publishes over MQTT is written to `storage/logs/localkit_unknown_topics.log` as the starting point for real support.
 - Purobot Max and Purobot Ultra can relay for BLE devices as **Bluetooth proxies**.
+- **Petkit Yumshare Dual**: two new Home Assistant buttons, **Feed Hopper 1** (`action_feed_hopper_1`) and **Feed Hopper 2** (`action_feed_hopper_2`), dispense from a single hopper. Each uses its configured **Feed Amount Hopper 1** / **Feed Amount Hopper 2** and sends `0` for the other hopper, so one hopper can be topped up without dispensing the other. Both are also reachable on the device's `action/start` topic with the payloads `{"action": "feed_hopper_1"}` and `{"action": "feed_hopper_2"}`.
 
 ### Features
 

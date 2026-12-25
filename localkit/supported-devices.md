@@ -89,6 +89,7 @@ Automatic dual-hopper pet feeder with a built-in camera, microphone, and AI-base
 
 Supported:
 - ✅ Manual feed trigger with per-hopper amounts
+- ✅ Home Assistant feed buttons for each hopper
 - ✅ Feeding schedules with per-hopper amounts
 - ✅ Per-hopper calibration factors
 - ✅ Camera, microphone, night vision
