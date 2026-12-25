@@ -3,7 +3,13 @@
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.
 
 ::: info
-ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Eversweet Ultra) or via serial access (Yumshare Solo).
+ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) or via serial access (Yumshare Solo).
+
+Every model is set up through **Provisioning** in the Web UI: the device gets its WiFi credentials and this server's address over Bluetooth, and the answer to its heartbeat starts the built-in `telnetd`. See each device page for its install script.
+:::
+
+::: tip No casing has to be opened for the telnet models
+The telnet models above are set up with **[Bluetooth Provisioning](./overview/provisioning)** straight from the panel: the device gets your WiFi credentials and this server's address over Bluetooth, and Localkit starts its built-in telnetd for you, so you only log in over telnet and run the install script. See [Yumshare Solo](./devices/yumshare-solo#physical-access) for the one model where serial access is still documented as the fallback.
 :::
 
 ## Petkit Pura Max (ESP32)
@@ -21,6 +27,7 @@ Supported:
 - ✅ Do-not-disturb scheduling
 - ✅ Kitten protection mode
 - ✅ Error reporting
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/pura-max)
@@ -37,8 +44,10 @@ Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
 - ✅ Food level warning
+- ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Feed sound, indicator light, and child lock
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/fresh-element-solo)
@@ -58,10 +67,12 @@ Automatic pet feeder with portion control and feeding schedules.
 Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
-- ✅ Food level warning
+- ✅ Food level warning (with a **Food Level** sensor and a `food_low` state)
+- ✅ Bowl weight sensor
 - ✅ Desiccant tracking
 - ✅ Child lock
 - ✅ Feed sound prompt
+- ✅ IP address, learned from the broker
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/fresh-element-3)
@@ -78,6 +89,7 @@ Automatic dual-hopper pet feeder with a built-in camera, microphone, and AI-base
 
 Supported:
 - ✅ Manual feed trigger with per-hopper amounts
+- ✅ Home Assistant feed buttons for each hopper
 - ✅ Feeding schedules with per-hopper amounts
 - ✅ Per-hopper calibration factors
 - ✅ Camera, microphone, night vision
@@ -87,7 +99,7 @@ Supported:
 - ✅ Pet recognition (discern)
 - ✅ Bluetooth Proxy
 
-[Full documentation →](./devices/yumshare-dual)
+[Full documentation →](./devices/yumshare-dual2)
 
 ---
 
@@ -96,7 +108,7 @@ Supported:
 ![Petkit Yumshare Solo](./public/yumshare-solo.png)
 
 ::: warning
-No OTA support. To enable local control, you need to open the device and connect via serial.
+No OTA support. To enable local control, provision the device over Bluetooth and run the install script over telnet — the device does not have to be opened or soldered. Serial access remains the fallback if the device cannot be provisioned.
 :::
 
 Automatic pet feeder with a built-in camera, motion detection, and AI-based pet and eating detection.
@@ -105,10 +117,10 @@ Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
 - ✅ Camera, microphone, night vision
-- ✅ Snapshot capture
 - ✅ Motion, pet visit, and eating detection
 - ✅ Adjustable detection sensitivity
 - ✅ Volume control
+- ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Bluetooth Proxy
 
@@ -131,11 +143,67 @@ Supported:
 - ✅ Litter leveling
 - ✅ N60 deodorant crystal and cardboard tray tracking
 - ✅ Kitten protection mode
-- ✅ Camera, snapshots, and pet visit detection
+- ✅ Camera and pet visit detection
 - ✅ Health monitoring (urine pH, occult blood, loose stool recognition)
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/purobot-crystal)
+
+---
+
+## Petkit Purobot Max (Ingenic / Embedded Linux)
+
+::: warning
+No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
+:::
+
+Self-cleaning litter box with a built-in camera, the N50 purifying-liquid spray module, and the N60 deodorizer cartridge. Distinct from the Purobot Crystal: it has the spray module, and its camera is cloud/P2P based, so there is no live stream and no snapshots.
+
+Supported:
+- ✅ Automatic and manual cleaning cycles, with pause/resume/terminate
+- ✅ Litter dumping, smoothing, recovering, and calibration
+- ✅ Maintenance mode
+- ✅ N50 spray module (auto, deep, scheduled)
+- ✅ N60 cartridge tracking
+- ✅ Light unit (start/stop)
+- ✅ Litter weight, fill level, and usage monitoring
+- ✅ Kitten protection mode
+- ✅ Camera and microphone settings, night vision, timestamp overlay
+- ✅ Motion, pet appearance, and toilet-use detection
+- ✅ pH detection
+- ✅ Speech settings and do-not-disturb periods
+- ✅ Child lock
+- ✅ Bluetooth Proxy
+
+[Full documentation →](./devices/purobot-max)
+
+---
+
+## Petkit Purobot Ultra (Ingenic / Embedded Linux)
+
+::: warning
+No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
+:::
+
+Self-cleaning litter box with a built-in camera, a **waste-packaging unit** with NFC bag authentication, a **sealing door**, and a **pan motor**. Derived from the Purobot Crystal and using the same protocol, but it has no N60 cartridge, no liner, and no spray unit — it packages the waste and seals the door instead.
+
+Supported:
+- ✅ Automatic and manual cleaning cycles, with pause/resume/terminate
+- ✅ Litter leveling and recovering (pan motor back to its parked position)
+- ✅ Waste-packaging unit (pack a bag, with NFC bag authentication)
+- ✅ Sealing door toggle
+- ✅ Lightning (UV) light unit (start/stop)
+- ✅ Desiccant tracking
+- ✅ Camera: live RTSP stream and pan control
+- ✅ Camera and microphone settings, night vision, timestamp overlay
+- ✅ Motion, pet appearance, wander, and toilet-use detection
+- ✅ Pet recognition (discern)
+- ✅ pH detection and loose stool mode
+- ✅ Speech settings and do-not-disturb periods
+- ✅ Child lock and home mode overrides
+- ✅ Bluetooth Proxy
+
+[Full documentation →](./devices/purobot-ultra)
 
 ---
 
@@ -153,7 +221,7 @@ Supported:
 - ✅ Automatic drain & refill / drain & flush cycles
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
-- ✅ Camera, snapshots, and live stream
+- ✅ Camera and live stream
 - ✅ Pet appearance and drinking detection with pet recognition (discern)
 - ✅ Water tank monitoring with alerts
 - ✅ Bluetooth Proxy

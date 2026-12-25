@@ -1,31 +1,100 @@
 # Changelog
 
-## 1.1.0 — Unreleased (beta)
+## 1.3.0 — December 25, 2026
 
 ### Devices
 
-- **Petkit Eversweet Ultra** — smart water fountain with camera, heater, automatic water change, and cube consumable tracking
-- **Petkit Purobot Crystal** — self-cleaning crystal litter box with camera, deodorizing spray, and health monitoring
-- **Petkit Yumshare Dual** — dual-hopper camera feeder with per-hopper feeding amounts and calibration factors
-- **Petkit W5** — now fully controllable over BLE (power, mode, filter reset) and exposes all state values to Home Assistant
-- Any WiFi device can now act as a **Bluetooth proxy** for BLE devices (previously Pura Max only)
+- **Fresh Element 3**: the hopper level is now reported properly — `0` (empty) sets `food_empty`, `1` (running low) sets the new `food_low` error, and `2` (enough) clears a food warning (`food_empty` or `food_low`) without touching an unrelated fault such as a bowl or motor error. A **Food Level** sensor (`Empty`, `Low`, `Ok`, `Unknown`) and a **Bowl Weight** sensor (`bowl_weight`, grams, taken from the eat and feed event reports) are published; the bowl weight is also shown in a read-only field in the device form. The **Surplus** number accepts up to `500` g and explains that scheduled feeds are skipped while the bowl is above it, while manual feeds bypass the check.
+- **Petkit Purobot Max** (T5, device type `21`) — self-cleaning litter box with the N50 purifying-liquid spray and the N60 deodorizer cartridge. Its firmware has no RTSP server (the camera is cloud/P2P based), so it is not exposed as a camera entity.
+- **Petkit Purobot Ultra** (T6, device type `27`) — self-cleaning litter box with a waste-packaging unit, a sealing door and a pan motor. The live view gets pan controls, served by the device's own `rptz` server, and the device takes part in pet recognition (`discern`).
+- A device whose type has no implementation yet is no longer rejected: sign-up, server info, device info and the heartbeat are answered, so it stays on this server instead of going back to the PetKit cloud. It is listed as *Unknown Device (`<type>`)* with an **unknown device** badge, gets no actions, settings or state parsing, and everything it publishes over MQTT is written to `storage/logs/localkit_unknown_topics.log` as the starting point for real support.
+- Purobot Max and Purobot Ultra can relay for BLE devices as **Bluetooth proxies**.
+- **Petkit Yumshare Dual**: two new Home Assistant buttons, **Feed Hopper 1** (`action_feed_hopper_1`) and **Feed Hopper 2** (`action_feed_hopper_2`), dispense from a single hopper. Each uses its configured **Feed Amount Hopper 1** / **Feed Amount Hopper 2** and sends `0` for the other hopper, so one hopper can be topped up without dispensing the other. Both are also reachable on the device's `action/start` topic with the payloads `{"action": "feed_hopper_1"}` and `{"action": "feed_hopper_2"}`.
 
 ### Features
 
-- Full Home Assistant entity platform with **event entities**: every activity (eat, drink, detect, cleaning, error) fires an event in Home Assistant
-- **Pet recognition (discern)**: pet photos are served to camera devices for identification; recognized pet names appear on activities and as "Last Used By"
-- **Activity log**: per-device and per-pet activity timelines with attached camera recordings, plus dashboard widgets (Recent Activity, Pet Event Counts per day)
-- **Object storage emulation** (S3/Garage): devices upload event images and videos locally; media is decrypted in place and `.ts` recordings are automatically converted to browser-playable MP4
-- Camera thumbnails (go2rtc still frames) on the device cards and a live stream in the device edit view
-- New **Media** page to browse, download, and delete uploaded media, and a new **Logs** page to view, download, clear, and delete log files
-- Redesigned Web UI: top-bar navigation, card-based Devices & Pets pages, device actions on the cards, per-device debug mode, and a "Reset Config" action
-- Feeding schedules are now stored in dedicated database tables and pushed reliably to the device (extensive wire-format fixes, per-hopper amounts `a1`/`a2` for the Yumshare Dual)
-- Daily automatic cleanup of old activity entries and media, with configurable retention (`LOCALKIT_ACTIVITY_RETENTION_DAYS`, `LOCALKIT_MEDIA_RETENTION_DAYS`)
-- Docker: bundled Garage S3 storage service in `docker-compose.yml`
+- **Activities page**: all logged activity is browsed on one **Activities** page in the top navigation with shared filters — devices, pets (including **Unknown**), activity types, media kind, date range, time of day and a maximum result count. The **Activities** buttons on device and pet cards and the old per-device / per-pet URLs open the same page scoped to that record. Filters are kept in the URL; the dashboard widgets link into the page, and the **Pet Activity by Day** widget now also shows event durations and leaves device-level states out.
+- **Calibration factor** on the Fresh Element Solo and Yumshare Solo is now an editable **Number** entity in Home Assistant (`0–100`, `0` turns the conversion off) instead of a read-only diagnostic sensor, and the field in the device form is editable too. Both describe the factor as grams per portion: the feeder dispenses whole portions (`amount / factor`, rounded down) and reports each one as this many grams. The Yumshare Dual's hopper factor help texts say the same.
+- **Provisioning server default**: the address devices are told to call is resolved in one place — `PETKIT_PROVISION_SERVER` (whole URL) wins over `PETKIT_LOCAL_IP` (bare host, wrapped in `http://<ip>/6/`), and with neither set it is PetKit's own European API, `http://api-eu.petkt.com/6/`. The Bluetooth wizard and both `dev_serverinfo` answers (HTTP and MQTT) hand out the same address again.
+- **Plain-HTTP hint**: when the panel is opened over HTTP, a banner on every page — including the login page — links to the same page over `https://`. The port comes from `LOCALKIT_HTTPS_PORT` (`0` disables the hint); trusted reverse proxies are opted into via `LOCALKIT_TRUSTED_PROXIES`. Dismissing it is remembered in the session only.
+- A Home Assistant command now reloads the device before it is applied, so a setting changed in the panel or a state reported by the device since `localkit:homeassistant` started is no longer overwritten by the copy the process loaded at startup.
+- New devices can be pointed at Localkit **over Bluetooth, straight from the panel**: open **Provisioning**, put the device into pairing mode and hand it your WiFi credentials, this server's address and its timezone. No PetKit app, no cloud account and no DNS redirect. Web Bluetooth needs a secure page and a Chromium-based browser; the credentials go from the browser to the device and never reach this server.
+- A provisioned device is told to start its built-in `telnetd` through the heartbeat answer, and the wizard offers to run the install script on it directly. Setting a device up no longer requires opening it or soldering on a serial header first.
+- **Activity events** for the feeders: every feed publishes a `dispense` event with source (schedule/remote/manual), success, real amount(s), result and error code, and the documented error events are published for all devices rather than only the Purobot Crystal.
+- **Delayed Cleaning** offers the same interval list on all four litter boxes instead of four different ones. The Purobot Max keeps its separate `auto_interval_min` setting.
+- **Reset Desiccant** is available as a Home Assistant button for the four feeders, instead of only in the device list.
+- **Petkit W5**: the short state report the Bluetooth proxy relays on its own is merged over the last known state, so settings it does not carry are no longer blanked; a report echoed back can no longer undo a change that has just been sent; the binary sensors publish the `on`/`off` payloads Home Assistant expects; writes wait until the proxy holds a connection to the fountain instead of being dropped; and Eversweet Max Cordless (`CTW3`) CMD 230 status frames are decoded as well.
+- The hopper-based feeders (D4H/D4SH) handle their surplus setting correctly, and a feed that the surplus control skips now says so in the activity log.
+- Activity timestamps now honour `APP_TIMEZONE` instead of a hardcoded `Europe/Berlin`, and are formatted for the configured app locale.
+- Schedule fixes: the `:18` offset that kept D4SH scheduled feeds from firing is gone, schedule times are normalised to whole minutes, and the edit form no longer resets times to `00:01` or drops unsubmitted configuration.
+- OTA firmware is served as full-file `200` responses, so devices no longer stall on partial downloads.
+- Camera previews are grabbed straight from the device's RTSP stream.
+- **Every device now learns its IP address from the MQTT broker.** The broker publishes the source address of each connected client on `localkit/clients`, and Localkit stores it for the device with the matching serial number. This is the only automatic source for the ESP32 models (Pura Max, Fresh Element 3, Fresh Element Solo), whose firmware never reports an address: they gain an `ip_address` diagnostic sensor and an **IP Address** field under **Network** in the device page. The value stays `unknown` until the first connect, is kept across a disconnect, and a manual entry is used until the next connect delivers a real address. The Purobot Max keeps its **Keep manual IP** switch, which stops the learned address from replacing a typed one.
+- **Pura Max**: the `unit` and `language` selects now keep their chosen value. *Pound* was sent as the value the state template reads back as *Kilogram*, so the weight unit could not be switched; *Japanese* was sent as `js_JP`, which is not a locale, so the select fell back to *French*. Both selects store the value the device expects again. The Purobot Max and Purobot Ultra are unaffected — they publish `unit` as a plain `0`/`1` and translate nothing.
+- **Fresh Element Solo**: `food_empty` now clears as soon as a refilled hopper reports food again, instead of lingering until the device's next full state report. The Solo's `feed_start` and `feed_over` reports carry a `state` block with only the fields that changed, and its `food` value is applied directly — `0` sets `food_empty`, `1` clears it only if that is the current error, and a report without a `food` field leaves the error alone.
+- **Purobot Ultra**: the **Error** sensor no longer reports `door_closed` for reports that carry no door field. A `pet_discern` post, for example, used to be read as "door is `0`" and set the error on a device with the door shut; the door field is now only evaluated when the report actually contains it.
+
+### Removed / Breaking changes
+
+- On the Fresh Element Solo and Yumshare Solo the read-only `sensor.<device>_factor` is gone; **Calibration Factor** is now a `number` entity (`number.<device>_factor`). Discovery clears the retired sensor with an empty retained payload, so Home Assistant drops it on the next discovery; if it lingers as an unavailable entity, delete it.
+- The **snapshot capture** was removed from every camera device. The `last_snapshot` **Image** entity is gone from the **Purobot Crystal, Purobot Ultra and Yumshare Solo** — the three devices that published it; Eversweet Ultra and Yumshare Dual never did. The cause was that the capture had no trigger left: the action existed in the device definition but no panel button or Home Assistant entity reached it, so the image could never be filled. **If you have `image.<device>_last_snapshot` in Home Assistant, delete the orphaned entity** — it will not come back. The RTSP live stream, camera thumbnails and the **Stream URL** sensor are unaffected.
 
 ### Technical
 
-- Upgraded to Laravel 13 and Filament 5
+- Shared CSS and JavaScript for the activity pages was moved out of the page templates into registered assets (`petkit-activities.css`, `petkit-timeline.css`, `petkit-activity-detail.css`, `petkit-event-counts.css`, `petkit-activities.js`), with `petkit-pet-activities.css` and `petkit-recent-activity.css` dropped. No user-visible change beyond the Activities redesign.
+- Configuration now lists **retired discovery entities** (`retiredDiscoveryEntities()`); discovery clears each with an empty retained payload so an entity that changed type does not linger in Home Assistant.
+- The device address for provisioning is resolved in one place (`App\Petkit\ProvisionServer`): the wizard and both `dev_serverinfo` responses (HTTP and MQTT) read it, and `PETKIT_LOCAL_IP` no longer has a `127.0.0.1` default. `LOCALKIT_STORAGE_ENDPOINT` still reads `PETKIT_LOCAL_IP` on its own.
+- The camera stack moved from **go2rtc to raptor**. The device stream is plain RTSP (`rtsp://<ip>:8554/stream0`), localkit remuxes it with ffmpeg to MPEG-TS for playback in the browser, and the go2rtc binary and its config were removed from the device payloads. Pan control goes through raptor's `rptz`.
+- Per-device configuration and entity definitions were split into shared concerns, so the same entity, camera-stream, cleaning-option and schedule logic is no longer copied into every device class.
+- Time settings are entered with minute and second pickers in the panel, so the schedule and cleaning delays use the unit the firmware expects.
+- The broker publishes client addresses on `localkit/clients` in a second payload shape next to the bare client id; Localkit accepts both, so an old app keeps working against a new broker and the reverse. An IPv4-mapped IPv6 prefix (`::ffff:`) is stripped from the address, and the address is written together with the connection flag in one save, only when it changed.
+
+## 1.2.0 — August 30, 2026
+
+### Devices
+
+- **Petkit Eversweet Ultra** — smart water fountain with a built-in camera, a heater, automatic water change (drain and refill), separate clean and waste water tanks, and a replaceable filter cube. Fully controllable from Home Assistant, including refill, drain, deep clean, drain and flush, and the cube and add-water resets.
+
+### Features
+
+- Full Home Assistant entity platform with **event entities**: every activity (eat, drink, detect, cleaning, error) fires an event in Home Assistant. The old pet/move/eat/drink "detected" binary sensors were replaced by these events.
+- **Pet recognition (discern)**: pet photos are served to camera devices for identification; recognized pet names appear on activities and as "Last Used By".
+- **Activity log**: per-device and per-pet activity timelines with attached camera recordings and a detail view, plus dashboard widgets for the last activity and for pet activity per day. Duplicate entries are collapsed by event id.
+- **Object storage emulation** (S3/Garage): devices upload event images and videos locally; media is decrypted in place and `.ts` recordings are automatically converted to browser-playable MP4.
+- Camera thumbnails (an ffmpeg still frame from the device's go2rtc, cached) on the device cards.
+- New **Media** page to browse, download, and delete uploaded media, and a new **Logs** page to view, download, clear, and delete log files.
+- Redesigned Web UI: top-bar navigation, card-based Devices & Pets pages, device actions on the cards, pet photos and colours, and a "Reset Config" action.
+- Feeding schedules are now stored in dedicated database tables and pushed reliably to the device (extensive wire-format fixes, per-hopper amounts `a1`/`a2` for the Yumshare Dual).
+- Daily automatic cleanup of old activity entries and media, with configurable retention (`LOCALKIT_ACTIVITY_RETENTION_DAYS`, `LOCALKIT_MEDIA_RETENTION_DAYS`).
+- **Petkit W5** — now fully controllable over BLE (power, mode, filter reset) and exposes all state values to Home Assistant.
+- Firmware updates: the device now reports OTA start and completion, a failed update surfaces as the device error, and a device that is stuck can be rebooted from the panel over telnet (the unreliable MQTT reboot was removed).
+- Docker: bundled Garage S3 storage service in `docker-compose.yml`.
+
+### Technical
+
+- Upgraded to Laravel 13 and Filament 5. The Activities timeline and the log viewer were rewritten as native Filament 5 pages instead of plugins.
+
+## 1.1.0 — August 4, 2026
+
+### Devices
+
+- **Petkit Purobot Crystal** (T7) — self-cleaning litter box for crystal litter with a built-in camera, a deodorizing spray unit, N60 and cardboard consumable tracking, and health monitoring. Adds the deodorize and level actions, more detection sensitivities, and reset actions for both consumables.
+- **Petkit Fresh Element 3** (D3) — automatic feeder with feeding schedules, food level warning, desiccant tracking, and the surplus settings.
+- **Petkit Yumshare Dual** (D4SH) — dual-hopper camera feeder. Each feeding, manual or scheduled, carries a separate amount for both hoppers (`amount1`/`amount2`), both hopper calibration factors are available in Home Assistant and the panel, and an amount of `0` is allowed. Starting a feed by hand asks for the amount(s).
+- Every WiFi device now implements the Bluetooth proxy interface, so any of them can relay for a BLE device (before, only the Pura Max, Fresh Element Solo and Yumshare Solo could). The K3 still links to a Pura Max.
+- The Purobot Crystal and Yumshare Dual gain an **IP address** sensor in Home Assistant.
+
+### Features
+
+- Firmware updates: devices are checked against a firmware repository, an available update is shown on the device and can be installed with a **Check OTA** action. The firmware can be proxied through localkit under the hostname the device expects, and devices can be rebooted over MQTT.
+- **Per-device debug mode**: all incoming HTTP requests from a device are logged to its own log file.
+- Unmatched PetKit endpoints are recorded in a dedicated log instead of failing silently.
+- Additional device actions (reset working state, reboot, reset desiccant), the sand-saving switch for the Pura Max, and the K3 device-info and sandtray endpoints, including the missing K3 route for the Pura Max.
+
+### Technical
+
+- The bundled go2rtc service was dropped. Every camera device runs its own go2rtc on its local IP, and the panel now talks to that instance directly (`/stream.html`, `/api/frame.jpeg`) instead of to a central one.
+- The firmware repository, the firmware proxy and the OTA repository URL are configurable in `config/localkit.php`.
 
 ## 1.0.0 — April 6, 2026
 

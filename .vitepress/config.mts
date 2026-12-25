@@ -21,11 +21,13 @@ export default defineConfig({
           { text: 'Installation', link: '/overview/installation' },
           { text: 'DNS', link: '/overview/dns' },
           { text: 'Web UI', link: '/overview/web-ui' },
+          { text: 'Bluetooth Provisioning', link: '/overview/provisioning' },
           { text: 'Media & Object Storage', link: '/overview/media' },
           { text: 'Activity Log', link: '/overview/activity-log' },
           { text: 'FAQ', link: '/overview/faq' },
           { text: 'Screenshot', link: '/overview/screenshot' },
           { text: 'Changelog', link: '/overview/changelog' },
+          { text: 'Credits', link: '/overview/credits' },
         ]
       },
       {
@@ -38,13 +40,30 @@ export default defineConfig({
         text: 'Devices',
         items: [
           { text: 'Overview', link: '/supported-devices' },
-          { text: 'Petkit Pura Max', link: '/devices/pura-max' },
-          { text: '🔨 Petkit Fresh Element 3', link: '/devices/fresh-element-3' },
-          { text: 'Petkit Fresh Element Solo', link: '/devices/fresh-element-solo' },
-          { text: 'Petkit Yumshare Dual', link: '/devices/yumshare-dual' },
-          { text: 'Petkit Yumshare Solo', link: '/devices/yumshare-solo' },
-          { text: 'Petkit Purobot Crystal', link: '/devices/purobot-crystal' },
-          { text: 'Petkit Eversweet Ultra', link: '/devices/eversweet-ultra' },
+          {
+            text: 'Litter',
+            items: [
+              { text: 'Petkit Pura Max', link: '/devices/pura-max' },
+              { text: 'Petkit Purobot Crystal', link: '/devices/purobot-crystal' },
+              { text: '🔨 Petkit Purobot Max', link: '/devices/purobot-max' },
+              { text: '🔨 Petkit Purobot Ultra', link: '/devices/purobot-ultra' },
+            ]
+          },
+          {
+            text: 'Feeder',
+            items: [
+              { text: '🔨 Petkit Fresh Element 3', link: '/devices/fresh-element-3' },
+              { text: 'Petkit Fresh Element Solo', link: '/devices/fresh-element-solo' },
+              { text: 'Petkit Yumshare Dual (Gen 2)', link: '/devices/yumshare-dual2' },
+              { text: 'Petkit Yumshare Solo (Gen 1)', link: '/devices/yumshare-solo' },
+            ]
+          },
+          {
+            text: 'Water Fountain',
+            items: [
+              { text: 'Petkit Eversweet Ultra', link: '/devices/eversweet-ultra' },
+            ]
+          },
         ]
       },
       {

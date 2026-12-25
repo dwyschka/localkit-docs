@@ -1,14 +1,29 @@
-# Petkit Yumshare Dual
-
-::: warning No OTA Support
-The Yumshare Dual **Gen2** (D4H2) runs on an Axera embedded Linux platform and does **not** support OTA firmware updates. To enable local control, you can access the device over telnet — no soldering or opening the device required (see [How to Access](#how-to-access)).
-:::
+# Petkit Yumshare Dual (Gen 2)
 
 The Petkit Yumshare Dual is an automatic pet feeder with **two food hoppers** and a built-in camera. Each feeding — manual or scheduled — can mix food from both hoppers independently. In addition to scheduled feeding, it provides live video streaming, motion detection, pet recognition, and eating detection. Localkit exposes all these features as Home Assistant entities via MQTT.
+
+## Installation
+
+Localkit is installed through the **Provisioning** entry in the Web UI navigation — see [Bluetooth Provisioning](../overview/provisioning). The device does **not** need to be opened: provisioning hands it your WiFi credentials and this server's address over Bluetooth, and while it is being set up Localkit answers every heartbeat with a command that starts the device's built-in telnetd. When the run is finished, telnet is up and you reach the device shell with the credentials from [How to connect](#how-to-connect).
+
+In that shell, run the install script for your model:
+
+```shell
+wget -qO- http://tool.localkit.io/scripts/d4sh2/2.0.0/install | sh
+```
+
+To remove Localkit again:
+
+```shell
+wget -qO- http://tool.localkit.io/scripts/d4sh2/1.0.0/uninstall | sh
+```
+
+The script downloads all necessary files, places them in the correct directory, and patches the app-run script. Reboot the device afterwards to activate the changes.
 
 ## Supported Features
 
 - ✅ Manual feed trigger with per-hopper amounts
+- ✅ Home Assistant feed buttons for each hopper
 - ✅ Feeding schedules with per-hopper amounts
 - ✅ Per-hopper calibration factors
 - ✅ Camera control (enable/disable)
@@ -31,6 +46,13 @@ These appear as **Button** entities in Home Assistant.
 | Name | Technical Name | Description |
 |------|-----------------|-------------|
 | Feed | `action_feed` | Dispenses the configured amounts from both hoppers immediately |
+| Feed Hopper 1 | `action_feed_hopper_1` | Dispenses the configured **Feed Amount Hopper 1** from hopper 1 only, leaving hopper 2 at `0` |
+| Feed Hopper 2 | `action_feed_hopper_2` | Dispenses the configured **Feed Amount Hopper 2** from hopper 2 only, leaving hopper 1 at `0` |
+| Reset Desiccant | `action_reset_desiccant` | Restarts the desiccant countdown from today |
+
+::: info Feeding a single hopper
+**Feed Hopper 1** and **Feed Hopper 2** read the same **Feed Amount Hopper 1** / **Feed Amount Hopper 2** number entities the **Feed** button uses, but send `0` for the other hopper. This lets you top up one hopper without dispensing the other. Both buttons publish on the device's `action/start` topic with the payloads `{"action": "feed_hopper_1"}` and `{"action": "feed_hopper_2"}`.
+:::
 
 ## Sensors (Read-only)
 
@@ -40,12 +62,15 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` |
-| IP Address | `ip_address` | — | The device's local IP address |
+| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
-| Surplus Food Control | `surplus_control` | — | Surplus food control state |
+| Surplus Food Control | `surplus_control` | — | Whether scheduled feeds pause while the camera sees leftover food (`0` off, `1` on) |
+| Surplus Food Standard | `surplus_standard` | — | How much leftover food counts as "enough": `1` Low, `2` Moderate, `3` Full |
 | Schedule Change Time | `c_time` | — | Last time the feeding schedule was changed |
+| Logo CN | `logo_cn` | — | Firmware logo flag |
+| Stream URL | `stream_url` | — | The device's RTSP URL (see [Camera Stream](#camera-stream)) |
 | Next Desiccant Change in Days | `durability_in_days` | d | Days remaining until the desiccant packet should be replaced |
 
 ## Switches
@@ -54,22 +79,23 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 
 | Name | Technical Name | Default | Description |
 |------|---------------|---------|-------------|
-| Refill Alarm | `food_warn` | On | Sends a notification when a hopper is running low |
+| Refill Alarm | `food_warn` | Off | Sends a notification when a hopper is running low |
 | Child Lock | `manual_lock` | Off | Locks the physical buttons on the device |
-| Indicator Light | `light_mode` | Off | Turns the status LED on or off |
+| Indicator Light | `light_mode` | On | Turns the status LED on or off |
 | Camera Switch | `camera` | On | Enables or disables the camera module |
 | Microphone | `microphone` | On | Enables or disables the built-in microphone |
-| Night Vision | `night` | Off | Switches the camera to infrared night vision mode |
-| Timestamp Display | `timeDisplay` | Off | Overlays the current time on the camera image |
-| Move Detection | `move_detection` | On | Enables motion-triggered detection and alerts |
+| Night Vision | `night` | On | Switches the camera to infrared night vision mode |
+| Timestamp Display | `timeDisplay` | On | Overlays the current time on the camera image |
+| Move Detection | `move_detection` | Off | Enables motion-triggered detection and alerts |
 | Pet Visit Detection | `pet_detection` | On | Enables AI-based pet recognition |
 | Pet Eat Detection | `eat_detection` | On | Enables detection of eating behavior |
 | Do Not Disturb | `tone_mode` | Off | Suppresses sounds during the quiet period |
-| Voice for Food Dispensing | `sound_enable` | On | Plays a voice prompt when food is dispensed |
+| Voice for Food Dispensing | `sound_enable` | Off | Plays a voice prompt when food is dispensed |
 | Voice Prompt | `system_sound_enable` | On | Enables system voice guidance and status announcements |
 | Feed Completion Sound | `feed_sound` | On | Plays a sound when a feeding finishes |
-| Pet Tracking | `smart_frame` | Off | Automatically frames and follows the pet in the camera view |
-| Feeding Photo | `feed_picture` | Off | Captures a photo when food is dispensed |
+| Pet Tracking | `smart_frame` | On | Automatically frames and follows the pet in the camera view |
+| Feeding Photo | `feed_picture` | On | Captures a photo when food is dispensed |
+| Share Open | `share_open` | Off | Firmware share flag |
 
 ## Number Controls
 
@@ -79,15 +105,24 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 |------|---------------|-------|------|---------|-------------|
 | Feed Amount Hopper 1 | `amount1` | 0–50 | 1 | 1 | Portion size per dispense from hopper 1 |
 | Feed Amount Hopper 2 | `amount2` | 0–50 | 1 | 1 | Portion size per dispense from hopper 2 |
-| Hopper 1 Calibration Factor | `factor1` | 1–100 | 1 | — | Calibrates the dispensed amount of hopper 1 |
-| Hopper 2 Calibration Factor | `factor2` | 1–100 | 1 | — | Calibrates the dispensed amount of hopper 2 |
+| Hopper 1 Calibration Factor | `factor1` | 0–100 | 1 | 1 | Grams per portion for hopper 1. The feeder dispenses whole portions (`amount / factor1`, rounded down) and reports each one as this many grams; `0` turns the conversion off, so amounts count portions. |
+| Hopper 2 Calibration Factor | `factor2` | 0–100 | 1 | 1 | Grams per portion for hopper 2. The feeder dispenses whole portions (`amount / factor2`, rounded down) and reports each one as this many grams; `0` turns the conversion off, so amounts count portions. |
 | Move Sensitivity | `move_sensitivity` | 1–9 | 1 | 1 | Sensitivity of the motion detection |
 | Pet Visit Sensitivity | `pet_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the pet recognition AI |
 | Pet Eat Sensitivity | `eat_sensitivity` | 1–9 | 1 | 3 | Sensitivity of the eating detection AI |
-| Detection Interval | `detect_interval` | 0–300 | 1 | — | Minimum seconds between detections |
-| Volume | `volume` | 0–9 | 1 | 4 | Speaker volume for voice prompts |
-| Surplus Food Standard | `surplus_standard` | 0–100 | 1 | — | Threshold for leftover food detection |
+| Detection Interval | `detect_interval` | 0–300 | 1 | 0 | Minimum seconds between detections |
+| Volume | `volume` | 0–9 | 1 | 3 | Speaker volume for voice prompts |
 | Desiccant Durability | `desiccant_durability` | 0–90 | 1 | 30 | Expected lifespan of the desiccant packet in days |
+
+## Camera Stream
+
+The camera feed can be pulled directly as an **RTSP** stream:
+
+```text
+rtsp://<device-ip>:8554/stream0
+```
+
+The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases.
 
 ## Feeding Schedules
 
@@ -95,25 +130,9 @@ The feeder supports time-based feeding schedules. Each schedule entry defines a 
 
 A feeding triggered by the device's own schedule reports only a `feed_over` event — Localkit records the activity from that event, including the dispensed amounts.
 
-## How to Access
-
-::: info No soldering required
-The Yumshare Dual Gen2 does **not** support OTA firmware updates, but it is accessible over telnet — no need to open the device or solder a serial connection.
-:::
+## How to connect
 
 To access the device:
 
 1. Connect to the device via telnet: `telnet <device-ip>`
 2. Log in with user `root` and password `while(&P`.
-
-### Change Boot Process
-
-To decloude the device, with a simple script, you only need to use this command:
-
-```shell
-wget -qO- http://tool.localkit.io/scripts/d4h2/1.0.0/install | sh
-```
-
-it downloads all neccessary files, set it to right directory, and edit the app-run-script.
-
-execute `reboot` afterwards, and you are good to go.

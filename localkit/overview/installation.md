@@ -16,6 +16,14 @@ The Localkit and Broker containers each require their own IP address. The exampl
 Since the devices connect on fixed, well-known ports (e.g. 443 for MQTT), port rewriting is not possible. Each container must be reachable on its own IP so that multiple hosts can be served without port conflicts.
 :::
 
+::: tip Image tags
+`:main` is the released image. `:beta` tracks the `beta` branch and contains the features this documentation describes, including Bluetooth provisioning and the new devices; it is built from every push, like a tag named after any other branch.
+:::
+
+The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is baked into the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard needs a secure page. Accept the certificate warning once, or put your own certificate in front of the container. When the two are published on different ports (the bundled `docker-compose.yml` maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` so the panel's plain-HTTP banner links to the right https port — see [Web UI](./web-ui#https-hint).
+
+It also bundles **ffmpeg**, which the camera thumbnails and the live view need. Two long-running services come with it: `localkit-listen` (receives the devices' MQTT traffic) starts on boot, while `localkit-homeassistant` (publishes discovery and subscribes to the command topics) ships marked *down* — start it once under **System → Services** if you use Home Assistant.
+
 ### Pull Images
 
 ```bash
@@ -45,7 +53,8 @@ services:
         - APP_TIMEZONE=Europe/Berlin
         - DB_CONNECTION=sqlite
         - DB_DATABASE=/var/www/html/storage/database/localkit.sqlite
-        - LOCALKIT_GO2RTC_ENABLE=true
+        # Address devices are told to call; PETKIT_PROVISION_SERVER (whole URL)
+        # wins over PETKIT_LOCAL_IP; unset means PetKit's own European API.
         - PETKIT_LOCAL_IP=10.10.46.105
         - LOCALKIT_BROKER_HOST=localkit-broker
         - LOCALKIT_BROKER_PORT=443
@@ -150,5 +159,5 @@ Then visit the Web UI — you should be logged in automatically.
 
 ### Verify Devices
 
-If everything is set up correctly, your devices will appear in the Web UI.
+If everything is set up correctly, your devices will appear in the Web UI. A factory-fresh device can be added without the PetKit app through [Bluetooth Provisioning](./provisioning) — the wizard also starts its telnetd, so the telnet models can be set up without opening the device.
 
