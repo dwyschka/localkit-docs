@@ -65,5 +65,5 @@ BLE accessories such as the W5 and K3 cannot be provisioned this way — link th
 ::: details My device is not supported
 Contact me on Discord or GitHub.
 
-If its type is not implemented yet, Localkit will still answer its sign-up, server info, device info and heartbeat, so the device stays on your server instead of going back to the cloud. It appears as *Unknown Device (`<type>`)* with an **unknown device** badge, gets no actions or settings, and everything it publishes over MQTT is written to `storage/logs/localkit_unknown_topics.log` — the starting point for adding real support. See [Unsupported Device Types](./web-ui#unsupported-device-types).
+If its type is not implemented yet, Localkit will still answer its sign-up, server info, device info and heartbeat, so the device stays on your server instead of going back to the cloud. It appears as *Unknown Device (`<type>`)* with an **unknown device** badge, gets no actions or settings, and everything it publishes over MQTT is written to `storage/logs/localkit_unknown_topics-<date>.log` (one file per day) — the starting point for adding real support. See [Unsupported Device Types](./web-ui#unsupported-device-types).
 :::
