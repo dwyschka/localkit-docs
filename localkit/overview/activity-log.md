@@ -69,6 +69,6 @@ Every activity is also published to Home Assistant as an **Event** entity — se
 
 ## Retention & Maintenance
 
-- Activity entries older than `LOCALKIT_ACTIVITY_RETENTION_DAYS` (default 30) and media files older than `LOCALKIT_MEDIA_RETENTION_DAYS` (default 7) are deleted by a daily scheduled job.
+- Activity entries older than `LOCALKIT_ACTIVITY_RETENTION_DAYS` (default 30) and media files older than `LOCALKIT_MEDIA_RETENTION_DAYS` (default 7) are deleted by a daily scheduled job. The schedule is run by the `localkit-scheduler` s6 service, which starts with the container; both values can be changed under **System → Configuration → Storage**.
 - `php artisan app:media-delete-unlinked --dry-run` — lists recordings whose event never arrived (e.g. an MQTT message was lost) so they can be cleaned up.
 - `php artisan history:backfill-pets --dry-run` — assigns pets to older activity entries that were never matched, by comparing the recorded pet weight against your pet profiles.

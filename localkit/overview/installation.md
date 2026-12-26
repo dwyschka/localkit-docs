@@ -20,9 +20,32 @@ Since the devices connect on fixed, well-known ports (e.g. 443 for MQTT), port r
 `:main` is the released image. `:beta` tracks the `beta` branch and contains the features this documentation describes, including Bluetooth provisioning and the new devices; it is built from every push, like a tag named after any other branch.
 :::
 
-The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is baked into the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard needs a secure page. Accept the certificate warning once, or put your own certificate in front of the container. When the two are published on different ports (the bundled `docker-compose.yml` maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` so the panel's plain-HTTP banner links to the right https port — see [Web UI](./web-ui#https-hint).
+The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is **generated on first start** and kept in the storage volume (`storage/app/private/certs/server.crt` and `server.key`). Every installation therefore has its own certificate and browsers warn once; or put your own certificate in front of the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard needs a secure page. When the two are published on different ports (the bundled `docker-compose.yml` maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` so the panel's plain-HTTP banner links to the right https port — see [Web UI](./web-ui#https-hint).
 
-It also bundles **ffmpeg**, which the camera thumbnails and the live view need. Two long-running services come with it: `localkit-listen` (receives the devices' MQTT traffic) starts on boot, while `localkit-homeassistant` (publishes discovery and subscribes to the command topics) ships marked *down* — start it once under **System → Services** if you use Home Assistant.
+It also bundles **ffmpeg**, which the camera thumbnails and the live view need. Three long-running services come with it: `localkit-listen` (receives the devices' MQTT traffic) and `localkit-scheduler` (runs the daily cleanup schedule) start on boot, while `localkit-homeassistant` (publishes discovery and subscribes to the command topics) is only started when the integration is enabled under **System → Configuration → Integrations** — see [Home Assistant](./homeassistant#enable).
+
+::: warning Secrets are no longer shipped
+The repository used to ship a fixed S3 access key, Garage secrets and the private key of the HTTPS certificate. They are gone: run `./scripts/generate-secrets.sh` once to fill `LOCALKIT_S3_KEY`, `LOCALKIT_S3_SECRET`, `GARAGE_RPC_SECRET`, `GARAGE_ADMIN_TOKEN` and `GARAGE_METRICS_TOKEN` in `.env` before starting `docker compose`, and generate your own certificate (done automatically on first start). The bundled Garage no longer publishes ports `3900` and `3903`. If you ran an earlier version, delete the old public key after the upgrade:
+
+```bash
+docker exec garage /garage key delete --yes GKe1fd06e4975f7148c6f4359fa9d50163
+```
+
+Recordings are kept. S3 credentials saved in the panel win over `.env`; update them there if you stored them.
+:::
+
+::: info Upgrading from an older beta
+- **Retention cleanup now actually runs.** The scheduler deletes activity entries older than `LOCALKIT_ACTIVITY_RETENTION_DAYS` (30 days) and recordings older than `LOCALKIT_MEDIA_RETENTION_DAYS` (7 days) every day. Raise the retention under **System → Configuration → Storage** before updating if you want to keep more.
+- **One log file per day.** `.env.example` now sets `LOG_STACK=daily` (kept for `LOG_DAILY_DAYS`, default 14 days) in place of `single`. Set it in your own `.env` if it still says `single`.
+- **Home Assistant is configured in the panel.** `HOMEASSISTANT_*` and `LOCALKIT_HOMEASSISTANT_ENABLE` are no longer read; a one-time migration imports host, port, credentials, client ID, discovery prefix and the enable flag. TLS, last will, timeout and logging variables are not carried over — set them under **System → Configuration → Integrations**.
+:::
+
+The S3 access key, secret and the Garage tokens come from `.env` and must be generated before the first start — `docker-compose.yml` refuses to start without them:
+
+```shell
+./scripts/generate-secrets.sh
+docker compose up -d --build
+```
 
 ### Pull Images
 
@@ -58,9 +81,6 @@ services:
         - PETKIT_LOCAL_IP=10.10.46.105
         - LOCALKIT_BROKER_HOST=localkit-broker
         - LOCALKIT_BROKER_PORT=443
-        - HOMEASSISTANT_PORT=1883
-        - HOMEASSISTANT_HOST=10.10.50.10
-        - HOMEASSISTANT_CLIENT_ID=localkit
         - BYPASS_AUTH=true
         - BYPASS_AUTH_ID=1
         # Device object storage (see "Media & Object Storage")
@@ -69,8 +89,9 @@ services:
         - LOCALKIT_S3_ENDPOINT=http://localkit-storage:3900
         - LOCALKIT_S3_REGION=garage
         - LOCALKIT_S3_BUCKET=localkit
-        - LOCALKIT_S3_KEY=GKe1fd06e4975f7148c6f4359fa9d50163
-        - LOCALKIT_S3_SECRET=b2ebda94643d392065f5381599e6db2a1a87367786742dfce9aac56e4904d9ab
+        # Generated by ./scripts/generate-secrets.sh, see the warning above.
+        - LOCALKIT_S3_KEY=${LOCALKIT_S3_KEY}
+        - LOCALKIT_S3_SECRET=${LOCALKIT_S3_SECRET}
     depends_on:
       - localkit-storage
     restart: always
@@ -97,10 +118,12 @@ services:
       - ./s3/meta:/var/lib/garage/meta
       - ./s3/data:/var/lib/garage/data
     environment:
-      - GARAGE_DEFAULT_ACCESS_KEY=GKe1fd06e4975f7148c6f4359fa9d50163
-      - GARAGE_DEFAULT_SECRET_KEY=b2ebda94643d392065f5381599e6db2a1a87367786742dfce9aac56e4904d9ab
+      - GARAGE_DEFAULT_ACCESS_KEY=${LOCALKIT_S3_KEY}
+      - GARAGE_DEFAULT_SECRET_KEY=${LOCALKIT_S3_SECRET}
       - GARAGE_DEFAULT_BUCKET=localkit
-      - GARAGE_RPC_SECRET=<random-64-char-hex>
+      - GARAGE_RPC_SECRET=${GARAGE_RPC_SECRET}
+      - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN}
+      - GARAGE_METRICS_TOKEN=${GARAGE_METRICS_TOKEN}
     restart: unless-stopped
 
 volumes:
@@ -140,7 +163,7 @@ s3_region = "garage"
 s3_endpoint = "0.0.0.0:3900"
 ```
 
-Generate the `rpc_secret` with `openssl rand -hex 32` and use the same value in the config file and the `GARAGE_RPC_SECRET` environment variable. With the `--single-node --default-bucket` startup flags and the `GARAGE_DEFAULT_*` variables shown above, Garage creates the layout, access key, and `localkit` bucket automatically on first start — no manual Garage setup is needed.
+Generate the `rpc_secret` and the Garage tokens with `./scripts/generate-secrets.sh`, which writes them to `.env` (or use `openssl rand -hex 32` yourself) and use the same value in the config file and the `GARAGE_RPC_SECRET` environment variable. With the `--single-node --default-bucket` startup flags and the `GARAGE_DEFAULT_*` variables shown above, Garage creates the layout, access key, and `localkit` bucket automatically on first start — no manual Garage setup is needed.
 
 ### Create a User
 
@@ -155,7 +178,7 @@ docker compose exec localkit php artisan make:filament-user
 ```
 :::
 
-Then visit the Web UI — you should be logged in automatically.
+Then visit the Web UI — you should be logged in automatically. The panel's own settings — Home Assistant, the device defaults, camera and storage — live under **System → Configuration**, see [System Configuration](./configuration).
 
 ### Verify Devices
 

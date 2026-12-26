@@ -4,41 +4,37 @@ It's possible to integrate the Devices in Home Assistant.
 The integration is based on MQTT, Autodiscovery is used.
 
 ### Configuration
-We need to add following Environment-Variables to the Localkit-Container:
-```
-HOMEASSISTANT_PORT=HOST_PORT  
-HOMEASSISTANT_HOST=HOST_IP
-HOMEASSISTANT_CLIENT_ID=localkit  
-```
+Home Assistant is set up in the panel, under **System → Configuration → Integrations**. It is **off by default**; enable it and fill in the MQTT broker it should use:
 
-Replace IP and Port with your MQTT-Server.
+| Field | Default | Purpose |
+|---|---|---|
+| Enable Home Assistant integration | off | Switches publishing on or off — no discovery, no state and no events while disabled. |
+| Broker host | — | IP or host name of the MQTT broker Home Assistant listens on. |
+| Port | `1883` | Broker port. |
+| Username / Password | — | Broker credentials, if it requires authentication. The password is stored encrypted; leave the field empty to keep the stored one. |
+| Client ID | `localkit` | Must be unique on the broker. |
+| Discovery prefix | `homeassistant` | Home Assistant's MQTT discovery prefix — change it only if your broker uses a different one. |
+| Use TLS | off | Connect to the broker over TLS (usually port `8883`). |
+| Allow self-signed certificate | off | Shown when TLS is on; skips peer and host-name verification for a self-signed broker certificate. |
 
-If your MQTT-Broker requires authentication, add following variables too:
-````
-HOMEASSISTANT_AUTH_USERNAME=USERNAME
-HOMEASSISTANT_AUTH_PASSWORD=PASSWORD
-````
+**Save** stores the settings and starts, restarts or stops the `localkit-homeassistant` service to match, so no restart of the container is required. **Test connection** opens a single connection to the broker and reports whether it accepted it. The Home Assistant integration is isolated from device handling: an unreachable broker or a failing publish is logged and never blocks a device update or a saved pet or device.
+
+::: info The old environment variables are no longer read
+`HOMEASSISTANT_*` and `LOCALKIT_HOMEASSISTANT_ENABLE` are gone. On the first start after the upgrade, a one-time migration imports the broker host, port, username, password, client ID, discovery prefix and the enable flag from the environment into the new settings. TLS, last will, timeout and logging variables are not carried over — set the TLS switches in the panel if you used them.
+:::
 
 ::: warning Two users required
 When using MQTT authorization, two separate users are needed — one for **subscribing** (used by Localkit to receive messages) and one for **publishing** (used by Home Assistant to send commands). Using a single user for both may cause permission errors.
 :::
 
-### Further settings
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `HOMEASSISTANT_DISCOVERY_PREFIX` | `homeassistant` | MQTT discovery prefix. Change it only if your broker uses a different one. |
-| `LOCALKIT_HOMEASSISTANT_ENABLE` | `true` | Set to `false` to switch MQTT publishing to Home Assistant off entirely — no discovery, no state, no events. Useful while troubleshooting a broker. |
-| `HOMEASSISTANT_TLS_ENABLED` | `false` | Use TLS to the broker. |
-| `HOMEASSISTANT_TLS_CA_FILE` / `HOMEASSISTANT_TLS_CA_PATH` | — | CA to verify the broker against. |
-| `HOMEASSISTANT_TLS_VERIFY_PEER` / `HOMEASSISTANT_TLS_VERIFY_PEER_NAME` | `false` | Peer verification. Off by default, so a self-signed broker certificate is accepted. |
-
 ## Enable
-If your Devices are not connected to Home Assistant, ensure the `localkit-homeassistant` service is enabled and running:
+If your Devices are not connected to Home Assistant, open **System → Configuration → Integrations**, make sure **Enable Home Assistant integration** is on and the broker details are filled in, and save. Saving starts or restarts the `localkit-homeassistant` service for you — no container restart is needed.
 
 ![localkit-services.png](../public/localkit-services.png)
 
-Services are started and stopped under **System → Services** in the Web UI: the page lists every s6 service, refreshes every five seconds and offers **Start**, **Stop** and **Restart** (the web server and PHP services are read-only there). `localkit-listen` receives the devices' own MQTT messages and starts with the container. `localkit-homeassistant` publishes discovery and subscribes to the command topics; it ships marked *down*, so start it once under **System → Services** and check there that it keeps running. With `LOCALKIT_HOMEASSISTANT_ENABLE=false`, Localkit neither publishes discovery nor state nor events whatever the service state: the switch is the hard off.
+Services are started and stopped under **System → Services** in the Web UI: the page lists the Localkit services, refreshes every five seconds and offers **Start**, **Stop** and **Restart** on each row, plus a **log** action that shows the service's most recent output (see [Services Page](./web-ui#services-page)). `localkit-listen` receives the devices' own MQTT messages and starts with the container. `localkit-scheduler` runs the daily cleanup schedule and starts with the container. `localkit-homeassistant` publishes discovery and subscribes to the command topics. It is not in the container's boot bundle: the `localkit-integrations` oneshot starts it after the database migrations when the integration is enabled, and saving the configuration starts, restarts or stops it.
+
+Devices added or renamed while Localkit is running are announced to Home Assistant within about ten seconds, without a restart. A device whose name or topic has not changed is not announced again.
 
 ## Entity Types
 
