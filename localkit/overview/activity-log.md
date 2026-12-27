@@ -1,3 +1,7 @@
+---
+description: "The Localkit activity log: feeding, drinking, cleaning and pet visits with camera recordings and pet recognition, published to Home Assistant."
+---
+
 # Activity Log & Pet Recognition
 
 Localkit records everything your devices observe — feeding, drinking, cleaning cycles, pet visits, errors — in an **activity log**, links the camera recordings to each event, and publishes the events to Home Assistant.

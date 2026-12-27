@@ -1,3 +1,7 @@
+---
+description: "Run the PETKIT Purobot Crystal litter box locally with Localkit: camera, live view, health data and Home Assistant entities, without the cloud."
+---
+
 # Petkit Purobot Crystal
 
 The Petkit Purobot Crystal is a self-cleaning litter box for **crystal litter** with a built-in camera, a deodorizing spray unit, and health monitoring features. Localkit exposes its full feature set as Home Assistant entities via MQTT.

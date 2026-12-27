@@ -1,3 +1,8 @@
+---
+title: "FAQ"
+description: "Frequently asked questions about running PETKIT feeders, litter boxes and water fountains locally with Localkit, without the PETKIT cloud."
+---
+
 # FAQ
 
 ::: details Does Localkit work without an internet connection?

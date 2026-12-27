@@ -1,3 +1,8 @@
+---
+title: "Screenshots"
+description: "Screenshots of the Localkit web panel and of PETKIT devices in Home Assistant."
+---
+
 # Screenshot
 
 ## Devices
