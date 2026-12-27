@@ -8,7 +8,7 @@ description: "Which PETKIT feeders, litter boxes and water fountains run locally
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.
 
 ::: info
-ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) or via serial access (Yumshare Solo).
+ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Solo, Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra). Serial access is only the fallback if that fails.
 
 Every model is set up through **Provisioning** in the Web UI: the device gets its WiFi credentials and this server's address over Bluetooth, and the answer to its heartbeat starts the built-in `telnetd`. See each device page for its install script.
 
