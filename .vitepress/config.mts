@@ -6,6 +6,8 @@ export default defineConfig({
   
   title: "Localkit",
   description: "Documentation",
+  // Dark only, like the panel, without the switch in the nav.
+  appearance: 'force-dark',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
   ],
