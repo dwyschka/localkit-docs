@@ -9,7 +9,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 In that shell, run the install script for your model:
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/d4sh2/2.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/d4sh2/latest/install | sh
 ```
 
 To remove Localkit again:
