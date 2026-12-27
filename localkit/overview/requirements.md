@@ -17,11 +17,13 @@ description: "What you need to run Localkit: Docker, a host on your network, DNS
 
 ### Hardware
 
-No extra hardware is needed. Every device gets its modified firmware over the network: the ESP32 models by OTA, the embedded Linux models (Yumshare Solo, Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) after [Bluetooth provisioning](./provisioning) over telnet — no opening the device, no soldering.
+A soldering iron, FTDI adapter, and terminal are only required for devices that need a manipulated firmware (e.g. [YumShare Solo](/devices/yumshare-solo)).
 
-::: info Only if the firmware update fails
-A soldering iron, an FTDI adapter and a serial terminal are only needed when the firmware update does not go through and the device has to be reached over its serial port instead — see [Physical Access](../devices/yumshare-solo#physical-access) on the Yumshare Solo page.
+::: info
+For most devices, no additional hardware is needed beyond your network setup.
 :::
+
+The embedded Linux models (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) are set up with [Bluetooth provisioning](./provisioning) and then reach their shell over telnet — no opening, soldering or FTDI adapter is involved. The **Yumshare Solo** is the exception and is documented [on its page](../devices/yumshare-solo#physical-access).
 
 ### Why does my device need a manipulated firmware?
 
