@@ -6,8 +6,12 @@ export default defineConfig({
   
   title: "Localkit",
   description: "Documentation",
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+  ],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
+    logo: '/logo.svg',
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Get Started', link: '/overview/installation' },

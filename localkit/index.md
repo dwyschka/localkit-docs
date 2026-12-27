@@ -6,6 +6,9 @@ hero:
   name: "Localkit"
   text: "Documentation"
   tagline: Use your PETKIT Devices Cloudfree
+  image:
+    src: /logo.svg
+    alt: Localkit
   actions:
     - theme: brand
       text: Get Started
