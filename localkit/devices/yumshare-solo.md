@@ -11,7 +11,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 To run it by hand instead, use the device shell over telnet (see [How to connect](#how-to-connect)):
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/d4h/2.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/d4h/latest/install | sh
 ```
 
 To remove Localkit again:

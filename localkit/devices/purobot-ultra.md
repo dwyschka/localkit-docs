@@ -29,7 +29,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 In that shell, run the install script for the T6:
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/t6/1.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/t6/latest/install | sh
 ```
 
 The script downloads all necessary files, places them in the correct directory, and patches the app-run script. Reboot the device afterwards to activate the changes.
