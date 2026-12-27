@@ -28,6 +28,7 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
 - ✅ Camera control (enable/disable) and live stream as Home Assistant entities
+- ✅ Panel live view over WebRTC with MPEG-TS fallback and push-to-talk
 - ✅ Pet appearance detection with pet recognition (discern)
 - ✅ Drinking detection (start/over)
 - ✅ Clean/waste water tank monitoring with alerts
@@ -166,6 +167,8 @@ rtsp://<device-ip>:8554/stream0
 ```
 
 The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases.
+
+In the panel live view (device edit page, Media section) the player tries **WebRTC** first when the camera runs raptor's `rwd` (`CAMERA_WEBRTC_PORT`, default `8555`) and falls back to ffmpeg remuxing RTSP into MPEG-TS. While WebRTC is playing, a **Hold to talk** button talks through the camera's speaker (the microphone is open only while it is held and needs an HTTPS page). The device card and the edit page header also offer an **Update** action that installs the latest Localkit installer for `w7h` over telnet. See [Live View](../overview/media#live-view) and [Updates](../overview/web-ui#updates).
 
 ## How to connect
 

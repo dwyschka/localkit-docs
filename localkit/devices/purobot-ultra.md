@@ -49,7 +49,7 @@ wget -qO- http://tool.localkit.io/scripts/t6/1.0.0/uninstall | sh
 - ✅ Sealing door toggle
 - ✅ Lightning (UV) light unit, start and stop
 - ✅ Desiccant consumable tracking (a local Localkit reminder)
-- ✅ Camera: RTSP live stream and pan control
+- ✅ Camera: RTSP live stream, WebRTC live view with fallback, push-to-talk, and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay, camera light
 - ✅ Motion, pet appearance, wander, and toilet-use detection with sensitivity
 - ✅ Pet recognition (discern)
@@ -205,12 +205,14 @@ The same actions are also reachable over MQTT on the device's `action/start` top
 
 ## Camera
 
-The Ultra has a local RTSP server, but no WebRTC and no HTTP API — there is no stream index to query and no second stream.
+The Ultra has a local RTSP server and no HTTP API — there is no stream index to query and no second stream.
 
 - **Live stream:** `rtsp://<ip>:8554/stream0`. The URL is derived from the device's IP, so it follows the device across DHCP leases, and it is also published as the `stream_url` diagnostic sensor so it can be pasted into a generic/ffmpeg camera. Localkit streams RTSP over TCP.
-- **Panel live view:** the Media section shows a live view that ffmpeg remuxes into MPEG-TS for the browser, with a cached still frame as the poster. Playback starts on click, because each viewer holds an RTSP session open on the device.
+- **Panel live view:** the Media section shows a live view with the last still frame as the poster. Playback starts on click, because each viewer holds an RTSP session open on the device. The player tries **WebRTC** first when the camera runs raptor's `rwd` (its `[webrtc]` section, `CAMERA_WEBRTC_PORT`, default `8555`) and otherwise, or when WebRTC does not connect, falls back to ffmpeg remuxing RTSP into MPEG-TS. The camera's WebRTC URL is shown below the player next to the RTSP URL, for players that speak WHIP. See [Live View](../overview/media#live-view).
+- **Talking:** the live view offers a **Hold to talk** button while WebRTC is playing; the microphone is open only while the button is held, and needs a secure (HTTPS) page.
+- **Updates:** the device card and the edit page header offer an **Update** action that installs the latest Localkit installer for `t6` over telnet (see [Updates](../overview/web-ui#updates)). It is separate from PetKit's firmware (`Check OTA`).
 
-Both the live view and the poster need a known IP address. The device normally reports one; if it stays empty or wrong, set it on the device page — the device overwrites it as soon as it reports an address itself.
+The live view and the poster need a known IP address. The device normally reports one; if it stays empty or wrong, set it on the device page — the device overwrites it as soon as it reports an address itself.
 
 ### Pan control
 
