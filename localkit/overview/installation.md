@@ -20,15 +20,15 @@ Since the devices connect on fixed, well-known ports (e.g. 443 for MQTT), port r
 `:main` is the released image. `:beta` tracks the `beta` branch and contains the features this documentation describes, including Bluetooth provisioning and the new devices; it is built from every push, like a tag named after any other branch.
 :::
 
-The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is **generated on first start** and kept in the storage volume (`storage/app/private/certs/server.crt` and `server.key`). Every installation therefore has its own certificate and browsers warn once; or put your own certificate in front of the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard needs a secure page. When the two are published on different ports (the bundled `docker-compose.yml` maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` so the panel's plain-HTTP banner links to the right https port — see [Web UI](./web-ui#https-hint).
+The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is **generated on first start** and kept in the storage volume (`storage/app/private/certs/server.crt` and `server.key`). Every installation therefore has its own certificate and browsers warn once; or put your own certificate in front of the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard and push-to-talk need a secure page. The panel therefore **redirects from HTTP to HTTPS**; the device API is never redirected, because the devices only speak plain HTTP. With the compose file below, the container owns ports 80 and 443 on its own IP and nothing has to be set. When you publish the two on other ports instead (the development `docker-compose.yml` in the repository maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` to the published https port, and `LOCALKIT_HTTPS_REDIRECT=false` keeps only the hint without redirecting — see [Web UI](./web-ui#https-hint).
 
 It also bundles **ffmpeg**, which the camera thumbnails and the live view need. Three long-running services come with it: `localkit-listen` (receives the devices' MQTT traffic) and `localkit-scheduler` (runs the daily cleanup schedule) start on boot, while `localkit-homeassistant` (publishes discovery and subscribes to the command topics) is only started when the integration is enabled under **System → Configuration → Integrations** — see [Home Assistant](./homeassistant#enable).
 
 ::: warning Secrets are no longer shipped
-The repository used to ship a fixed S3 access key, Garage secrets and the private key of the HTTPS certificate. They are gone: run `./scripts/generate-secrets.sh` once to fill `LOCALKIT_S3_KEY`, `LOCALKIT_S3_SECRET`, `GARAGE_RPC_SECRET`, `GARAGE_ADMIN_TOKEN` and `GARAGE_METRICS_TOKEN` in `.env` before starting `docker compose`, and generate your own certificate (done automatically on first start). The bundled Garage no longer publishes ports `3900` and `3903`. If you ran an earlier version, delete the old public key after the upgrade:
+The repository used to ship a fixed S3 access key, Garage secrets and the private key of the HTTPS certificate. They are gone: `LOCALKIT_S3_KEY`, `LOCALKIT_S3_SECRET`, `GARAGE_RPC_SECRET`, `GARAGE_ADMIN_TOKEN` and `GARAGE_METRICS_TOKEN` come from your own `.env` (see [Secrets](#secrets) below), and the certificate is generated on first start. The bundled Garage no longer publishes ports `3900` and `3903`. If you ran an earlier version, delete the old public key after the upgrade (`localkit-storage` is the Garage container's name in the compose file below):
 
 ```bash
-docker exec garage /garage key delete --yes GKe1fd06e4975f7148c6f4359fa9d50163
+docker exec localkit-storage /garage key delete --yes GKe1fd06e4975f7148c6f4359fa9d50163
 ```
 
 Recordings are kept. S3 credentials saved in the panel win over `.env`; update them there if you stored them.
@@ -40,12 +40,21 @@ Recordings are kept. S3 credentials saved in the panel win over `.env`; update t
 - **Home Assistant is configured in the panel.** `HOMEASSISTANT_*` and `LOCALKIT_HOMEASSISTANT_ENABLE` are no longer read; a one-time migration imports host, port, credentials, client ID, discovery prefix and the enable flag. TLS, last will, timeout and logging variables are not carried over — set them under **System → Configuration → Integrations**.
 :::
 
-The S3 access key, secret and the Garage tokens come from `.env` and must be generated before the first start — `docker-compose.yml` refuses to start without them:
+### Secrets
+
+The S3 access key, secret and the Garage tokens are read from a `.env` file **next to your `docker-compose.yml`** and must exist before the first start — the compose file below refuses to start without them. Create it once:
 
 ```shell
-./scripts/generate-secrets.sh
-docker compose up -d --build
+cat >> .env <<EOF
+LOCALKIT_S3_KEY=GK$(openssl rand -hex 16)
+LOCALKIT_S3_SECRET=$(openssl rand -hex 32)
+GARAGE_RPC_SECRET=$(openssl rand -hex 32)
+GARAGE_ADMIN_TOKEN=$(openssl rand -hex 32)
+GARAGE_METRICS_TOKEN=$(openssl rand -hex 32)
+EOF
 ```
+
+Run it only once — new values for a key Garage already knows keep it from starting. In a checkout of the repository, `./scripts/generate-secrets.sh` does the same and only fills in what is missing.
 
 ### Pull Images
 
@@ -85,13 +94,14 @@ services:
         - BYPASS_AUTH_ID=1
         # Device object storage (see "Media & Object Storage")
         - LOCALKIT_STORAGE_ENABLE=true
+        # Optional: without it, uploads follow PETKIT_LOCAL_IP.
         - LOCALKIT_STORAGE_ENDPOINT=http://10.10.46.105
         - LOCALKIT_S3_ENDPOINT=http://localkit-storage:3900
         - LOCALKIT_S3_REGION=garage
         - LOCALKIT_S3_BUCKET=localkit
-        # Generated by ./scripts/generate-secrets.sh, see the warning above.
-        - LOCALKIT_S3_KEY=${LOCALKIT_S3_KEY}
-        - LOCALKIT_S3_SECRET=${LOCALKIT_S3_SECRET}
+        # From .env, see Secrets above.
+        - LOCALKIT_S3_KEY=${LOCALKIT_S3_KEY:?see Secrets}
+        - LOCALKIT_S3_SECRET=${LOCALKIT_S3_SECRET:?see Secrets}
     depends_on:
       - localkit-storage
     restart: always
@@ -118,12 +128,12 @@ services:
       - ./s3/meta:/var/lib/garage/meta
       - ./s3/data:/var/lib/garage/data
     environment:
-      - GARAGE_DEFAULT_ACCESS_KEY=${LOCALKIT_S3_KEY}
-      - GARAGE_DEFAULT_SECRET_KEY=${LOCALKIT_S3_SECRET}
+      - GARAGE_DEFAULT_ACCESS_KEY=${LOCALKIT_S3_KEY:?see Secrets}
+      - GARAGE_DEFAULT_SECRET_KEY=${LOCALKIT_S3_SECRET:?see Secrets}
       - GARAGE_DEFAULT_BUCKET=localkit
-      - GARAGE_RPC_SECRET=${GARAGE_RPC_SECRET}
-      - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN}
-      - GARAGE_METRICS_TOKEN=${GARAGE_METRICS_TOKEN}
+      - GARAGE_RPC_SECRET=${GARAGE_RPC_SECRET:?see Secrets}
+      - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN:?see Secrets}
+      - GARAGE_METRICS_TOKEN=${GARAGE_METRICS_TOKEN:?see Secrets}
     restart: unless-stopped
 
 volumes:
@@ -138,7 +148,7 @@ networks:
 ```
 
 ::: info Object storage
-`LOCALKIT_STORAGE_ENDPOINT` must be the address the **devices** use to reach Localkit (the macvlan IP of the localkit container). See [Media & Object Storage](./media) for the full reference — including how to use your own S3-compatible provider instead of Garage.
+`LOCALKIT_STORAGE_ENDPOINT` is the address the **devices** upload to — the macvlan IP of the localkit container, over plain `http://`. Left out, it follows `PETKIT_LOCAL_IP` / `PETKIT_PROVISION_SERVER`. See [Media & Object Storage](./media) for the full reference — including how to use your own S3-compatible provider instead of Garage.
 :::
 
 ### Garage Configuration
@@ -156,14 +166,14 @@ replication_factor = 1
 
 rpc_bind_addr = "[::]:3901"
 rpc_public_addr = "127.0.0.1:3901"
-rpc_secret = "<same value as GARAGE_RPC_SECRET>"
+# rpc_secret comes from GARAGE_RPC_SECRET in the compose file.
 
 [s3_api]
 s3_region = "garage"
-s3_endpoint = "0.0.0.0:3900"
+api_bind_addr = "[::]:3900"
 ```
 
-Generate the `rpc_secret` and the Garage tokens with `./scripts/generate-secrets.sh`, which writes them to `.env` (or use `openssl rand -hex 32` yourself) and use the same value in the config file and the `GARAGE_RPC_SECRET` environment variable. With the `--single-node --default-bucket` startup flags and the `GARAGE_DEFAULT_*` variables shown above, Garage creates the layout, access key, and `localkit` bucket automatically on first start — no manual Garage setup is needed.
+The RPC secret and the Garage tokens are not part of the file: they come from `.env` (see [Secrets](#secrets)) through the environment variables of the compose file. With the `--single-node --default-bucket` startup flags and the `GARAGE_DEFAULT_*` variables shown above, Garage creates the layout, access key, and `localkit` bucket automatically on first start — no manual Garage setup is needed.
 
 ### Create a User
 

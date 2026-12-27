@@ -23,7 +23,7 @@ Everything else can be copied unchanged from `.env.example`.
 | Variable | Default | Purpose |
 |---|---|---|
 | `LOCALKIT_STORAGE_ENABLE` | `true` | Enables/disables the storage emulation. `false` = the device gets an empty response and uploads nothing. |
-| `LOCALKIT_STORAGE_ENDPOINT` | follows `PETKIT_LOCAL_IP` / `PETKIT_PROVISION_SERVER` | Base URL the **device** uses for uploads/downloads — must be reachable from the camera's LAN. |
+| `LOCALKIT_STORAGE_ENDPOINT` | follows `PETKIT_LOCAL_IP` / `PETKIT_PROVISION_SERVER` | Base URL the **device** uses for uploads/downloads — must be reachable from the camera's LAN, over plain `http://`. |
 | `LOCALKIT_STORAGE_DECRYPT_ON_UPLOAD` | `true` | Decrypts uploaded media in place (see below). |
 | `LOCALKIT_STORAGE_AES_KEY` | `ea8e77e149818f72` | AES-128 key (16 characters) the device uses to encrypt uploads. |
 | `LOCALKIT_STORAGE_DISK` | `localkit_storage` | Laravel filesystem disk that actually stores the objects: `localkit_storage` (S3) or `localkit_storage_local` (the local folder `storage/app/recordings`). |
@@ -57,7 +57,7 @@ Every value above can also be changed in the panel under **System → Configurat
 :::
 
 ::: warning The bundled Garage has no published ports
-Earlier versions published Garage on `3900` and `3903`. It is only reachable inside the container network now — Localkit talks to `http://localkit-storage:3900`. The S3 key and secret are no longer shipped in the repository: run `./scripts/generate-secrets.sh`, which fills `LOCALKIT_S3_KEY`, `LOCALKIT_S3_SECRET`, `GARAGE_RPC_SECRET`, `GARAGE_ADMIN_TOKEN` and `GARAGE_METRICS_TOKEN` in `.env`, and rotate the old public key (`GKe1fd06e4975f7148c6f4359fa9d50163`) with `docker exec garage /garage key delete --yes GKe1fd06e4975f7148c6f4359fa9d50163`. Recordings are kept.
+Earlier versions published Garage on `3900` and `3903`. It is only reachable inside the container network now — Localkit talks to `http://localkit-storage:3900`. The S3 key and secret are no longer shipped in the repository: generate `LOCALKIT_S3_KEY`, `LOCALKIT_S3_SECRET`, `GARAGE_RPC_SECRET`, `GARAGE_ADMIN_TOKEN` and `GARAGE_METRICS_TOKEN` into `.env` (see [Secrets](./installation#secrets)), and rotate the old public key (`GKe1fd06e4975f7148c6f4359fa9d50163`) with `docker exec localkit-storage /garage key delete --yes GKe1fd06e4975f7148c6f4359fa9d50163`. Recordings are kept.
 :::
 
 ## Using Your Own S3 Provider
