@@ -189,6 +189,8 @@ Besides the four buttons above, the device page offers the T5's own work modes. 
 
 Pause, continue, and terminate echo the code of the cycle that is currently running, which is how `ctrl` expects them. *Calibrate Litter* asks for confirmation before it starts the litter-weight calibration. *Reset State* clears the stored work mode and light state if a cycle got stuck; *Reset Error* clears the error sensor whenever there is one to clear.
 
+The device card and the edit page header offer an **Update** action that installs the latest Localkit installer for `t5` over telnet (the T5 has an installer but no live view). It is separate from PetKit's firmware (`Check OTA`); see [Updates](../overview/web-ui#updates).
+
 ## Settings without Home Assistant entities
 
 These exist in the Localkit device page but are not published to Home Assistant, because they are period windows or plain metadata rather than single values.

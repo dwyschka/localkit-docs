@@ -1,6 +1,6 @@
 # Web UI
 
-The Localkit Web UI is built around a **top-bar navigation** (instead of a sidebar) to leave more room for content, with the navigation centered between the logo and the user menu. The ungrouped entries run **Devices → Bluetooth Devices → Pets → Activities**, followed by **Provisioning**; the **System** group holds **Configuration**, **Logs**, **Services** and **Media**.
+The Localkit Web UI is built around a **top-bar navigation** (instead of a sidebar) to leave more room for content, with the navigation centered between the logo and the user menu. The ungrouped entries run **Devices → Bluetooth Devices → Pets → Activities**, followed by **Provisioning**; the **System** group holds **Configuration**, **Logs**, **Services** and **Media**. The top bar holds a **bell** that lists notifications — update announcements (see [Updates](#updates)) show up there.
 
 ## HTTPS Hint
 
@@ -17,7 +17,7 @@ Devices are shown as a **card grid** (without pagination), which refreshes every
 - An **unknown device** badge when Localkit has no implementation for the device's type (see [Unsupported Device Types](#unsupported-device-types))
 - An MQTT-connected indicator and any linked Bluetooth device
 - An OTA-available icon when a firmware update is pending
-- For camera devices: a live **camera tile** — a cached still frame grabbed from the device's rtsp stream
+- For camera devices: a **camera tile** — the last still frame grabbed from the device's rtsp stream, kept on disk and greyed out while the device is offline
 
 Every device action (**Start Feeding**, **Start Cleaning**, **Deep Clean**, **Reboot**, …) is available directly on the card, and the **Activities** button opens the [Activities page](./activity-log#activity-pages-in-the-web-ui) filtered to that device.
 
@@ -25,7 +25,7 @@ Almost every action only appears while the device is **connected over MQTT** —
 
 Each card only shows the actions its device supports, so an idle litter box offers *Start Cleaning* while a feeder never does. Actions that are only meaningful in a particular state appear when that state is reached — *Stop Maintenance* while maintenance is running, *Reset Error* while the device reports an error.
 
-The device edit page groups common fields into **Device** and **OTA** sections, followed by the device-specific configuration form. The header holds a **Reset Config** action (danger, with confirmation) that overwrites the device's stored configuration — settings, schedule, everything — with its type's defaults and pushes the reset to the device. It cannot be undone.
+The device edit page groups common fields into **Device** and **OTA** sections, followed by the device-specific configuration form. The edit page header and the device card offer an **Update** action on devices that have a Localkit installer (`d4h`, `d4sh2`, `w7h`, `t5`, `t6`, `t7`): it compares the version the installer left on the camera with the latest published one and, after asking, installs it over telnet. The installer runs on the camera and restarts it, so the connection drops; a failure is shown the next time the button is pressed. *Update* does not need MQTT and is separate from PetKit's own firmware (`Check OTA`). The header also holds a **Reset Config** action (danger, with confirmation) that overwrites the device's stored configuration — settings, schedule, everything — with its type's defaults and pushes the reset to the device. It cannot be undone.
 
 The device's **IP address** is shown under **Network**. Localkit learns it from the broker, which publishes the source address of every connected client on `localkit/clients`, and stores it under the device's serial number. The value stays empty until the device has connected once and is kept while the device is offline; you can type an address in by hand, and the next connect that reports one replaces it unless the device offers a **Keep manual IP** switch and it is on.
 
@@ -68,6 +68,10 @@ The **Services** page (System → Services) lists the Localkit services — `loc
 ## Configuration Page
 
 The **Configuration** page (System → Configuration) holds the panel's own settings — integrations, devices, camera and storage — see [System Configuration](./configuration) for the details.
+
+## Updates
+
+Localkit checks twice a day for a newer Localkit release and for newer camera installers in the OTA repository, and announces them behind the **bell** in the top bar: one notification per version, with a **Show** link to the release or the installer page. Nothing is installed automatically. The check is configurable under **System → Configuration → Devices → Updates** (`LOCALKIT_UPDATE_CHECK`, default on), which also has a **Check now** action.
 
 ## Media Page
 

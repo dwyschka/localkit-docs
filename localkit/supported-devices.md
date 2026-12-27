@@ -6,6 +6,8 @@ Currently, a growing set of Petkit devices is supported. Each device requires a 
 ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) or via serial access (Yumshare Solo).
 
 Every model is set up through **Provisioning** in the Web UI: the device gets its WiFi credentials and this server's address over Bluetooth, and the answer to its heartbeat starts the built-in `telnetd`. See each device page for its install script.
+
+Camera models get a **panel live view** in the device edit page — WebRTC first where the camera offers it, with an MPEG-TS fallback — and a **Hold to talk** button where the camera has a loudspeaker. The embedded Linux models can update their Localkit installer from the device page's **Update** button, and Localkit announces new Localkit and installer versions behind the bell in the panel. See [Live View](./overview/media#live-view) and [Updates](./overview/web-ui#updates).
 :::
 
 ::: tip No casing has to be opened for the telnet models
@@ -93,6 +95,7 @@ Supported:
 - ✅ Feeding schedules with per-hopper amounts
 - ✅ Per-hopper calibration factors
 - ✅ Camera, microphone, night vision
+- ✅ Panel live view over WebRTC with MPEG-TS fallback, push-to-talk, installer update from the panel
 - ✅ Motion, pet visit, and eating detection
 - ✅ Volume control
 - ✅ Desiccant tracking
@@ -117,6 +120,7 @@ Supported:
 - ✅ Manual feed trigger
 - ✅ Feeding schedules
 - ✅ Camera, microphone, night vision
+- ✅ Panel live view over WebRTC with MPEG-TS fallback, push-to-talk, installer update from the panel
 - ✅ Motion, pet visit, and eating detection
 - ✅ Adjustable detection sensitivity
 - ✅ Volume control
@@ -144,6 +148,7 @@ Supported:
 - ✅ N60 deodorant crystal and cardboard tray tracking
 - ✅ Kitten protection mode
 - ✅ Camera and pet visit detection
+- ✅ Panel live view over WebRTC with MPEG-TS fallback, installer update from the panel
 - ✅ Health monitoring (urine pH, occult blood, loose stool recognition)
 - ✅ Bluetooth Proxy
 
@@ -169,6 +174,7 @@ Supported:
 - ✅ Litter weight, fill level, and usage monitoring
 - ✅ Kitten protection mode
 - ✅ Camera and microphone settings, night vision, timestamp overlay
+- ✅ Installer update from the panel
 - ✅ Motion, pet appearance, and toilet-use detection
 - ✅ pH detection
 - ✅ Speech settings and do-not-disturb periods
@@ -194,8 +200,9 @@ Supported:
 - ✅ Sealing door toggle
 - ✅ Lightning (UV) light unit (start/stop)
 - ✅ Desiccant tracking
-- ✅ Camera: live RTSP stream and pan control
+- ✅ Camera: live RTSP stream, WebRTC live view with fallback, push-to-talk, and pan control
 - ✅ Camera and microphone settings, night vision, timestamp overlay
+- ✅ Installer update from the panel
 - ✅ Motion, pet appearance, wander, and toilet-use detection
 - ✅ Pet recognition (discern)
 - ✅ pH detection and loose stool mode
@@ -222,6 +229,7 @@ Supported:
 - ✅ Deep clean and disinfect cycles
 - ✅ Cube (filter) consumable tracking
 - ✅ Camera and live stream
+- ✅ Panel live view over WebRTC with MPEG-TS fallback, push-to-talk, installer update from the panel
 - ✅ Pet appearance and drinking detection with pet recognition (discern)
 - ✅ Water tank monitoring with alerts
 - ✅ Bluetooth Proxy

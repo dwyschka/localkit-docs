@@ -96,7 +96,7 @@ Every camera device exposes a plain RTSP stream on its local IP:
 rtsp://<device-ip>:8554/stream0
 ```
 
-The port and path come from `config/camera.php` (`CAMERA_RTSP_PORT`, `CAMERA_RTSP_PATH`) and the URL is derived from the device's IP. Each camera device publishes it as the `stream_url` diagnostic sensor, so read the address from there instead of hard-coding it. Localkit's own panel plays the same stream as MPEG-TS; there is no WebRTC and no stream index to query.
+The port and path come from `config/camera.php` (`CAMERA_RTSP_PORT`, `CAMERA_RTSP_PATH`) and the URL is derived from the device's IP. Each camera device publishes it as the `stream_url` diagnostic sensor, so read the address from there instead of hard-coding it. There is no stream index to query. Localkit's own panel plays the same stream — over WebRTC when the camera runs raptor's `rwd` (its WHIP URL is shown next to the RTSP URL in the live view), otherwise as MPEG-TS; see [Live View](./media#live-view).
 
 ### Requirements
 

@@ -20,6 +20,7 @@ The **Devices** tab overrides the settings devices are provisioned and driven wi
 | Telnet | Username / Password | `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD` | Login for the devices' built-in telnet, used by **Reboot (Telnet)** and the provisioning wizard's telnet steps. |
 | Firmware | OTA repository | `OTA_REPOSITORY` | URL of the firmware repository. Default `https://tool.localkit.io`. |
 | Firmware | Download firmware through Localkit | `LOCALKIT_FIRMWARE_PROXY` | Lets devices without internet access fetch firmware through Localkit. |
+| Updates | Look for updates twice a day | `LOCALKIT_UPDATE_CHECK` | Looks for new versions of Localkit (latest GitHub release) and of the camera installers (`scripts.json` in the OTA repository) twice a day and announces them behind the **bell** in the panel. Nothing is installed. The section also has a **Check now** action. |
 
 A device that has never been told otherwise uses PetKit's own European API (`http://api-eu.petkt.com/6/`) when neither server address is set — the same resolution described under [Bluetooth Provisioning](./provisioning#environment-variables).
 
@@ -27,12 +28,12 @@ A device that has never been told otherwise uses PetKit's own European API (`htt
 
 | Section | Field | `.env` variable | Default | Purpose |
 |---|---|---|---|---|
-| Live view | Play audio | `CAMERA_LIVE_AUDIO` | on | Re-encode the device audio to AAC for the browser. |
+| Live view | Play audio | `CAMERA_LIVE_AUDIO` | on | Offer the device audio in the live view. It is fetched once the viewer unmutes, re-encoded to AAC for the browser. |
 | Live view | Maximum duration | `CAMERA_LIVE_MAX_DURATION` | `3600` s | Hard cap on one live viewer. |
-| Thumbnails | Refresh after | `CAMERA_THUMBNAIL_TTL` | `10` s | How long a generated thumbnail is cached. |
+| Thumbnails | Refresh after | `CAMERA_THUMBNAIL_TTL` | `60` s | Seconds between two stored thumbnails of a camera. |
 | Thumbnails | Timeout | `CAMERA_THUMBNAIL_TIMEOUT` | `10` s | ffmpeg timeout for one thumbnail. |
 
-The remaining camera values (`CAMERA_RTSP_*`, `FFMPEG_BINARY`) stay in `config/camera.php` / `.env` — see [Media & Object Storage](./media#camera-configuration).
+The remaining camera values (`CAMERA_RTSP_*`, `CAMERA_WEBRTC_*`, `FFMPEG_BINARY`) stay in `config/camera.php` / `.env` — see [Media & Object Storage](./media#camera-configuration). The live view itself (WebRTC with MPEG-TS fallback, push-to-talk) is described under [Live View](./media#live-view).
 
 ## Storage
 

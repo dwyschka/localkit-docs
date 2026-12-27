@@ -91,24 +91,41 @@ If remuxing fails, the original `.ts` is kept and can be retried later.
 
 ## Camera Thumbnails
 
-Camera devices each run their own rtsp server. Localkit grabs a still frame, converts it with ffmpeg, and shows it as a **camera tile** on the device cards in the Web UI. Thumbnails are cached briefly (`CAMERA_THUMBNAIL_TTL`, default 10 s) so the device list stays fast. The live stream is available in the device's edit view under Media.
+Camera devices each run their own rtsp server. Localkit grabs a still frame with ffmpeg and shows it as a **camera tile** on the device cards in the Web UI and as the poster of the live view. The last picture is kept on disk (`storage/app/private/camera-thumbnails/`), so it survives a reload and a Localkit update, and is served at once: a new frame is fetched behind the response once `CAMERA_THUMBNAIL_TTL` (default 60 s) has passed.
+
+A device that is disconnected, or whose camera does not answer, keeps its last picture in **grey**; a camera that has never delivered one shows no picture yet. Deleting the device removes its stored thumbnail.
 
 ## Camera Configuration
 
-Camera handling is configured through `config/camera.php`; `.env.example` lists the same values, commented out.
+Camera handling is configured through `config/camera.php`; `.env.example` lists the same values, commented out. The live view and thumbnail settings are also on the **System → Configuration → Camera** tab — see [System Configuration](./configuration#camera).
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `CAMERA_RTSP_PORT` | `8554` | RTSP port on the device |
 | `CAMERA_RTSP_PATH` | `stream0` | RTSP path |
 | `CAMERA_RTSP_TRANSPORT` | `tcp` | RTSP transport. UDP drops packets on busy WiFi, and the corrupt frames that causes are worse than the extra latency |
+| `CAMERA_RTSP_TIMEOUT` | `10` | Seconds without any data before a camera counts as unreachable |
 | `FFMPEG_BINARY` | `ffmpeg` | The ffmpeg executable Localkit runs — from `PATH` unless you give a full path |
-| `CAMERA_THUMBNAIL_TTL` | `10` | Seconds a generated thumbnail is cached |
+| `CAMERA_THUMBNAIL_TTL` | `60` | Seconds between two stored thumbnails of a camera |
 | `CAMERA_THUMBNAIL_TIMEOUT` | `10` | ffmpeg timeout, in seconds, for one thumbnail |
-| `CAMERA_LIVE_AUDIO` | `true` | Re-encode the device's G.711/PCM audio to AAC, which the browser can decode |
+| `CAMERA_LIVE_AUDIO` | `true` | Offer the device's audio in the live view. The stream has no audio until the viewer unmutes; it is then re-encoded from G.711/PCM to AAC, which the browser can decode |
 | `CAMERA_LIVE_MAX_DURATION` | `3600` | Hard cap, in seconds, on one live viewer |
+| `CAMERA_WEBRTC` | `true` | Try WebRTC for the live view before the MPEG-TS stream |
+| `CAMERA_WEBRTC_PORT` | `8555` | Port of the camera's WebRTC endpoint (`[webrtc]` in the camera's raptor config) |
+| `CAMERA_WEBRTC_TIMEOUT` | `3` | Timeout, in seconds, for the WebRTC signalling request |
+| `CAMERA_WEBRTC_USERNAME` | — | Login for the camera's WebRTC endpoint, if it asks for one |
+| `CAMERA_WEBRTC_PASSWORD` | — | Password for the camera's WebRTC endpoint |
 
 The device serves one stream, so the URL is always `rtsp://<device-ip>:<CAMERA_RTSP_PORT>/<CAMERA_RTSP_PATH>`. Pan control has its own settings; see the Purobot Ultra (T6) page.
+
+### Live View
+
+The **Media** section of a camera device's edit page plays the camera live in the browser. Playback starts on click, because each viewer holds an RTSP session open on the device and the cameras only tolerate a handful at a time.
+
+- **WebRTC first.** Cameras running raptor's `rwd` are played over WebRTC, which starts faster and lags less. Localkit only relays the signalling (`POST /camera/{device}/whip`, `DELETE /camera/{device}/whip/{session}`); the media flows directly between camera and browser over UDP, so the browser must be on the same network as the device. The camera's own WebRTC URL (`http://<ip>:<CAMERA_WEBRTC_PORT>/whip`) is shown below the player next to the RTSP URL, for players that speak WHIP.
+- **MPEG-TS fallback.** Where WebRTC does not work out or the camera has no `rwd`, the player falls back to ffmpeg remuxing RTSP to MPEG-TS (video copied, audio only once unmuted). The picture regulates its own buffer, and audio that freezes the picture is switched off again.
+- **Talking.** Devices with a loudspeaker — the Eversweet Ultra, Yumshare Dual, Yumshare Solo and Purobot Ultra, not the Purobot Crystal — get a **Hold to talk** button while WebRTC is playing. The microphone is only open while the button is held, and needs a secure (HTTPS) page. It needs WebRTC: after a fallback to MPEG-TS, a **talking needs WebRTC, try again** button is shown, which restarts the WebRTC player.
+- **A camera that does not answer** ends the live view with a message after `CAMERA_RTSP_TIMEOUT` seconds instead of holding the connection open.
 
 All of this needs **ffmpeg** on the Localkit host: it grabs the thumbnails and remuxes the live view. The official container image installs it; on a bare-metal install, install it yourself or point `FFMPEG_BINARY` at a binary.
 
