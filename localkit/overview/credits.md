@@ -1,3 +1,7 @@
+---
+description: "The people behind Localkit, the local server for PETKIT devices."
+---
+
 # Credits
 
 Localkit is developed and maintained by the community. Thanks to everyone who has contributed code, documentation, testing, and feedback.

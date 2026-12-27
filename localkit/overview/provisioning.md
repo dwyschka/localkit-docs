@@ -1,3 +1,8 @@
+---
+title: "Bluetooth Provisioning without the PETKIT App"
+description: "Set up a factory-fresh PETKIT device over Bluetooth from your browser \u2014 WiFi, server and timezone, without the PETKIT app or a cloud account."
+---
+
 # Bluetooth Provisioning
 
 Localkit can hand a factory-fresh device its WiFi credentials, this server's address and its timezone **over Bluetooth, from the Web UI**. The device never contacts PetKit's cloud: no PetKit app, no cloud account and no DNS redirect is involved.

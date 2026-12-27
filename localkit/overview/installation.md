@@ -1,3 +1,8 @@
+---
+title: "Installation with Docker Compose"
+description: "Install Localkit with Docker Compose: the Localkit server, the MQTT broker and Garage S3 storage, with secrets, macvlan network and HTTPS."
+---
+
 # Installation
 
 ### Overview

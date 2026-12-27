@@ -1,4 +1,9 @@
-## Home Assistant
+---
+title: "Home Assistant Integration"
+description: "Bring PETKIT devices into Home Assistant without the cloud: Localkit publishes MQTT discovery, so every state and control becomes a native entity."
+---
+
+# Home Assistant
 
 It's possible to integrate the Devices in Home Assistant.
 The integration is based on MQTT, Autodiscovery is used.

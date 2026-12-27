@@ -1,3 +1,8 @@
+---
+title: "Media, Recordings & Live View"
+description: "Keep PETKIT camera recordings on your own storage \u2014 bundled Garage S3, a local folder or any S3 service \u2014 and watch the live view over WebRTC."
+---
+
 # Media & Object Storage
 
 Petkit camera devices (e.g. Yumshare Dual, Yumshare Solo) request short-lived upload credentials and then upload their event images, highlights, time-lapses, and video clips via HTTP PUT/GET. Localkit emulates Petkit's cloud object storage and persists these uploads on a configurable Laravel filesystem disk — by default the bundled **Garage** S3 service from the `docker-compose.yml`.

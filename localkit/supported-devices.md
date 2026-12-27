@@ -1,3 +1,8 @@
+---
+title: "Supported PETKIT Devices"
+description: "Which PETKIT feeders, litter boxes and water fountains run locally with Localkit, what each supports and how it is declouded."
+---
+
 # Supported Devices
 
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.

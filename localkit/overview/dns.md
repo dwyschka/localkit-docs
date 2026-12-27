@@ -1,3 +1,8 @@
+---
+title: "DNS Setup"
+description: "Redirect the PETKIT cloud domains to Localkit with your own DNS server, so your devices talk to your local server instead of the cloud."
+---
+
 # DNS
 
 ### Overview

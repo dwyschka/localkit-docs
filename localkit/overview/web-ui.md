@@ -1,3 +1,7 @@
+---
+description: "The Localkit web panel: device cards, camera live view, activities, logs, services, updates and the HTTPS redirect."
+---
+
 # Web UI
 
 The Localkit Web UI is built around a **top-bar navigation** (instead of a sidebar) to leave more room for content, with the navigation centered between the logo and the user menu. The ungrouped entries run **Devices → Bluetooth Devices → Pets → Activities**, followed by **Provisioning**; the **System** group holds **Configuration**, **Logs**, **Services** and **Media**. The top bar holds a **bell** that lists notifications — update announcements (see [Updates](#updates)) show up there.

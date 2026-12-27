@@ -1,3 +1,7 @@
+---
+description: "What changed in each Localkit release and in the current beta."
+---
+
 # Changelog
 
 ## Unreleased (beta)

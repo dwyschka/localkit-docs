@@ -1,3 +1,7 @@
+---
+description: "What you need to run Localkit: Docker, a host on your network, DNS or Bluetooth provisioning, and the supported PETKIT devices."
+---
+
 # Requirements
 
 ### Software
