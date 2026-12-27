@@ -18,6 +18,8 @@ Open **Provisioning** in the top navigation, or press **Provision Device** in th
 
 ## The Wizard
 
+![The Bluetooth provisioning wizard in the Localkit panel](/localkit-provisioning.png)
+
 Fill in four fields and press **Start provisioning**. Your browser then asks you to pick the `Petkit_…` device it can see.
 
 | Field | Meaning |

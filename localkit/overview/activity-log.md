@@ -43,6 +43,8 @@ Recordings uploaded by camera devices are linked to their activity via the share
 
 ## Activity Pages in the Web UI
 
+![The activities timeline with camera snapshots and recordings](/localkit-activities.png)
+
 Activities are browsed on one **Activities** page in the top navigation — it lists all logged events across every device and pet as a day-grouped timeline. The **Activities** button on a device card or in a pet card opens the same page scoped to that device or pet. Old per-device and per-pet `activities` URLs redirect to the matching filter.
 
 ### Activity Filters

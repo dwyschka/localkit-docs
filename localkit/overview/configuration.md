@@ -9,6 +9,8 @@ Localkit is configured in the Web UI under **System → Configuration**, in four
 
 Every section has its own **Save** button, so one section is validated and stored on its own — an error in another tab does not block it. A value saved in the panel overrides the matching `.env` variable; a section that has never been saved keeps the `.env` value as its default. Secrets are stored encrypted and are never sent back to the browser: leaving a password field empty keeps the stored one.
 
+![System → Configuration, Integrations tab](/localkit-configuration.png)
+
 ## Integrations
 
 The **Home Assistant** section holds the broker connection — host, port, username, password, client ID, discovery prefix, and the TLS switches. It is described on the [Home Assistant](./homeassistant#configuration) page. **Save** stores the section and starts, restarts or stops the `localkit-homeassistant` service to match; **Test connection** opens one connection to the broker and reports the result.
