@@ -125,6 +125,8 @@ The device serves one stream, so the URL is always `rtsp://<device-ip>:<CAMERA_R
 
 ### Live View
 
+![Camera live view on the device page, with the WebRTC and RTSP addresses below the player](/localkit-live-view.png)
+
 The **Media** section of a camera device's edit page plays the camera live in the browser. Playback starts on click, because each viewer holds an RTSP session open on the device and the cameras only tolerate a handful at a time.
 
 - **WebRTC first.** Cameras running raptor's `rwd` are played over WebRTC, which starts faster and lags less. Localkit only relays the signalling (`POST /camera/{device}/whip`, `DELETE /camera/{device}/whip/{session}`); the media flows directly between camera and browser over UDP, so the browser must be on the same network as the device. The camera's own WebRTC URL (`http://<ip>:<CAMERA_WEBRTC_PORT>/whip`) is shown below the player next to the RTSP URL, for players that speak WHIP.
