@@ -1,0 +1,52 @@
+/*
+ * The colours of the logo (localkit/public/logo.svg), as in the panel:
+ * violet carries it, blue comes in at the top left and orange at the
+ * bottom right. Slate greys sit with blue and violet. Dark only, like
+ * the panel, so the values below are the dark ones.
+ */
+:root,
+.dark {
+  --localkit-blue: #4a8df6;
+  --localkit-violet: #7c3aed;
+  --localkit-orange: #e07a3f;
+  --localkit-gradient: linear-gradient(90deg, var(--localkit-blue), var(--localkit-violet) 45%, var(--localkit-orange));
+
+  /* Tailwind's violet scale. */
+  --vp-c-brand-1: #a78bfa;
+  --vp-c-brand-2: #8b5cf6;
+  --vp-c-brand-3: #7c3aed;
+  --vp-c-brand-soft: rgba(139, 92, 246, 0.16);
+
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-3: var(--vp-c-brand-3);
+  --vp-c-tip-soft: var(--vp-c-brand-soft);
+
+  /* Tailwind's slate, for the backgrounds. */
+  --vp-c-bg: #0f172a;
+  --vp-c-bg-alt: #0b1120;
+  --vp-c-bg-elv: #1e293b;
+  --vp-c-bg-soft: #1e293b;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: var(--localkit-gradient);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, var(--localkit-blue) 20%, var(--localkit-violet) 50%, var(--localkit-orange) 80%);
+  --vp-home-hero-image-filter: blur(72px);
+}
+
+/* The thin gradient line under the top bar, as in the panel. */
+.VPNavBar::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--localkit-gradient);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The glow behind the hero logo is strong at full opacity. */
+.VPHero .image-bg {
+  opacity: 0.35;
+}
