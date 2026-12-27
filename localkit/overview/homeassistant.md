@@ -5,11 +5,14 @@ description: "Bring PETKIT devices into Home Assistant without the cloud: Localk
 
 # Home Assistant
 
-It's possible to integrate the Devices in Home Assistant.
-The integration is based on MQTT, Autodiscovery is used.
+Localkit brings your devices into Home Assistant over MQTT discovery: every state and control shows up as a native entity, with no custom integration to install. Everything is set up in the Web UI — no environment variables, no container restart.
 
-### Configuration
-Home Assistant is set up in the panel, under **System → Configuration → Integrations**. It is **off by default**; enable it and fill in the MQTT broker it should use:
+## Configuration
+
+Open **System → Configuration → Integrations**. The integration is **off by default**; switch it on and fill in the MQTT broker Home Assistant uses:
+
+![System → Configuration, Integrations tab](/localkit-configuration.png)
+
 
 | Field | Default | Purpose |
 |---|---|---|
@@ -28,12 +31,12 @@ Home Assistant is set up in the panel, under **System → Configuration → Inte
 `HOMEASSISTANT_*` and `LOCALKIT_HOMEASSISTANT_ENABLE` are gone. On the first start after the upgrade, a one-time migration imports the broker host, port, username, password, client ID, discovery prefix and the enable flag from the environment into the new settings. TLS, last will, timeout and logging variables are not carried over — set the TLS switches in the panel if you used them.
 :::
 
-::: warning Two users required
-When using MQTT authorization, two separate users are needed — one for **subscribing** (used by Localkit to receive messages) and one for **publishing** (used by Home Assistant to send commands). Using a single user for both may cause permission errors.
+::: tip One broker user is enough
+If your broker requires a login, a single user for Localkit is enough — it only has to be allowed to both publish and subscribe.
 :::
 
 ## Enable
-If your Devices are not connected to Home Assistant, open **System → Configuration → Integrations**, make sure **Enable Home Assistant integration** is on and the broker details are filled in, and save. Saving starts or restarts the `localkit-homeassistant` service for you — no container restart is needed.
+If your devices do not show up in Home Assistant, check under **System → Configuration → Integrations** that **Enable Home Assistant integration** is on, press **Test connection**, and save. Saving starts or restarts the `localkit-homeassistant` service for you; its **log** under **System → Services** shows what it is doing.
 
 ![localkit-services.png](../public/localkit-services.png)
 
