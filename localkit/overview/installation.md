@@ -91,9 +91,6 @@ services:
         - DB_DATABASE=/var/www/html/storage/database/localkit.sqlite
         - LOCALKIT_BROKER_HOST=localkit-broker
         - LOCALKIT_BROKER_PORT=443
-        # From .env, see Secrets above.
-        - LOCALKIT_S3_KEY=${LOCALKIT_S3_KEY:?see Secrets}
-        - LOCALKIT_S3_SECRET=${LOCALKIT_S3_SECRET:?see Secrets}
     depends_on:
       - localkit-storage
     restart: always
@@ -140,7 +137,10 @@ networks:
 ```
 
 ::: info Everything else is set in the panel
-After the first login, open **System → Configuration** and set the **server address**: the address the **devices** use to reach Localkit (the macvlan IP of the localkit container, `10.10.46.105` above). Object storage uploads follow it. The S3 key and secret come from `.env` and match the storage container; endpoint, region and bucket already default to the Garage setup shown here.
+After the first login, open **System → Configuration** and set:
+
+- **Server address** — the address the **devices** use to reach Localkit (the macvlan IP of the localkit container, `10.10.46.105` above). Object storage uploads follow it.
+- **S3 key and secret** — `LOCALKIT_S3_KEY` and `LOCALKIT_S3_SECRET` from your `.env`, the same values the storage container uses. Endpoint, region and bucket already default to the Garage setup shown here.
 
 Home Assistant, telnet credentials and the rest live there too. See [Media & Object Storage](./media) for how to use your own S3-compatible provider instead of Garage.
 :::
