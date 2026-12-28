@@ -1,8 +1,9 @@
 ---
-description: "Run the PETKIT Purobot Ultra litter box locally with Localkit: camera, live view with talk back, waste packaging and Home Assistant, cloudfree."
+title: "Petkit Purobot Ultra (Beta)"
+description: "Run the PETKIT Purobot Ultra litter box locally with Localkit: camera, live view with talk back, waste packaging and Home Assistant, cloud-free."
 ---
 
-# 🔨 Petkit Purobot Ultra
+# Petkit Purobot Ultra (Beta)
 
 The Petkit Purobot Ultra is a self-cleaning litter box with a built-in camera, a **waste-packaging unit** that packages the waste into a bag (with NFC bag authentication), a **sealing door**, and a **pan motor** for the camera. Localkit exposes its settings, state, and control actions as Home Assistant entities via MQTT.
 

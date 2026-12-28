@@ -1,8 +1,9 @@
 ---
+title: "Support the Localkit Project"
 description: "Localkit is free and stays free. Optional ways to support the project: Ko-fi, Buy Me a Coffee, bug reports and help for new devices."
 ---
 
-# Support
+# Support the Localkit Project
 
 Localkit is free and stays free. Everything works without paying anything, and no feature is held back for supporters.
 

@@ -1,7 +1,65 @@
 import { defineConfig } from 'vitepress'
 
 const hostname = 'https://localkit.io'
-const description = 'Localkit is a self-hosted, cloudfree server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant, camera live view.'
+const description = 'Localkit is a free, self-hosted server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant via MQTT, camera live view. No cloud.'
+const repository = 'https://github.com/dwyschka/localkit'
+
+// Site-wide entities: who publishes the site and what the site is. Every
+// page's own structured data points at these by @id.
+const organization = {
+  '@type': 'Organization',
+  '@id': `${hostname}/#organization`,
+  name: 'Localkit',
+  url: `${hostname}/`,
+  logo: `${hostname}/logo.svg`,
+  email: 'support@localkit.io',
+  founder: { '@id': `${hostname}/#maintainer` },
+  sameAs: [
+    repository,
+    'https://github.com/dwyschka/localkit-broker',
+  ],
+}
+const maintainer = {
+  '@type': 'Person',
+  '@id': `${hostname}/#maintainer`,
+  name: 'Daniel Wyschka',
+  url: 'https://github.com/dwyschka',
+}
+const website = {
+  '@type': 'WebSite',
+  '@id': `${hostname}/#website`,
+  name: 'Localkit',
+  alternateName: 'Localkit for PETKIT',
+  url: `${hostname}/`,
+  inLanguage: 'en',
+  publisher: { '@id': `${hostname}/#organization` },
+}
+const software = {
+  '@type': 'SoftwareApplication',
+  '@id': `${hostname}/#software`,
+  name: 'Localkit',
+  description,
+  url: `${hostname}/`,
+  image: `${hostname}/og-image.png`,
+  applicationCategory: 'HomeApplication',
+  operatingSystem: 'Docker',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  isBasedOn: { '@id': `${hostname}/#source` },
+  publisher: { '@id': `${hostname}/#organization` },
+}
+const source = {
+  '@type': 'SoftwareSourceCode',
+  '@id': `${hostname}/#source`,
+  name: 'Localkit source code',
+  codeRepository: repository,
+  targetProduct: { '@id': `${hostname}/#software` },
+}
+
+// The level above a page in the breadcrumb trail, by its folder.
+const parents: Record<string, { name: string, path: string }> = {
+  devices: { name: 'Supported Devices', path: 'supported-devices' },
+  'bluetooth-devices': { name: 'Bluetooth Devices', path: 'bluetooth-devices/overview' },
+}
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -27,16 +85,18 @@ export default defineConfig({
     ['meta', { property: 'og:image:alt', content: 'Localkit — run your PETKIT devices without the cloud' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${hostname}/og-image.png` }],
+    ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' }],
   ],
 
-  // Per page: the address search engines should index, and the title and
-  // description link previews show.
+  // Per page: the address search engines should index, the title and
+  // description link previews show, and the structured data.
   transformPageData(pageData) {
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
     const url = `${hostname}/${path}`
     const home = pageData.frontmatter.layout === 'home'
     const title = home ? pageData.title : `${pageData.title} | Localkit`
     const text = pageData.description || description
+    const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : undefined
 
     pageData.frontmatter.head ??= []
     pageData.frontmatter.head.push(
@@ -48,27 +108,52 @@ export default defineConfig({
       ['meta', { name: 'twitter:description', content: text }],
     )
 
-    if (home) {
-      pageData.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Localkit',
-        description,
-        url: hostname,
-        image: `${hostname}/og-image.png`,
-        applicationCategory: 'HomeApplication',
-        operatingSystem: 'Docker',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-        codeRepository: 'https://github.com/dwyschka/localkit',
-      })])
+    const crumbs = [{ name: 'Home', item: `${hostname}/` }]
+    const parent = parents[path.split('/')[0]]
+    if (parent && parent.path !== path) {
+      crumbs.push({ name: parent.name, item: `${hostname}/${parent.path}` })
     }
+    if (!home) crumbs.push({ name: pageData.title, item: url })
+
+    const page: Record<string, unknown> = {
+      '@type': home ? 'WebPage' : 'TechArticle',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      ...(home ? {} : { headline: pageData.title }),
+      description: text,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${hostname}/#website` },
+      ...(home ? { about: { '@id': `${hostname}/#software` } } : {
+        about: { '@id': `${hostname}/#software` },
+        author: { '@id': `${hostname}/#maintainer` },
+        publisher: { '@id': `${hostname}/#organization` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      }),
+      ...(modified ? { dateModified: modified } : {}),
+    }
+
+    const graph: unknown[] = [organization, maintainer, website, page]
+    if (home) graph.push(software, source)
+    else graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+    })
+
+    pageData.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    })])
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
-    logo: '/logo.svg',
+    logo: { src: '/logo.svg', width: 24, height: 24, alt: '' },
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Get Started', link: '/overview/installation' },
+      { text: 'Devices', link: '/supported-devices' },
+      { text: 'Compare', link: '/compare' },
     ],
 
     sidebar: [
@@ -84,6 +169,7 @@ export default defineConfig({
           { text: 'Media & Object Storage', link: '/overview/media' },
           { text: 'Activity Log', link: '/overview/activity-log' },
           { text: 'FAQ', link: '/overview/faq' },
+          { text: 'Localkit Compared', link: '/compare' },
           { text: 'Screenshot', link: '/overview/screenshot' },
           { text: 'Changelog', link: '/overview/changelog' },
           { text: 'Credits', link: '/overview/credits' },
@@ -105,14 +191,14 @@ export default defineConfig({
             items: [
               { text: 'Petkit Pura Max', link: '/devices/pura-max' },
               { text: 'Petkit Purobot Crystal', link: '/devices/purobot-crystal' },
-              { text: '🔨 Petkit Purobot Max', link: '/devices/purobot-max' },
-              { text: '🔨 Petkit Purobot Ultra', link: '/devices/purobot-ultra' },
+              { text: 'Petkit Purobot Max (Beta)', link: '/devices/purobot-max' },
+              { text: 'Petkit Purobot Ultra (Beta)', link: '/devices/purobot-ultra' },
             ]
           },
           {
             text: 'Feeder',
             items: [
-              { text: '🔨 Petkit Fresh Element 3', link: '/devices/fresh-element-3' },
+              { text: 'Petkit Fresh Element 3 (Beta)', link: '/devices/fresh-element-3' },
               { text: 'Petkit Fresh Element Solo', link: '/devices/fresh-element-solo' },
               { text: 'Petkit Yumshare Dual (Gen 2)', link: '/devices/yumshare-dual2' },
               { text: 'Petkit Yumshare Solo (Gen 1)', link: '/devices/yumshare-solo' },
@@ -146,7 +232,8 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/dwyschka/localkit' }
+      { icon: 'github', link: 'https://github.com/dwyschka/localkit', ariaLabel: 'Localkit on GitHub' },
+      { icon: 'discord', link: 'https://discord.gg/pprJVBsESd', ariaLabel: 'Localkit on Discord' },
     ]
   }
 })

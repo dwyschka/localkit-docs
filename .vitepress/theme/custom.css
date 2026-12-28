@@ -50,3 +50,9 @@
 .VPHero .image-bg {
   opacity: 0.35;
 }
+
+/* Long image names and domains in tables wrap instead of being cut off on
+ * narrow screens. */
+.vp-doc table code {
+  overflow-wrap: anywhere;
+}
