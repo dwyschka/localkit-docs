@@ -250,3 +250,9 @@ The following BLE devices are supported via a Bluetooth proxy (e.g. a Pura Max o
 - [Petkit W5](./bluetooth-devices/w5) — smart water fountain, now with full control (power, mode, filter reset)
 - [Petkit K3](./bluetooth-devices/k3) — odor spray, linkable to the Pura Max for automatic post-clean triggers
 
+
+---
+
+## Your Device Is Missing?
+
+See [My Device Is Not Supported](./unsupported-device) for how to get in touch and how to dump the device's app partition.

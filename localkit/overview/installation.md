@@ -88,22 +88,9 @@ services:
         - localkit-database:/var/www/html/storage/database
     environment:
         - APP_TIMEZONE=Europe/Berlin
-        - DB_CONNECTION=sqlite
         - DB_DATABASE=/var/www/html/storage/database/localkit.sqlite
-        # Address devices are told to call; PETKIT_PROVISION_SERVER (whole URL)
-        # wins over PETKIT_LOCAL_IP; unset means PetKit's own European API.
-        - PETKIT_LOCAL_IP=10.10.46.105
         - LOCALKIT_BROKER_HOST=localkit-broker
         - LOCALKIT_BROKER_PORT=443
-        - BYPASS_AUTH=true
-        - BYPASS_AUTH_ID=1
-        # Device object storage (see "Media & Object Storage")
-        - LOCALKIT_STORAGE_ENABLE=true
-        # Optional: without it, uploads follow PETKIT_LOCAL_IP.
-        - LOCALKIT_STORAGE_ENDPOINT=http://10.10.46.105
-        - LOCALKIT_S3_ENDPOINT=http://localkit-storage:3900
-        - LOCALKIT_S3_REGION=garage
-        - LOCALKIT_S3_BUCKET=localkit
         # From .env, see Secrets above.
         - LOCALKIT_S3_KEY=${LOCALKIT_S3_KEY:?see Secrets}
         - LOCALKIT_S3_SECRET=${LOCALKIT_S3_SECRET:?see Secrets}
@@ -152,8 +139,10 @@ networks:
     external: true
 ```
 
-::: info Object storage
-`LOCALKIT_STORAGE_ENDPOINT` is the address the **devices** upload to — the macvlan IP of the localkit container, over plain `http://`. Left out, it follows `PETKIT_LOCAL_IP` / `PETKIT_PROVISION_SERVER`. See [Media & Object Storage](./media) for the full reference — including how to use your own S3-compatible provider instead of Garage.
+::: info Everything else is set in the panel
+After the first login, open **System → Configuration** and set the **server address**: the address the **devices** use to reach Localkit (the macvlan IP of the localkit container, `10.10.46.105` above). Object storage uploads follow it. The S3 key and secret come from `.env` and match the storage container; endpoint, region and bucket already default to the Garage setup shown here.
+
+Home Assistant, telnet credentials and the rest live there too. See [Media & Object Storage](./media) for how to use your own S3-compatible provider instead of Garage.
 :::
 
 ### Garage Configuration
