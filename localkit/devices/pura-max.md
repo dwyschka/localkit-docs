@@ -1,4 +1,5 @@
 ---
+title: "PETKIT Pura Max Without the Cloud"
 description: "Run the PETKIT Pura Max litter box locally with Localkit: cleaning, deodorizing, OTA and Home Assistant entities, without the cloud."
 ---
 

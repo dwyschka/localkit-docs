@@ -71,3 +71,30 @@
 .compare-page .vp-doc table tr:nth-child(2n) td:first-child {
   background-color: var(--vp-c-bg-soft);
 }
+
+/* Images carry their real width and height (see plugins/image-size.ts);
+ * keep the aspect ratio when they are scaled down to the column. */
+.vp-doc img[width][height] {
+  height: auto;
+}
+
+/* On phones the hero logo pushed the call-to-action buttons to the bottom
+ * of the first screen: a smaller logo, with VitePress' negative margins
+ * around it scaled down to match. */
+@media (max-width: 639px) {
+  .VPHero .image {
+    margin: -48px -24px -16px !important;
+  }
+  .VPHero .image-container {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  .VPHero .image-bg {
+    width: 120px !important;
+    height: 120px !important;
+  }
+  .VPHero .image-src {
+    max-width: 120px !important;
+    max-height: 120px !important;
+  }
+}

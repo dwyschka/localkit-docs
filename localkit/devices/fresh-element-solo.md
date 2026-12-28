@@ -1,4 +1,5 @@
 ---
+title: "PETKIT Fresh Element Solo Without the Cloud"
 description: "Run the PETKIT Fresh Element Solo feeder locally with Localkit: feeding schedules, OTA and Home Assistant entities, without the cloud."
 ---
 

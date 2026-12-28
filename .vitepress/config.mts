@@ -1,8 +1,11 @@
+import path from 'node:path'
 import { defineConfig } from 'vitepress'
+import { imageSize } from './plugins/image-size'
 
 const hostname = 'https://localkit.io'
-const description = 'Localkit is a free, self-hosted server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant via MQTT, camera live view. No cloud.'
+const description = 'Localkit is a free, open-source server for PETKIT feeders, litter boxes and fountains: local control, Home Assistant via MQTT, camera live view. No cloud.'
 const repository = 'https://github.com/dwyschka/localkit'
+const license = 'https://www.gnu.org/licenses/agpl-3.0.html'
 
 // Site-wide entities: who publishes the site and what the site is. Every
 // page's own structured data points at these by @id.
@@ -45,6 +48,7 @@ const software = {
   applicationCategory: 'HomeApplication',
   operatingSystem: 'Docker',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  license,
   isBasedOn: { '@id': `${hostname}/#source` },
   publisher: { '@id': `${hostname}/#organization` },
 }
@@ -53,6 +57,8 @@ const source = {
   '@id': `${hostname}/#source`,
   name: 'Localkit source code',
   codeRepository: repository,
+  license,
+  programmingLanguage: 'PHP',
   targetProduct: { '@id': `${hostname}/#software` },
 }
 
@@ -65,6 +71,12 @@ const parents: Record<string, { name: string, path: string }> = {
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   srcDir: "localkit",
+
+  markdown: {
+    config(md) {
+      imageSize(md, path.resolve(__dirname, '../localkit'))
+    },
+  },
   
   lang: 'en-US',
   title: "Localkit",
@@ -145,6 +157,7 @@ export default defineConfig({
       url: `${hostname}/`,
       applicationCategory: 'HomeApplication',
       operatingSystem: 'Docker',
+      license,
     }, {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,

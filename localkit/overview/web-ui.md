@@ -1,4 +1,5 @@
 ---
+title: "Web UI: Device Cards, Live View and Logs"
 description: "The Localkit web panel: device cards, camera live view, activities, logs, services, updates and the HTTPS redirect."
 ---
 
