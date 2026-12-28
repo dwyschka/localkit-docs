@@ -125,7 +125,7 @@ The device serves one stream, so the URL is always `rtsp://<device-ip>:<CAMERA_R
 
 ### Live View
 
-![Camera live view on the device page, with the WebRTC and RTSP addresses below the player](/localkit-live-view.png)
+![Camera live view on the device page, with the WebRTC and RTSP addresses below the player](/localkit-live-view.webp)
 
 The **Media** section of a camera device's edit page plays the camera live in the browser. Playback starts on click, because each viewer holds an RTSP session open on the device and the cameras only tolerate a handful at a time.
 

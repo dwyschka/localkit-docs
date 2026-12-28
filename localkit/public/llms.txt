@@ -1,0 +1,49 @@
+# Localkit
+
+> Localkit is a free, self-hosted, cloud-free server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant via MQTT discovery, camera live view over WebRTC. It runs with Docker Compose on your own network and needs no PETKIT account.
+
+Source code: https://github.com/dwyschka/localkit
+MQTT broker: https://github.com/dwyschka/localkit-broker
+Contact: support@localkit.io, Discord https://discord.gg/pprJVBsESd
+
+## Getting started
+
+- [Requirements](https://localkit.io/overview/requirements): Docker, a host on your network, a DNS server; Bluetooth provisioning replaces the API redirects
+- [Installation with Docker Compose](https://localkit.io/overview/installation): the Localkit server, the MQTT broker and Garage S3 storage
+- [DNS Setup](https://localkit.io/overview/dns): redirect the PETKIT cloud domains to Localkit
+- [Bluetooth Provisioning without the PETKIT App](https://localkit.io/overview/provisioning): set up a factory-fresh device from the browser
+- [System Configuration](https://localkit.io/overview/configuration): Home Assistant, device defaults, camera and recording storage
+
+## Features
+
+- [Home Assistant Integration](https://localkit.io/overview/homeassistant): MQTT discovery, every state and control as a native entity
+- [Media, Recordings & Live View](https://localkit.io/overview/media): recordings on your own storage, live view over WebRTC
+- [Activity Log & Pet Recognition](https://localkit.io/overview/activity-log): feeding, drinking, cleaning and pet visits
+- [Web UI](https://localkit.io/overview/web-ui): device cards, live view, logs, services, updates
+
+## Devices
+
+- [Supported PETKIT Devices](https://localkit.io/supported-devices): which models run locally and what each supports
+- [Petkit Pura Max](https://localkit.io/devices/pura-max)
+- [Petkit Purobot Crystal](https://localkit.io/devices/purobot-crystal)
+- [Petkit Purobot Max (Beta)](https://localkit.io/devices/purobot-max)
+- [Petkit Purobot Ultra (Beta)](https://localkit.io/devices/purobot-ultra)
+- [Petkit Fresh Element 3 (Beta)](https://localkit.io/devices/fresh-element-3)
+- [Petkit Fresh Element Solo](https://localkit.io/devices/fresh-element-solo)
+- [Petkit Yumshare Solo (Gen 1)](https://localkit.io/devices/yumshare-solo)
+- [Petkit Yumshare Dual (Gen 2)](https://localkit.io/devices/yumshare-dual2)
+- [Petkit Eversweet Ultra](https://localkit.io/devices/eversweet-ultra)
+- [Bluetooth Devices](https://localkit.io/bluetooth-devices/overview): W5 fountain and K3 spray through a PETKIT device as BLE proxy
+- [My Device Is Not Supported](https://localkit.io/unsupported-device)
+
+## Choosing
+
+- [Localkit compared](https://localkit.io/compare): Localkit vs the HACS PETKIT cloud integrations vs PetKit Local
+
+## Optional
+
+- [FAQ](https://localkit.io/overview/faq)
+- [Changelog](https://localkit.io/overview/changelog)
+- [Screenshots](https://localkit.io/overview/screenshot)
+- [Support the project](https://localkit.io/support): Localkit is free; optional donations
+- [Credits](https://localkit.io/overview/credits)

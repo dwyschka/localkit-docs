@@ -1,5 +1,6 @@
 ---
-description: "What changed in each Localkit release and in the current beta."
+title: "Changelog: Release Notes and Beta Changes"
+description: "Release notes for every Localkit version and the current beta: new features, supported devices, breaking changes and upgrade notes."
 ---
 
 # Changelog

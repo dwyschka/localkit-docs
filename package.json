@@ -73,10 +73,11 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "localkit:dev": "vitepress dev",
-    "localkit:build": "vitepress build",
-    "localkit:preview": "vitepress preview"
+    "localkit:build": "npm run localkit:history && vitepress build",
+    "localkit:preview": "vitepress preview",
+    "localkit:history": "[ \"$(git rev-parse --is-shallow-repository 2>/dev/null)\" != true ] || git fetch --unshallow --quiet || true"
   },
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "Documentation site for Localkit, the self-hosted server for PETKIT devices: https://localkit.io"
 }

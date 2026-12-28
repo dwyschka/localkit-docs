@@ -1,16 +1,28 @@
 ---
-title: "FAQ"
+title: "FAQ: Offline Use, DNS, Home Assistant, Bluetooth"
 description: "Frequently asked questions about running PETKIT feeders, litter boxes and water fountains locally with Localkit, without the PETKIT cloud."
 ---
 
 # FAQ
 
+::: details Can I use PETKIT devices without the PETKIT cloud?
+Yes. Localkit replaces the PETKIT cloud with a server on your own network. Your feeders, litter boxes and water fountains sign up, report their state and take commands from Localkit instead of PETKIT's servers, and you control them in the Localkit web panel or in Home Assistant. No PETKIT account is needed.
+:::
+
 ::: details Does Localkit work without an internet connection?
-Yes, after the initial setup your devices communicate entirely on your local network — no cloud access required.
+Yes. Once Localkit and the device firmware are installed, your devices talk only to Localkit on your local network. Feeding schedules, cleaning, the camera live view, recordings and Home Assistant keep working with the internet unplugged, because everything the panel needs, down to the video player, ships with Localkit. Only the update checks and firmware downloads need internet.
 :::
 
 ::: details Why do I need my own DNS server?
-Localkit redirects Petkit's cloud domains to local IPs. This requires a DNS server like AdGuard Home or Pi-hole that supports custom DNS entries.
+The devices reach their MQTT broker under a PETKIT cloud name (`*.iot-as-mqtt.eu-central-1.aliyuncs.com`), so that name has to resolve to the Localkit Broker in every setup. Devices that were set up with the PETKIT app also need the PETKIT API domains redirected to Localkit; devices set up with [Bluetooth provisioning](./provisioning) do not. A DNS server like AdGuard Home or Pi-hole that supports custom entries does both — see [DNS Setup](./dns).
+:::
+
+::: details How is Localkit different from the PETKIT integrations in HACS?
+The HACS integrations for Home Assistant log in with your PETKIT account and talk to the PETKIT cloud, so they stop working when the cloud or your internet connection is down. Localkit takes the cloud out completely: the devices talk to a server on your own network, and Home Assistant is optional. See [Localkit compared](../compare).
+:::
+
+::: details Is Localkit free?
+Yes. Localkit is free and stays free; there are no paid features or subscriptions. The source code is on [GitHub](https://github.com/dwyschka/localkit). If you want to give something back, see [Support the Localkit Project](../support).
 :::
 
 ::: details Why should I not use a wildcard redirect for aliyuncs.com?

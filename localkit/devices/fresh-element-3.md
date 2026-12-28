@@ -1,9 +1,9 @@
 ---
-title: "Petkit Fresh Element 3"
+title: "Petkit Fresh Element 3 (Beta)"
 description: "Run the PETKIT Fresh Element 3 feeder locally with Localkit: feeding schedules, OTA and Home Assistant entities, without the cloud."
 ---
 
-# 🔨 Petkit Fresh Element 3
+# Petkit Fresh Element 3 (Beta)
 
 ![Petkit Fresh Element 3](../public/fresh-element-3.png)
 

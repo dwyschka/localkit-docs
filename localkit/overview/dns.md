@@ -1,5 +1,5 @@
 ---
-title: "DNS Setup"
+title: "DNS Setup: Redirect the PETKIT Cloud Domains"
 description: "Redirect the PETKIT cloud domains to Localkit with your own DNS server, so your devices talk to your local server instead of the cloud."
 ---
 
@@ -7,13 +7,17 @@ description: "Redirect the PETKIT cloud domains to Localkit with your own DNS se
 
 ### Overview
 
-Localkit intercepts the device's cloud communication by redirecting two domains to the local containers via DNS.
+Localkit intercepts the device's cloud communication by redirecting the PETKIT cloud domains to the local containers via DNS: the two API domains go to Localkit, the device MQTT subdomain goes to the Localkit Broker. The IP addresses below are examples; use the addresses of your own containers.
 
 | Domain                | Redirects To | Container |
 |-----------------------|---|---|
 | `api.eu-pet.com`      | `10.10.46.105` | Localkit |
 | `api-eu.petkt.com` | `10.10.46.105` | Localkit |
 | `*.iot-as-mqtt.eu-central-1.aliyuncs.com` | `10.10.46.101` | Localkit Broker |
+
+::: tip Bluetooth provisioning
+A device set up with [Bluetooth provisioning](./provisioning) is given Localkit's address directly and does not need the two API redirects. The MQTT subdomain still has to point to the Localkit Broker.
+:::
 
 ::: info
 The region `eu-central-1` may differ depending on your initial device region. Adjust accordingly.

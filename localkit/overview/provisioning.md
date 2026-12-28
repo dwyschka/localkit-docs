@@ -5,7 +5,7 @@ description: "Set up a factory-fresh PETKIT device over Bluetooth from your brow
 
 # Bluetooth Provisioning
 
-Localkit can hand a factory-fresh device its WiFi credentials, this server's address and its timezone **over Bluetooth, from the Web UI**. The device never contacts PetKit's cloud: no PetKit app, no cloud account and no DNS redirect is involved.
+Localkit can hand a factory-fresh device its WiFi credentials, this server's address and its timezone **over Bluetooth, from the Web UI**. The device never contacts PetKit's cloud: no PetKit app, no cloud account and no redirect of the PETKIT API domains is involved. The device MQTT subdomain still has to resolve to the Localkit Broker, see [DNS Setup](./dns).
 
 Open **Provisioning** in the top navigation, or press **Provision Device** in the header of the device list. Both open the same wizard.
 

@@ -22,7 +22,7 @@ Since the devices connect on fixed, well-known ports (e.g. 443 for MQTT), port r
 :::
 
 ::: tip Image tags
-`:main` is the released image. `:beta` tracks the `beta` branch and contains the features this documentation describes, including Bluetooth provisioning and the new devices; it is built from every push, like a tag named after any other branch.
+`:main` is the latest release and contains everything this documentation describes, Bluetooth provisioning included. `:beta` tracks the `beta` branch and is built from every push, so new features and devices arrive there before a release; the [changelog](./changelog) lists what each release brought.
 :::
 
 The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is **generated on first start** and kept in the storage volume (`storage/app/private/certs/server.crt` and `server.key`). Every installation therefore has its own certificate and browsers warn once; or put your own certificate in front of the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard and push-to-talk need a secure page. The panel therefore **redirects from HTTP to HTTPS**; the device API is never redirected, because the devices only speak plain HTTP. With the compose file below, the container owns ports 80 and 443 on its own IP and nothing has to be set. When you publish the two on other ports instead (the development `docker-compose.yml` in the repository maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` to the published https port, and `LOCALKIT_HTTPS_REDIRECT=false` keeps only the hint without redirecting — see [Web UI](./web-ui#https-hint).
