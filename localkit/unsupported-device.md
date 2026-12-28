@@ -8,6 +8,7 @@ Contact me before you do anything else, so we can check whether someone is alrea
 
 - **Discord:** [discord.gg/pprJVBsESd](https://discord.gg/pprJVBsESd)
 - **GitHub:** open an [issue on the Localkit repository](https://github.com/dwyschka/localkit/issues/new) with the model name, its device type (shown as **Unknown Device (`<type>`)** in the Web UI) and its firmware version.
+- **Email:** [support@localkit.io](mailto:support@localkit.io)
 
 ## Dump the App Partition
 
@@ -33,6 +34,6 @@ busybox httpd -f -p 8080 -h /opt
 Then download the image from `http://<device-ip>:8080/app.img` in your browser, or with `curl -o app.img http://<device-ip>:8080/app.img`. The server runs in the foreground; press **Ctrl+C** once the download has finished. Run it in a telnet client, not in the wizard's **Execute Script** console, because the console waits for the command to end.
 
 ::: tip If the snippet fails
-- `httpd: applet not found` — the device's busybox has no web server. Tell me in Discord; there are other ways to get the file off.
+- `httpd: applet not found` — the device's busybox has no web server. Tell me in Discord or by email; there are other ways to get the file off.
 - `404 Not Found` — the image lives on the other partition; stop the server and start it with the other path.
 :::
