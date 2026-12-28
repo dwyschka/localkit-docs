@@ -9,12 +9,12 @@ Serial numbers, MAC and IP addresses, secrets, WiFi details and camera pictures 
 
 ## Devices
 ![Device overview: cards with state, linked Bluetooth devices, camera tiles and actions](/localkit-devices-overview-page.webp)
-![Device page of a Yumshare Solo](/localkit-devices-edit-page.png)
+![Device page of a Yumshare Solo](/localkit-devices-edit-page.webp)
 ![Camera live view on the device page](/localkit-live-view.webp)
 
 ## Bluetooth Devices
 ![Bluetooth device overview](/localkit-bt-devices-overview-page.png)
-![Bluetooth device page of an Eversweet fountain](/localkit-bluetooth-edit-page.png)
+![Bluetooth device page of an Eversweet fountain](/localkit-bluetooth-edit-page.webp)
 
 ## Activities
 ![Activities timeline with snapshots and recordings](/localkit-activities.webp)
@@ -27,7 +27,7 @@ Serial numbers, MAC and IP addresses, secrets, WiFi details and camera pictures 
 ![Services](/localkit-services.png)
 
 ## Home Assistant
-![Pura Max](/ha-pura-max.png)
-![Yumshare Solo](/ha-yumshare-solo.png)
-![Waterfountain](/ha-waterfountain.png)
-![K3](/ha-k3.png)
+![PETKIT Pura Max entities in Home Assistant](/ha-pura-max.webp)
+![PETKIT Yumshare Solo entities in Home Assistant](/ha-yumshare-solo.webp)
+![PETKIT water fountain entities in Home Assistant](/ha-waterfountain.webp)
+![PETKIT K3 odor spray entities in Home Assistant](/ha-k3.png)

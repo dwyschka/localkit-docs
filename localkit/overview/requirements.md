@@ -22,7 +22,7 @@ What the DNS server has to answer depends on how a device is set up:
 
 | Setup | PETKIT API domains | Device MQTT subdomain |
 |---|---|---|
-| [Bluetooth provisioning](./provisioning) | Not needed: the device is given Localkit's address directly | Needed |
+| [Bluetooth provisioning](./provisioning) with Localkit's address | Not needed: the device is given Localkit's address directly | Needed |
 | Device that was set up with the PETKIT app | Needed | Needed |
 
 The device MQTT subdomain (`*.iot-as-mqtt.eu-central-1.aliyuncs.com`) has to resolve to the Localkit Broker in every setup, and OTA needs one more entry. All records are listed on [DNS Setup](./dns).

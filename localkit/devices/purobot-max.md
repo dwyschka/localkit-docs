@@ -1,9 +1,9 @@
 ---
-title: "Petkit Purobot Max (Beta)"
+title: "PETKIT Purobot Max (Beta)"
 description: "Run the PETKIT Purobot Max litter box locally with Localkit: camera, spray and deodorizer modules and Home Assistant entities, without the cloud."
 ---
 
-# Petkit Purobot Max (Beta)
+# PETKIT Purobot Max (Beta)
 
 The Petkit Purobot Max is a self-cleaning litter box with a built-in camera, an **N50 purifying-liquid spray module**, and an **N60 deodorizer cartridge**. Localkit exposes its settings, state, and control actions as Home Assistant entities via MQTT.
 

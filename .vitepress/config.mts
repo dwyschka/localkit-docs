@@ -17,6 +17,7 @@ const organization = {
   sameAs: [
     repository,
     'https://github.com/dwyschka/localkit-broker',
+    'https://github.com/dwyschka/localkit-docs',
   ],
 }
 const maintainer = {
@@ -94,7 +95,7 @@ export default defineConfig({
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
     const url = `${hostname}/${path}`
     const home = pageData.frontmatter.layout === 'home'
-    const title = home ? pageData.title : `${pageData.title} | Localkit`
+    const title = home || pageData.frontmatter.titleTemplate === false ? pageData.title : `${pageData.title} | Localkit`
     const text = pageData.description || description
     const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : undefined
 
@@ -133,9 +134,18 @@ export default defineConfig({
       ...(modified ? { dateModified: modified } : {}),
     }
 
+    // Google does not follow @id across pages, so every page carries the
+    // software it is about: in full on the homepage, as a short stub elsewhere.
     const graph: unknown[] = [organization, maintainer, website, page]
     if (home) graph.push(software, source)
     else graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': `${hostname}/#software`,
+      name: 'Localkit',
+      url: `${hostname}/`,
+      applicationCategory: 'HomeApplication',
+      operatingSystem: 'Docker',
+    }, {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
@@ -151,7 +161,7 @@ export default defineConfig({
     logo: { src: '/logo.svg', width: 24, height: 24, alt: '' },
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Get Started', link: '/overview/installation' },
+      { text: 'Get Started', link: '/overview/quick-start' },
       { text: 'Devices', link: '/supported-devices' },
       { text: 'Compare', link: '/compare' },
     ],
@@ -160,6 +170,7 @@ export default defineConfig({
       {
         text: 'Localkit',
         items: [
+          { text: 'Quick Start', link: '/overview/quick-start' },
           { text: 'Requirements', link: '/overview/requirements' },
           { text: 'Installation', link: '/overview/installation' },
           { text: 'DNS', link: '/overview/dns' },
@@ -173,6 +184,7 @@ export default defineConfig({
           { text: 'Screenshot', link: '/overview/screenshot' },
           { text: 'Changelog', link: '/overview/changelog' },
           { text: 'Credits', link: '/overview/credits' },
+          { text: 'About Localkit', link: '/about' },
         ]
       },
       {
@@ -189,25 +201,25 @@ export default defineConfig({
           {
             text: 'Litter',
             items: [
-              { text: 'Petkit Pura Max', link: '/devices/pura-max' },
-              { text: 'Petkit Purobot Crystal', link: '/devices/purobot-crystal' },
-              { text: 'Petkit Purobot Max (Beta)', link: '/devices/purobot-max' },
-              { text: 'Petkit Purobot Ultra (Beta)', link: '/devices/purobot-ultra' },
+              { text: 'PETKIT Pura Max', link: '/devices/pura-max' },
+              { text: 'PETKIT Purobot Crystal', link: '/devices/purobot-crystal' },
+              { text: 'PETKIT Purobot Max (Beta)', link: '/devices/purobot-max' },
+              { text: 'PETKIT Purobot Ultra (Beta)', link: '/devices/purobot-ultra' },
             ]
           },
           {
             text: 'Feeder',
             items: [
-              { text: 'Petkit Fresh Element 3 (Beta)', link: '/devices/fresh-element-3' },
-              { text: 'Petkit Fresh Element Solo', link: '/devices/fresh-element-solo' },
-              { text: 'Petkit Yumshare Dual (Gen 2)', link: '/devices/yumshare-dual2' },
-              { text: 'Petkit Yumshare Solo (Gen 1)', link: '/devices/yumshare-solo' },
+              { text: 'PETKIT Fresh Element 3 (Beta)', link: '/devices/fresh-element-3' },
+              { text: 'PETKIT Fresh Element Solo', link: '/devices/fresh-element-solo' },
+              { text: 'PETKIT Yumshare Dual (Gen 2)', link: '/devices/yumshare-dual2' },
+              { text: 'PETKIT Yumshare Solo (Gen 1)', link: '/devices/yumshare-solo' },
             ]
           },
           {
             text: 'Water Fountain',
             items: [
-              { text: 'Petkit Eversweet Ultra', link: '/devices/eversweet-ultra' },
+              { text: 'PETKIT Eversweet Ultra', link: '/devices/eversweet-ultra' },
             ]
           },
         ]
@@ -216,8 +228,8 @@ export default defineConfig({
         text: 'Bluetooth Devices',
         items: [
           { text: 'Overview', link: '/bluetooth-devices/overview' },
-          { text: 'Petkit W5 (Water Fountain)', link: '/bluetooth-devices/w5' },
-          { text: 'Petkit K3 (Odor Spray)', link: '/bluetooth-devices/k3' },
+          { text: 'PETKIT W5 (Water Fountain)', link: '/bluetooth-devices/w5' },
+          { text: 'PETKIT K3 (Odor Spray)', link: '/bluetooth-devices/k3' },
         ]
       },
       {

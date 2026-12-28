@@ -7,15 +7,17 @@ description: "Localkit is a free, self-hosted server for PETKIT feeders, litter 
 
 hero:
   name: "Localkit"
-  text: "Run your PETKIT devices without the cloud"
+  text: " Run your PETKIT devices without the cloud"
   tagline: A self-hosted server for PETKIT feeders, litter boxes and water fountains. Local control, Home Assistant over MQTT and camera live view, on your own network and without a PETKIT account.
   image:
     src: /logo.svg
     alt: Localkit
+    width: 320
+    height: 320
   actions:
     - theme: brand
-      text: Get Started
-      link: /overview/requirements
+      text: Quick Start
+      link: /overview/quick-start
     - theme: alt
       text: Supported Devices
       link: /supported-devices
@@ -65,6 +67,8 @@ Localkit is a free, self-hosted server that replaces the PETKIT cloud on your ow
 
 ## How it works
 
+The [Quick Start](/overview/quick-start) walks through it in six steps.
+
 1. **Install the server.** Localkit, the Localkit Broker and the bundled object storage run as three containers with [Docker Compose](/overview/installation).
 2. **Point your devices at it.** Set up a factory-fresh device [over Bluetooth from the browser](/overview/provisioning), or redirect the PETKIT cloud domains with your own [DNS server](/overview/dns).
 3. **Install the Localkit firmware.** ESP32 models get it by OTA, the camera models over telnet after provisioning. No opening the device and no soldering.
@@ -85,5 +89,5 @@ The PETKIT integrations for Home Assistant in HACS talk to the PETKIT cloud and 
 
 ## The project
 
-Localkit is free and stays free. It is written and maintained by [Daniel Wyschka](https://github.com/dwyschka) with help from the [contributors](/overview/credits). The source code is on [GitHub](https://github.com/dwyschka/localkit), releases are listed in the [changelog](/overview/changelog), and questions go to [Discord](https://discord.gg/pprJVBsESd) or the [FAQ](/overview/faq).
+Localkit is free and stays free. It is written and maintained by [Daniel Wyschka](https://github.com/dwyschka) with help from the [contributors](/overview/credits); more [about the project](/about). The source code is on [GitHub](https://github.com/dwyschka/localkit), releases are listed in the [changelog](/overview/changelog), and questions go to [Discord](https://discord.gg/pprJVBsESd) or the [FAQ](/overview/faq).
 
