@@ -4,9 +4,7 @@ description: "What changed in each Localkit release and in the current beta."
 
 # Changelog
 
-## Unreleased (beta)
-
-*The version number and release date of this section are not decided yet.*
+## 1.4.0 — December 28, 2026
 
 ### Features
 
