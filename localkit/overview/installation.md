@@ -182,7 +182,7 @@ docker compose exec localkit php artisan make:filament-user
 ```
 :::
 
-Then visit the Web UI — you should be logged in automatically. The panel's own settings — Home Assistant, the device defaults, camera and storage — live under **System → Configuration**, see [System Configuration](./configuration).
+Then open the Web UI and log in with that user. To skip the login screen on a network you trust, see *What is BYPASS_AUTH?* in the [FAQ](./faq). The panel's own settings — Home Assistant, the device defaults, camera and storage — live under **System → Configuration**, see [System Configuration](./configuration).
 
 ### Verify Devices
 

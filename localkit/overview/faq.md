@@ -44,7 +44,12 @@ No, Home Assistant is optional. Localkit works fully without it.
 :::
 
 ::: details What is BYPASS_AUTH?
-With `BYPASS_AUTH=true`, every request to the Web UI is logged in as the **first user** automatically, so there is no login screen. That also means **anyone who can reach the Web UI on your network** gets in without a password — only use it on a network you trust. Leave it unset (or `false`) for a normal login.
+With `BYPASS_AUTH=true`, every request to the Web UI is logged in as the **first user** automatically, so there is no login screen. That also means **anyone who can reach the Web UI on your network** gets in without a password — only use it on a network you trust.
+
+The container image ships with `BYPASS_AUTH=false`, so with the compose file from [Installation](./installation) you get a normal login. Two setups behave differently:
+
+- The development `docker-compose.yml` in the Localkit repository sets `BYPASS_AUTH=true`.
+- Without the variable in `.env` at all, for example on a bare-metal install, Localkit defaults to `true`. Set `BYPASS_AUTH=false` there for a normal login.
 :::
 
 ::: details Why does the provisioning wizard stay greyed out?

@@ -134,7 +134,18 @@ The **Media** section of a camera device's edit page plays the camera live in th
 - **Talking.** Devices with a loudspeaker — the Eversweet Ultra, Yumshare Dual, Yumshare Solo and Purobot Ultra, not the Purobot Crystal — get a **Hold to talk** button while WebRTC is playing. The microphone is only open while the button is held, and needs a secure (HTTPS) page. It needs WebRTC: after a fallback to MPEG-TS, a **talking needs WebRTC, try again** button is shown, which restarts the WebRTC player.
 - **A camera that does not answer** ends the live view with a message after `CAMERA_RTSP_TIMEOUT` seconds instead of holding the connection open.
 
-All of this needs **ffmpeg** on the Localkit host: it grabs the thumbnails and remuxes the live view. The official container image installs it; on a bare-metal install, install it yourself or point `FFMPEG_BINARY` at a binary.
+### RTSP, WebRTC and Home Assistant
+
+Every PETKIT camera that Localkit runs serves its stream on the local network, with no cloud relay in between:
+
+| Protocol | Address | Use it for |
+|---|---|---|
+| RTSP | `rtsp://<device-ip>:8554/stream0` | VLC, Frigate, go2rtc, the Home Assistant WebRTC integration, any NVR |
+| WebRTC (WHIP) | `http://<device-ip>:<CAMERA_WEBRTC_PORT>/whip` | Low-latency playback and talk back, where the camera runs `rwd` |
+
+Both addresses are shown below the player, and the RTSP address is also published to Home Assistant as the `stream_url` diagnostic sensor. Each viewer holds a session open on the camera, and the cameras only handle a few at a time, so prefer one restreamer (such as go2rtc) over several players pulling the camera directly. How to put the stream on a Home Assistant dashboard is on [Home Assistant → Camera Streams](./homeassistant#camera-streams).
+
+: it grabs the thumbnails and remuxes the live view. The official container image installs it; on a bare-metal install, install it yourself or point `FFMPEG_BINARY` at a binary.
 
 Each thumbnail and live view also needs the device's **IP address**. Every device publishes it as the `ip_address` sensor: the broker reports the source address of each client on `localkit/clients` and Localkit stores it for the matching serial number. That is the only automatic source, so even the ESP32 models that never report an address in their state payload get one on their first connect. If the sensor stays `unknown`, set the address on the device page.
 

@@ -1,5 +1,7 @@
 ---
 title: "Localkit vs HACS Integrations vs PetKit Local"
+titleTemplate: false
+pageClass: compare-page
 description: "How Localkit compares with the PETKIT integrations for Home Assistant in HACS and with PetKit Local: cloud, PETKIT account, Docker, camera live view."
 ---
 
@@ -7,8 +9,8 @@ description: "How Localkit compares with the PETKIT integrations for Home Assist
 
 There are three ways to get PETKIT devices into Home Assistant or under your own control: a **cloud integration** that talks to PETKIT's servers for you, or a **local server** that takes PETKIT's place on your network. Localkit is a local server. This page sets it next to the two best-known HACS integrations and next to PetKit Local, the other local server.
 
-::: info How this page was checked
-The other projects' columns were checked against their own README on GitHub on December 28, 2026. Projects change; if something here is out of date, tell us on [GitHub](https://github.com/dwyschka/localkit/issues) or [Discord](https://discord.gg/pprJVBsESd).
+::: info Who wrote this page and how it was checked
+This page is written by the Localkit maintainer, so read it as one project's view. The other projects' columns were checked against their own README on GitHub on December 28, 2026. Projects change; if something here is out of date, tell us on [GitHub](https://github.com/dwyschka/localkit/issues) or [Discord](https://discord.gg/pprJVBsESd).
 :::
 
 ## At a glance
@@ -23,7 +25,7 @@ The other projects' columns were checked against their own README on GitHub on D
 | Install | Docker Compose | HACS or manual | HACS | HA app, Docker Compose or pip |
 | Home Assistant | MQTT discovery | Native integration | Native integration | Supported |
 | Camera live view | Yes, WebRTC in the panel | Not stated in the README | Yes | Yes, RTSP via go2rtc |
-| Own web panel with login | Yes | No | No | Panel without its own authentication |
+| Own web panel | Yes | No | No | Yes, no authentication of its own; as a Home Assistant app it sits behind HA's login |
 | Device setup without the PETKIT app | Yes, [Bluetooth provisioning](./overview/provisioning) | No | No | Yes, Bluetooth provisioning |
 
 ## When a cloud integration is the right choice

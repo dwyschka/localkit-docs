@@ -73,9 +73,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "localkit:dev": "vitepress dev",
-    "localkit:build": "npm run localkit:history && vitepress build",
+    "localkit:build": "sh scripts/build.sh",
     "localkit:preview": "vitepress preview",
-    "localkit:history": "[ \"$(git rev-parse --is-shallow-repository 2>/dev/null)\" != true ] || git fetch --unshallow --quiet || true"
+    "build": "sh scripts/build.sh"
   },
   "author": "",
   "license": "ISC",
