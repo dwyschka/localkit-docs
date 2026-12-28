@@ -1,3 +1,7 @@
+---
+description: "Run the PETKIT Purobot Crystal litter box locally with Localkit: camera, live view, health data and Home Assistant entities, without the cloud."
+---
+
 # Petkit Purobot Crystal
 
 The Petkit Purobot Crystal is a self-cleaning litter box for **crystal litter** with a built-in camera, a deodorizing spray unit, and health monitoring features. Localkit exposes its full feature set as Home Assistant entities via MQTT.
@@ -13,7 +17,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 In that shell, run the install script for your model:
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/t7/2.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/t7/latest/install | sh
 ```
 
 To remove Localkit again:
@@ -33,7 +37,7 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ N60 deodorant crystal and cardboard tray consumable tracking
 - ✅ Kitten protection mode
 - ✅ Delayed cleaning and cleaning interval configuration
-- ✅ Camera control (enable/disable)
+- ✅ Camera control (enable/disable), live view over WebRTC with MPEG-TS fallback
 - ✅ Pet visit detection
 - ✅ Health monitoring (urine pH detection, occult blood detection, loose stool recognition)
 - ✅ Toilet video recording
@@ -61,7 +65,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `CLEANING` |
 | Error | `error` | — | Active error (e.g. `door_closed`) or `Ok` |
-| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Last Used By | `last_used_by` | — | Pet detected at the litter box, if known |
 | Hertz | `hertz` | — | Camera frequency setting |
 | Scheduled Cleaning | `fixed_time_clear` | — | Scheduled cleaning state |
@@ -147,6 +151,8 @@ rtsp://<device-ip>:8554/stream0
 ```
 
 The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases.
+
+In the panel live view (device edit page, Media section) the player tries **WebRTC** first when the camera runs raptor's `rwd` (`CAMERA_WEBRTC_PORT`, default `8555`) and falls back to ffmpeg remuxing RTSP into MPEG-TS. The device card and the edit page header also offer an **Update** action that installs the latest Localkit installer for `t7` over telnet. The Crystal has no loudspeaker, so the live view has no talk button. See [Live View](../overview/media#live-view) and [Updates](../overview/web-ui#updates).
 
 ## How to connect
 

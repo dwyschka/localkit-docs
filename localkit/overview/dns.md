@@ -1,3 +1,8 @@
+---
+title: "DNS Setup"
+description: "Redirect the PETKIT cloud domains to Localkit with your own DNS server, so your devices talk to your local server instead of the cloud."
+---
+
 # DNS
 
 ### Overview
@@ -18,7 +23,7 @@ The region `eu-central-1` may differ depending on your initial device region. Ad
 
 Every device in Localkit needs its own subdomain. Enter the desired subdomain in Localkit and add the corresponding DNS entry pointing to the Localkit Broker IP.
 
-![dns-subdomain.png](../public/dns.png)
+![DNS rewrite for the PETKIT domains](../public/dns.png)
 
 For example: `localkit.iot-as-mqtt.eu-central-1.aliyuncs.com` → `10.10.46.101`
 

@@ -1,3 +1,7 @@
+---
+description: "Run the PETKIT Yumshare Solo camera feeder locally with Localkit: feeding, live view with talk back, pet detection and Home Assistant, cloudfree."
+---
+
 # Petkit Yumshare Solo (Gen 1)
 
 ![Petkit Yumshare Solo](../public/yumshare-solo.png)
@@ -11,7 +15,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 To run it by hand instead, use the device shell over telnet (see [How to connect](#how-to-connect)):
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/d4h/2.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/d4h/latest/install | sh
 ```
 
 To remove Localkit again:
@@ -28,6 +32,7 @@ Once the script has finished, the feeder restarts and telnet is enabled. You can
 - ✅ Feeding schedules
 - ✅ Camera control (enable/disable)
 - ✅ Live stream (RTSP)
+- ✅ Panel live view over WebRTC with MPEG-TS fallback and push-to-talk
 - ✅ Motion detection
 - ✅ Pet visit detection
 - ✅ Eating detection
@@ -57,7 +62,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `null` |
-| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
 | Detection Interval | `detect_interval` | s | Minimum seconds between detections |
@@ -95,6 +100,8 @@ rtsp://<device-ip>:8554/stream0
 ```
 
 The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases. The stream can be used in any RTSP-capable client — for example go2rtc or VLC — or added to a Home Assistant dashboard as described in [Camera Streams](../overview/homeassistant#camera-streams).
+
+In the panel live view (device edit page, Media section) the player tries **WebRTC** first when the camera runs raptor's `rwd` (`CAMERA_WEBRTC_PORT`, default `8555`) and falls back to ffmpeg remuxing RTSP into MPEG-TS. While WebRTC is playing, a **Hold to talk** button talks through the camera's speaker (the microphone is open only while it is held and needs an HTTPS page). The device card and the edit page header also offer an **Update** action that installs the latest Localkit installer for `d4h` over telnet. See [Live View](../overview/media#live-view) and [Updates](../overview/web-ui#updates).
 
 ## Switches
 

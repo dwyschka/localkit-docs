@@ -1,3 +1,8 @@
+---
+title: "Bluetooth Provisioning without the PETKIT App"
+description: "Set up a factory-fresh PETKIT device over Bluetooth from your browser \u2014 WiFi, server and timezone, without the PETKIT app or a cloud account."
+---
+
 # Bluetooth Provisioning
 
 Localkit can hand a factory-fresh device its WiFi credentials, this server's address and its timezone **over Bluetooth, from the Web UI**. The device never contacts PetKit's cloud: no PetKit app, no cloud account and no DNS redirect is involved.
@@ -12,6 +17,8 @@ Open **Provisioning** in the top navigation, or press **Provision Device** in th
 - A **2.4 GHz** network. No PetKit device joins 5 GHz.
 
 ## The Wizard
+
+![The Bluetooth provisioning wizard in the Localkit panel](/localkit-provisioning.png)
 
 Fill in four fields and press **Start provisioning**. Your browser then asks you to pick the `Petkit_…` device it can see.
 
@@ -62,6 +69,9 @@ The Localkit install scripts themselves are published per model by the tool host
 The shell login uses `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD`, which default to the vendor's own root account. See the *How to connect* section of your device's page.
 :::
 
+## Panel settings
+The WiFi defaults, server address, telnet credentials and OTA repository are also editable under **System → Configuration → Devices** — see [System Configuration](./configuration#devices). A value saved there overrides the matching `.env` variable, and leaving a secret field empty keeps the stored one.
+
 ## Environment Variables
 
 | Variable | Default | Purpose |
@@ -70,7 +80,7 @@ The shell login uses `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD`, which 
 | `LOCALKIT_PROVISIONING_WIFI_PASSWORD` | (empty) | Password that goes with it. Handed to the device over Bluetooth; never posted back to Localkit. |
 | `LOCALKIT_PROVISIONING_TELNET_COMMAND` | `telnetd &` | Root shell command the heartbeat sends to a device that is still being provisioned. If your firmware starts telnetd itself, or you want the command to never stack processes across heartbeats, use the idempotent variant from `.env.example`: `pidof telnetd >/dev/null 2>&1 || busybox telnetd`. |
 | `LOCALKIT_DEVICE_ID_BASE` | `10000000` | Where Localkit starts numbering devices that sign up without an id of their own. |
-| `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD` | vendor root account | Login the wizard, the install-step runner and **Reboot** use on the device. |
+| `DEVICE_TELNET_USERNAME` / `DEVICE_TELNET_PASSWORD` | vendor root account | Login the wizard, the install-step runner and **Reboot** use on the device. Also editable under **System → Configuration → Devices**. |
 | `PETKIT_PROVISION_SERVER` | (unset) | Whole URL devices are told to call; wins over `PETKIT_LOCAL_IP`. Allows `https`, a port or a proxy name. |
 | `PETKIT_LOCAL_IP` | (unset) | The older knob: this host's LAN address, wrapped in `http://<ip>/6/`. With neither set, `http://api-eu.petkt.com/6/` is used. |
 

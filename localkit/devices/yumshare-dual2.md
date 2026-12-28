@@ -1,3 +1,7 @@
+---
+description: "Run the PETKIT Yumshare Dual camera feeder locally with Localkit: two hoppers, live view with talk back, pet detection and Home Assistant, cloudfree."
+---
+
 # Petkit Yumshare Dual (Gen 2)
 
 The Petkit Yumshare Dual is an automatic pet feeder with **two food hoppers** and a built-in camera. Each feeding — manual or scheduled — can mix food from both hoppers independently. In addition to scheduled feeding, it provides live video streaming, motion detection, pet recognition, and eating detection. Localkit exposes all these features as Home Assistant entities via MQTT.
@@ -9,7 +13,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 In that shell, run the install script for your model:
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/d4sh2/2.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/d4sh2/latest/install | sh
 ```
 
 To remove Localkit again:
@@ -28,6 +32,7 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ Per-hopper calibration factors
 - ✅ Camera control (enable/disable)
 - ✅ Live stream
+- ✅ Panel live view over WebRTC with MPEG-TS fallback and push-to-talk
 - ✅ Motion detection
 - ✅ Pet visit detection with pet recognition (discern)
 - ✅ Eating detection
@@ -62,7 +67,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `WORKING` |
 | Error | `error` | — | Active error: `food_empty`, `door_closed`, or `Ok` |
-| IP Address | `ip_address` | — | The device's local IP address, reported by the device and refreshed from the broker on connect |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the feeder |
 | Bowl | `bowl` | — | Current bowl status as a numeric code |
 | Hertz | `hertz` | — | Camera frequency setting (50 or 60 Hz) |
@@ -123,6 +128,8 @@ rtsp://<device-ip>:8554/stream0
 ```
 
 The same URL is published as the `stream_url` diagnostic sensor, so a dashboard can read it instead of hard-coding the address. It is derived from the device's IP and built from `config/camera.php` (port `8554`, path `stream0`), so it follows the device across DHCP leases.
+
+In the panel live view (device edit page, Media section) the player tries **WebRTC** first when the camera runs raptor's `rwd` (`CAMERA_WEBRTC_PORT`, default `8555`) and falls back to ffmpeg remuxing RTSP into MPEG-TS. While WebRTC is playing, a **Hold to talk** button talks through the camera's speaker (the microphone is open only while it is held and needs an HTTPS page). The device card and the edit page header also offer an **Update** action that installs the latest Localkit installer for `d4sh2` over telnet. See [Live View](../overview/media#live-view) and [Updates](../overview/web-ui#updates).
 
 ## Feeding Schedules
 

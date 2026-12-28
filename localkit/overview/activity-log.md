@@ -1,3 +1,7 @@
+---
+description: "The Localkit activity log: feeding, drinking, cleaning and pet visits with camera recordings and pet recognition, published to Home Assistant."
+---
+
 # Activity Log & Pet Recognition
 
 Localkit records everything your devices observe — feeding, drinking, cleaning cycles, pet visits, errors — in an **activity log**, links the camera recordings to each event, and publishes the events to Home Assistant.
@@ -39,6 +43,8 @@ Recordings uploaded by camera devices are linked to their activity via the share
 
 ## Activity Pages in the Web UI
 
+![The activities timeline with camera snapshots and recordings](/localkit-activities.png)
+
 Activities are browsed on one **Activities** page in the top navigation — it lists all logged events across every device and pet as a day-grouped timeline. The **Activities** button on a device card or in a pet card opens the same page scoped to that device or pet. Old per-device and per-pet `activities` URLs redirect to the matching filter.
 
 ### Activity Filters
@@ -69,6 +75,6 @@ Every activity is also published to Home Assistant as an **Event** entity — se
 
 ## Retention & Maintenance
 
-- Activity entries older than `LOCALKIT_ACTIVITY_RETENTION_DAYS` (default 30) and media files older than `LOCALKIT_MEDIA_RETENTION_DAYS` (default 7) are deleted by a daily scheduled job.
+- Activity entries older than `LOCALKIT_ACTIVITY_RETENTION_DAYS` (default 30) and media files older than `LOCALKIT_MEDIA_RETENTION_DAYS` (default 7) are deleted by a daily scheduled job. The schedule is run by the `localkit-scheduler` s6 service, which starts with the container; both values can be changed under **System → Configuration → Storage**.
 - `php artisan app:media-delete-unlinked --dry-run` — lists recordings whose event never arrived (e.g. an MQTT message was lost) so they can be cleaned up.
 - `php artisan history:backfill-pets --dry-run` — assigns pets to older activity entries that were never matched, by comparing the recorded pet weight against your pet profiles.

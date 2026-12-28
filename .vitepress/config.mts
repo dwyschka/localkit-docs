@@ -1,13 +1,71 @@
 import { defineConfig } from 'vitepress'
 
+const hostname = 'https://localkit.io'
+const description = 'Localkit is a self-hosted, cloudfree server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant, camera live view.'
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   srcDir: "localkit",
   
+  lang: 'en-US',
   title: "Localkit",
-  description: "Documentation",
+  titleTemplate: ':title | Localkit',
+  description,
+  cleanUrls: true,
+  lastUpdated: true,
+  sitemap: { hostname },
+  // Dark only, like the panel, without the switch in the nav.
+  appearance: 'force-dark',
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['meta', { name: 'theme-color', content: '#0f172a' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Localkit' }],
+    ['meta', { property: 'og:image', content: `${hostname}/og-image.png` }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Localkit — run your PETKIT devices without the cloud' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: `${hostname}/og-image.png` }],
+  ],
+
+  // Per page: the address search engines should index, and the title and
+  // description link previews show.
+  transformPageData(pageData) {
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = `${hostname}/${path}`
+    const home = pageData.frontmatter.layout === 'home'
+    const title = home ? pageData.title : `${pageData.title} | Localkit`
+    const text = pageData.description || description
+
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: text }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: text }],
+    )
+
+    if (home) {
+      pageData.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Localkit',
+        description,
+        url: hostname,
+        image: `${hostname}/og-image.png`,
+        applicationCategory: 'HomeApplication',
+        operatingSystem: 'Docker',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        codeRepository: 'https://github.com/dwyschka/localkit',
+      })])
+    }
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
+    logo: '/logo.svg',
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Get Started', link: '/overview/installation' },
@@ -21,6 +79,7 @@ export default defineConfig({
           { text: 'Installation', link: '/overview/installation' },
           { text: 'DNS', link: '/overview/dns' },
           { text: 'Web UI', link: '/overview/web-ui' },
+          { text: 'Configuration', link: '/overview/configuration' },
           { text: 'Bluetooth Provisioning', link: '/overview/provisioning' },
           { text: 'Media & Object Storage', link: '/overview/media' },
           { text: 'Activity Log', link: '/overview/activity-log' },
@@ -40,6 +99,7 @@ export default defineConfig({
         text: 'Devices',
         items: [
           { text: 'Overview', link: '/supported-devices' },
+          { text: 'My Device Is Not Supported', link: '/unsupported-device' },
           {
             text: 'Litter',
             items: [
@@ -80,6 +140,7 @@ export default defineConfig({
           { text: 'Localkit', link: 'https://github.com/dwyschka/localkit' },
           { text: 'Localkit Broker', link: 'https://github.com/dwyschka/localkit-broker' },
           { text: 'Discord', link: 'https://discord.gg/pprJVBsESd' },
+          { text: 'Support', link: '/support' },
         ]
       }
     ],

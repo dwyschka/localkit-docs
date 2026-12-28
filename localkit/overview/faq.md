@@ -1,3 +1,8 @@
+---
+title: "FAQ"
+description: "Frequently asked questions about running PETKIT feeders, litter boxes and water fountains locally with Localkit, without the PETKIT cloud."
+---
+
 # FAQ
 
 ::: details Does Localkit work without an internet connection?
@@ -27,11 +32,15 @@ No, Home Assistant is optional. Localkit works fully without it.
 :::
 
 ::: details What is BYPASS_AUTH?
-`BYPASS_AUTH` automatically logs you in as a specific user, so you don't have to authenticate every time you open the Web UI. Set `BYPASS_AUTH=true` and `BYPASS_AUTH_ID` to the user ID you want to be automatically logged in as, should be 1
+With `BYPASS_AUTH=true`, every request to the Web UI is logged in as the **first user** automatically, so there is no login screen. That also means **anyone who can reach the Web UI on your network** gets in without a password — only use it on a network you trust. Leave it unset (or `false`) for a normal login.
 :::
 
 ::: details Why does the provisioning wizard stay greyed out?
-Web Bluetooth needs a **secure page** and a **Chromium-based browser**. Open the Web UI over HTTPS (the container serves it on port 443 with a self-signed certificate) or via `localhost`, in Chrome or Edge on desktop or Android. Firefox, Safari and iOS cannot provision at all. The wizard prints the reason in a notice above the form.
+Web Bluetooth needs a **secure page** and a **Chromium-based browser** — Chrome or Edge on desktop or Android. Firefox, Safari and iOS cannot provision at all. The Web UI redirects to HTTPS on its own, so the page is secure once your browser has accepted the certificate (see below); behind your own reverse proxy, make sure it serves HTTPS too. The wizard prints the reason in a notice above the form.
+:::
+
+::: details My browser warns about the certificate
+Localkit generates its own self-signed certificate on first start (kept in the storage volume), so your browser does not know it and warns once. Accept it, or put your own certificate in front of the container. Every installation has its own certificate — see [Installation](./installation).
 :::
 
 ## Devices
@@ -43,7 +52,15 @@ Petkit secures MQTT connections using their own Certificate Authority (CA). Sinc
 ::: details Can I revert to the original firmware?
 Not yet — reverting to the original stock firmware is currently not implemented, but it is planned.
 
-For the embedded Linux models, every Localkit install script has a matching uninstall script at the same path with `uninstall` instead of `install`, which removes the files again and restores the original app-run script.
+For the embedded Linux models there is an uninstall script for installer version **1.0.0**, at `https://tool.localkit.io/scripts/<type>/1.0.0/uninstall` — the command is on each device page. It removes the files of that version again and restores the original app-run script. Newer installer versions (and `latest`) have no uninstall script yet.
+:::
+
+::: details Do I have to open or solder my device?
+No. Every device gets its modified firmware over the network — by OTA or, for the embedded Linux models, over telnet after [Bluetooth provisioning](./provisioning). A soldering iron, an FTDI adapter and a serial terminal are only needed if the firmware update fails — see [Requirements](./requirements#hardware).
+:::
+
+::: details How do I update the Localkit installer on a camera?
+Press **Update** on the device card or in the device page header. Localkit compares the installer version on the camera with the latest published one and, after asking, installs it over telnet; the **Update log** shows the installer's output while it runs. New versions are announced behind the bell in the panel — see [Updates](./web-ui#updates).
 :::
 
 ::: details Are Bluetooth devices read-only?
@@ -63,7 +80,7 @@ BLE accessories such as the W5 and K3 cannot be provisioned this way — link th
 :::
 
 ::: details My device is not supported
-Contact me on Discord or GitHub.
+Contact me on Discord, GitHub or by email at [support@localkit.io](mailto:support@localkit.io). See [My Device Is Not Supported](../unsupported-device) for what to send.
 
-If its type is not implemented yet, Localkit will still answer its sign-up, server info, device info and heartbeat, so the device stays on your server instead of going back to the cloud. It appears as *Unknown Device (`<type>`)* with an **unknown device** badge, gets no actions or settings, and everything it publishes over MQTT is written to `storage/logs/localkit_unknown_topics.log` — the starting point for adding real support. See [Unsupported Device Types](./web-ui#unsupported-device-types).
+If its type is not implemented yet, Localkit will still answer its sign-up, server info, device info and heartbeat, so the device stays on your server instead of going back to the cloud. It appears as *Unknown Device (`<type>`)* with an **unknown device** badge, gets no actions or settings, and everything it publishes over MQTT is written to `storage/logs/localkit_unknown_topics-<date>.log` (one file per day) — the starting point for adding real support. See [Unsupported Device Types](./web-ui#unsupported-device-types).
 :::

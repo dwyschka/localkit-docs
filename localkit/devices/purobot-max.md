@@ -1,3 +1,7 @@
+---
+description: "Run the PETKIT Purobot Max litter box locally with Localkit: camera, spray and deodorizer modules and Home Assistant entities, without the cloud."
+---
+
 # 🔨 Petkit Purobot Max
 
 The Petkit Purobot Max is a self-cleaning litter box with a built-in camera, an **N50 purifying-liquid spray module**, and an **N60 deodorizer cartridge**. Localkit exposes its settings, state, and control actions as Home Assistant entities via MQTT.
@@ -13,7 +17,7 @@ Localkit is installed through the **Provisioning** entry in the Web UI navigatio
 In that shell, run the install script for the T5:
 
 ```shell
-wget -qO- http://tool.localkit.io/scripts/t5/1.0.0/install | sh
+wget -qO- http://tool.localkit.io/scripts/t5/latest/install | sh
 ```
 
 The script downloads all necessary files, places them in the correct directory, and patches the app-run script. Reboot the device afterwards to activate the changes.
@@ -70,7 +74,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: `IDLE`, `CLEANING`, `MAINTENANCE`, `IN USE` |
 | Error | `error` | — | Active error, or `Ok` when there is none |
-| IP Address | `ip_address` | — | The device's local IP address, from its own state report or from the broker |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects, unless **Keep manual IP** is on |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the litter box |
 | Litter Weight | `litter_weight` | g | Current weight of the litter |
 | Litter Percentage | `litter_percent` | — | Litter fill level (0–100) |
@@ -188,6 +192,8 @@ Besides the four buttons above, the device page offers the T5's own work modes. 
 | Pause / Continue / Terminate | running work mode | A cycle or maintenance is running |
 
 Pause, continue, and terminate echo the code of the cycle that is currently running, which is how `ctrl` expects them. *Calibrate Litter* asks for confirmation before it starts the litter-weight calibration. *Reset State* clears the stored work mode and light state if a cycle got stuck; *Reset Error* clears the error sensor whenever there is one to clear.
+
+The device card and the edit page header offer an **Update** action that installs the latest Localkit installer for `t5` over telnet (the T5 has an installer but no live view). It is separate from PetKit's firmware (`Check OTA`); see [Updates](../overview/web-ui#updates).
 
 ## Settings without Home Assistant entities
 

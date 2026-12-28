@@ -1,17 +1,33 @@
-# Screenshot
+---
+title: "Screenshots"
+description: "Screenshots of the Localkit web panel and of PETKIT devices in Home Assistant."
+---
+
+# Screenshots
+
+Serial numbers, MAC and IP addresses, secrets, WiFi details and camera pictures are blurred.
 
 ## Devices
-![Overview](/localkit-devices-overview-page.png)
-![Edit](/localkit-devices-edit-page.png)
+![Device overview: cards with state, linked Bluetooth devices, camera tiles and actions](/localkit-devices-overview-page.png)
+![Device page of a Yumshare Solo](/localkit-devices-edit-page.png)
+![Camera live view on the device page](/localkit-live-view.png)
 
 ## Bluetooth Devices
-![Overview](/localkit-bt-devices-overview-page.png)
-![Edit](/localkit-bluetooth-edit-page.png)
+![Bluetooth device overview](/localkit-bt-devices-overview-page.png)
+![Bluetooth device page of an Eversweet fountain](/localkit-bluetooth-edit-page.png)
 
-## Homeassistant
+## Activities
+![Activities timeline with snapshots and recordings](/localkit-activities.png)
+
+## Provisioning
+![Bluetooth provisioning wizard](/localkit-provisioning.png)
+
+## System
+![Configuration](/localkit-configuration.png)
+![Services](/localkit-services.png)
+
+## Home Assistant
 ![Pura Max](/ha-pura-max.png)
 ![Yumshare Solo](/ha-yumshare-solo.png)
 ![Waterfountain](/ha-waterfountain.png)
 ![K3](/ha-k3.png)
-
-
