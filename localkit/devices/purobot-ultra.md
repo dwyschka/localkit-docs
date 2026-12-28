@@ -72,7 +72,7 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 |------|---------------|------|-------------|
 | Device Status | `device_status` | — | Current working state: in practice `IDLE` or `CLEANING` |
 | Error | `error` | — | Active error (e.g. `door_closed`), or `Ok` when there is none |
-| IP Address | `ip_address` | — | The device's local IP address, learned from the broker or parsed out of its own state report |
+| IP Address | `ip_address` | — | The device's local IP address, learned from the broker when the device connects |
 | Last Used By | `last_used_by` | — | Name of the pet most recently recognized at the litter box |
 | Stream URL | `stream_url` | — | The device's RTSP URL, derived from the IP address |
 | Type Code | `type_code` | — | Device type code reported by the firmware |
@@ -216,7 +216,7 @@ The Ultra has a local RTSP server and no HTTP API — there is no stream index t
 - **Talking:** the live view offers a **Hold to talk** button while WebRTC is playing; the microphone is open only while the button is held, and needs a secure (HTTPS) page.
 - **Updates:** the device card and the edit page header offer an **Update** action that installs the latest Localkit installer for `t6` over telnet (see [Updates](../overview/web-ui#updates)). It is separate from PetKit's firmware (`Check OTA`).
 
-The live view and the poster need a known IP address. The device normally reports one; if it stays empty or wrong, set it on the device page — the device overwrites it as soon as it reports an address itself.
+The live view and the poster need a known IP address. Localkit learns it from the broker when the device connects; if it stays empty or wrong, set it on the device page — the next connect replaces it with the address the broker sees.
 
 ### Pan control
 
