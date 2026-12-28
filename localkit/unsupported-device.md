@@ -1,3 +1,7 @@
+---
+description: "Your PETKIT device is not supported by Localkit yet? How to get in touch and how to dump its app image over telnet so support can be added."
+---
+
 # My Device Is Not Supported
 
 Every PetKit model needs its own implementation in Localkit. If yours is not in the [list of supported devices](./supported-devices), it can usually still be added — but only with your help, because the work starts from the device's own firmware.
