@@ -1,5 +1,5 @@
 ---
-title: "PETKIT Purobot Ultra (Beta)"
+title: "PETKIT Purobot Ultra (Beta) Without the Cloud"
 description: "Run the PETKIT Purobot Ultra litter box locally with Localkit: camera, live view with talk back, waste packaging and Home Assistant, cloud-free."
 ---
 

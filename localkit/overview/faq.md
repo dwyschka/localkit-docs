@@ -17,12 +17,16 @@ Yes. Once Localkit and the device firmware are installed, your devices talk only
 The devices reach their MQTT broker under a PETKIT cloud name (`*.iot-as-mqtt.eu-central-1.aliyuncs.com`), so that name has to resolve to the Localkit Broker in every setup. Devices that were set up with the PETKIT app also need the PETKIT API domains redirected to Localkit; devices set up with [Bluetooth provisioning](./provisioning) do not. A DNS server like AdGuard Home or Pi-hole that supports custom entries does both — see [DNS Setup](./dns).
 :::
 
+::: details Can a PETKIT Bluetooth fountain work without a relay device?
+Not with Localkit. The W5 fountain and the K3 spray have no WiFi, so Localkit reaches them only through a WiFi PETKIT device acting as a Bluetooth proxy, such as a Pura Max or a Yumshare (see [Bluetooth Devices](../bluetooth-devices/overview)). For a W5 on its own, the separate [PetkitW5BLEMQTT](https://github.com/slespersen/PetkitW5BLEMQTT) library talks to it over Bluetooth from a Linux host and publishes it to Home Assistant over MQTT discovery.
+:::
+
 ::: details How is Localkit different from the PETKIT integrations in HACS?
 The HACS integrations for Home Assistant log in with your PETKIT account and talk to the PETKIT cloud, so they stop working when the cloud or your internet connection is down. Localkit takes the cloud out completely: the devices talk to a server on your own network, and Home Assistant is optional. See [Localkit compared](../compare).
 :::
 
-::: details Is Localkit free?
-Yes. Localkit is free and stays free; there are no paid features or subscriptions. The source code is on [GitHub](https://github.com/dwyschka/localkit). If you want to give something back, see [Support the Localkit Project](../support).
+::: details Is Localkit free and open source?
+Yes. Localkit is free and stays free; there are no paid features or subscriptions. It is open source under the [AGPL-3.0](https://github.com/dwyschka/localkit/blob/main/LICENSE), and the source code is on [GitHub](https://github.com/dwyschka/localkit). If you want to give something back, see [Support the Localkit Project](../support).
 :::
 
 ::: details Why should I not use a wildcard redirect for aliyuncs.com?

@@ -1,4 +1,5 @@
 ---
+title: "PETKIT Yumshare Solo (Gen 1) Without the Cloud"
 description: "Run the PETKIT Yumshare Solo camera feeder locally with Localkit: feeding, live view with talk back, pet detection and Home Assistant, cloud-free."
 ---
 

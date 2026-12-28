@@ -1,4 +1,5 @@
 ---
+title: "PETKIT Yumshare Dual (Gen 2) Without the Cloud"
 description: "Run the PETKIT Yumshare Dual camera feeder locally with Localkit: two hoppers, live view with talk back, pet detection and Home Assistant, cloud-free."
 ---
 

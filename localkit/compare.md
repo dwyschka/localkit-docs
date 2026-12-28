@@ -22,6 +22,7 @@ This page is written by the Localkit maintainer, so read it as one project's vie
 | Works with the internet unplugged | Yes | No | No | Yes |
 | PETKIT account needed | No | Yes | Not stated in the README | Not stated in the README |
 | Runs without Home Assistant | Yes (Docker Compose) | No | No | Yes (Docker or HA app) |
+| License | AGPL-3.0 | MIT | MIT | GPL-3.0-or-later |
 | Install | Docker Compose | HACS or manual | HACS | HA app, Docker Compose or pip |
 | Home Assistant | MQTT discovery | Native integration | Native integration | Supported |
 | Camera live view | Yes, WebRTC in the panel | Not stated in the README | Yes | Yes, RTSP via go2rtc |

@@ -3,7 +3,7 @@
 layout: home
 title: "Localkit: Run PETKIT Feeders & Litter Boxes Locally"
 titleTemplate: false
-description: "Localkit is a free, self-hosted server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant via MQTT, camera live view. No cloud."
+description: "Localkit is a free, open-source server for PETKIT feeders, litter boxes and fountains: local control, Home Assistant via MQTT, camera live view. No cloud."
 
 hero:
   name: "Localkit"
@@ -63,7 +63,7 @@ features:
 
 ## What is Localkit?
 
-Localkit is a free, self-hosted server that replaces the PETKIT cloud on your own network. PETKIT feeders, litter boxes and water fountains connect to Localkit instead of PETKIT's servers, so they keep working without internet and without a PETKIT account. It runs with Docker Compose and publishes every device to Home Assistant over MQTT discovery.
+Localkit is a free, open-source, self-hosted server that replaces the PETKIT cloud on your own network. PETKIT feeders, litter boxes and water fountains connect to Localkit instead of PETKIT's servers, so they keep working without internet and without a PETKIT account. It runs with Docker Compose and publishes every device to Home Assistant over MQTT discovery.
 
 ## How it works
 
@@ -89,5 +89,5 @@ The PETKIT integrations for Home Assistant in HACS talk to the PETKIT cloud and 
 
 ## The project
 
-Localkit is free and stays free. It is written and maintained by [Daniel Wyschka](https://github.com/dwyschka) with help from the [contributors](/overview/credits); more [about the project](/about). The source code is on [GitHub](https://github.com/dwyschka/localkit), releases are listed in the [changelog](/overview/changelog), and questions go to [Discord](https://discord.gg/pprJVBsESd) or the [FAQ](/overview/faq).
+Localkit is free and open source under the [AGPL-3.0](https://github.com/dwyschka/localkit/blob/main/LICENSE), and stays free. It is written and maintained by [Daniel Wyschka](https://github.com/dwyschka) with help from the [contributors](/overview/credits); more [about the project](/about). The source code is on [GitHub](https://github.com/dwyschka/localkit), releases are listed in the [changelog](/overview/changelog), and questions go to [Discord](https://discord.gg/pprJVBsESd) or the [FAQ](/overview/faq).
 

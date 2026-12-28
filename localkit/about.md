@@ -16,7 +16,7 @@ Localkit is written and maintained by [Daniel Wyschka](https://github.com/dwysch
 
 | Part | Repository |
 |---|---|
-| Localkit server and web panel | [github.com/dwyschka/localkit](https://github.com/dwyschka/localkit) |
+| Localkit server and web panel | [github.com/dwyschka/localkit](https://github.com/dwyschka/localkit) (AGPL-3.0) |
 | Localkit Broker (MQTT) | [github.com/dwyschka/localkit-broker](https://github.com/dwyschka/localkit-broker) |
 | This documentation | [github.com/dwyschka/localkit-docs](https://github.com/dwyschka/localkit-docs) |
 
@@ -40,9 +40,9 @@ What changed in each is in the [changelog](./overview/changelog). Localkit tells
 
 Localkit has no cloud and no account of its own. Your devices, the panel and Home Assistant talk to it on your own network. It reaches out to the internet for the update check against the latest GitHub release and the OTA repository (switch it off with `LOCALKIT_UPDATE_CHECK`) and for firmware downloads from the OTA repository, which you can point elsewhere under **System → Configuration → Devices**.
 
-## Free, and how to help
+## Open source, free, and how to help
 
-Localkit is free and stays free; no feature is held back for supporters. If you want to help, report bugs, help with a [device that is not supported yet](./unsupported-device), or see [Support the Localkit Project](./support).
+Localkit is open source under the [GNU AGPL-3.0](https://github.com/dwyschka/localkit/blob/main/LICENSE): you can read, change and share the code. If you share a changed version, or run one as a network service for others, its source has to be available under the same license. It is free and stays free; no feature is held back for supporters. If you want to help, report bugs, help with a [device that is not supported yet](./unsupported-device), or see [Support the Localkit Project](./support).
 
 ## Contact
 

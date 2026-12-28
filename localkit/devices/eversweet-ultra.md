@@ -1,4 +1,5 @@
 ---
+title: "PETKIT Eversweet Ultra Without the Cloud"
 description: "Run the PETKIT Eversweet Ultra fountain locally with Localkit: camera, water change, heater, filter and Home Assistant entities, without the cloud."
 ---
 

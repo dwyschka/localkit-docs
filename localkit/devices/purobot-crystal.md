@@ -1,4 +1,5 @@
 ---
+title: "PETKIT Purobot Crystal Without the Cloud"
 description: "Run the PETKIT Purobot Crystal litter box locally with Localkit: camera, live view, health data and Home Assistant entities, without the cloud."
 ---
 

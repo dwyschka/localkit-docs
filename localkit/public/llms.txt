@@ -1,8 +1,8 @@
 # Localkit
 
-> Localkit is a free, self-hosted, cloud-free server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant via MQTT discovery, camera live view over WebRTC. It runs with Docker Compose on your own network and needs no PETKIT account.
+> Localkit is a free, open-source (AGPL-3.0), self-hosted, cloud-free server for PETKIT feeders, litter boxes and water fountains: local control, Home Assistant via MQTT discovery, camera live view over WebRTC. It runs with Docker Compose on your own network and needs no PETKIT account.
 
-Source code: https://github.com/dwyschka/localkit
+Source code: https://github.com/dwyschka/localkit (license: AGPL-3.0)
 MQTT broker: https://github.com/dwyschka/localkit-broker
 Contact: support@localkit.io, Discord https://discord.gg/pprJVBsESd
 

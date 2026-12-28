@@ -1,5 +1,5 @@
 ---
-title: "PETKIT Purobot Max (Beta)"
+title: "PETKIT Purobot Max (Beta) Without the Cloud"
 description: "Run the PETKIT Purobot Max litter box locally with Localkit: camera, spray and deodorizer modules and Home Assistant entities, without the cloud."
 ---
 

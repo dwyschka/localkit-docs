@@ -1,5 +1,5 @@
 ---
-title: "System Configuration"
+title: "System Configuration in the Panel"
 description: "Configure Localkit in the web panel: Home Assistant, device defaults, camera and recording storage \u2014 no .env editing, no restart."
 ---
 
