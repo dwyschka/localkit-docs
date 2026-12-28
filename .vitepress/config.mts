@@ -99,6 +99,7 @@ export default defineConfig({
         text: 'Devices',
         items: [
           { text: 'Overview', link: '/supported-devices' },
+          { text: 'My Device Is Not Supported', link: '/unsupported-device' },
           {
             text: 'Litter',
             items: [
