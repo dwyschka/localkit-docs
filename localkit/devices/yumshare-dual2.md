@@ -137,6 +137,10 @@ The feeder supports time-based feeding schedules. Each schedule entry defines a 
 
 A feeding triggered by the device's own schedule reports only a `feed_over` event — Localkit records the activity from that event, including the dispensed amounts.
 
+::: info Event replies
+The feeder repeats `feed_start` and `feed_over` until it receives the matching `_reply` message. The broker only forwards topics a device subscribes to, so Localkit subscribes to the `_reply` topic of every state topic as well; the feeder gets its acknowledgement and stops resending the report.
+:::
+
 ## How to connect
 
 To access the device:
