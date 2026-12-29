@@ -4,6 +4,19 @@ description: "What changed in each Localkit release and in the current beta."
 
 # Changelog
 
+## Unreleased (beta)
+
+*The version number and release date of this section are not decided yet.*
+
+### Devices
+
+- **Eversweet Ultra**: the tank problem sensors now read the device's real tank states instead of the warning-light settings. `clean_water_lack_light` and `clean_water_empty_light` follow `cwt_state` (`3` low, `2` empty) and `waste_water_full_light` follows `wt_state` (`2` full), and every binary sensor of this device publishes `1`/`0` for Home Assistant. Two new binary sensors, **Tray Installed** (`tray_installed`) and **Waste Water Tank Installed** (`waste_tank_installed`), report whether the drinking tray and waste tank are in place, and a missing part sets the **Error** sensor to `tray_missing`, `clean_tank_missing` or `waste_tank_missing` ahead of any other fault. The `flush_over` event is handled: the **Last Drain and Flush** sensor (`last_flush`, timestamp) moves only on a successful cycle, and **Last Drain and Flush Result** (`last_flush_result`) reports `ok`, the device's error, or `error_<result>`. **Reset Add Water** reaches the fountain again — the firmware only accepts the case-sensitive service `add_water_Reset` with a parameter of the same name, and the topic is now included in the device's subscribed topics so the broker passes it on.
+- **Yumshare Dual**: the feeder receives the `_reply` message for its event reports. The firmware repeats `feed_start` and `feed_over` until it gets the acknowledgement, and the broker only forwards topics a device subscribes to; Localkit now subscribes to the `_reply` topic of every state topic, so the feeder stops resending the report.
+
+### Technical
+
+- The broker's topic list for the Eversweet Ultra now includes `thing/service/add_water_Reset`, and the Yumshare Dual's topic list is derived from `stateTopics()` plus a `_reply` for each.
+
 ## 1.4.0 — December 28, 2026
 
 ### Features
@@ -46,6 +59,7 @@ description: "What changed in each Localkit release and in the current beta."
 - Device, camera and storage settings saved in the panel override `config/localkit.php`, `config/petkit.php`, `config/camera.php` and `config/filesystems.php`; the env values stay in effect until a section is saved. `LOCALKIT_STORAGE_ENDPOINT` and `LOCALKIT_STORAGE_DISK` are the defaults for their panel fields.
 - Builds run on PHP 8.5 and the test suite runs before an image is published; release builds push versioned, minor, major and `latest` tags, while `main` only pushes `:main` and merged branch tags are cleaned up.
 - The panel's session cookie over HTTPS has its own name (`…_secure`). Over plain HTTP the browser refuses to replace a secure cookie of the same name, so every form there failed with *This page has expired*.
+- The camera **Update log** checks that `/tmp/localkit-update.log` exists before it reads it. A camera that never ran the installer showed the shell's `-sh: can't open /tmp/localkit-update.log: no such file` error; it now says **No installer output on the camera.**
 
 ## 1.3.0 — December 25, 2026
 

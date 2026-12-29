@@ -236,7 +236,7 @@ Supported:
 - ✅ Camera and live stream
 - ✅ Panel live view over WebRTC with MPEG-TS fallback, push-to-talk, installer update from the panel
 - ✅ Pet appearance and drinking detection with pet recognition (discern)
-- ✅ Water tank monitoring with alerts
+- ✅ Clean/waste water tank and drinking tray monitoring, missing-part errors and last drain & flush result
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/eversweet-ultra)

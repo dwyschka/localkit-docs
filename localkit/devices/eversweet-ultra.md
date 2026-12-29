@@ -35,7 +35,8 @@ The script downloads all necessary files, places them in the correct directory, 
 - ✅ Panel live view over WebRTC with MPEG-TS fallback and push-to-talk
 - ✅ Pet appearance detection with pet recognition (discern)
 - ✅ Drinking detection (start/over)
-- ✅ Clean/waste water tank monitoring with alerts
+- ✅ Clean/waste water tank and drinking tray monitoring, with alerts and missing-part errors
+- ✅ Last drain & flush timestamp and result
 - ✅ Do-not-disturb schedules for fountain, prompt tone, and alerts
 - ✅ Bluetooth Proxy
 
@@ -45,7 +46,7 @@ These appear as **Button** entities in Home Assistant.
 
 | Name | Technical Name | Description |
 |------|-----------------|-------------|
-| Reset Add Water | `action_add_water_reset` | Clears the add-water reminder |
+| Reset Add Water | `action_add_water_reset` | Ends the block on automatic top-ups after frequent refills (`addWaterFrequent`); sent as the firmware's `add_water_Reset` service |
 | Drain and Flush | `action_drain_and_flush` | Drains the tray and flushes it |
 | Refill | `action_refill` | Starts a refill cycle |
 | Drain | `action_drain` | Drains the water |
@@ -74,6 +75,8 @@ These appear as **Sensor** entities in Home Assistant under the `diagnostic` cat
 | Waste Tank State | `wt_state` | — | Waste water tank state |
 | Add Water State | `add_water_state` | — | Add water (refill) state |
 | Flush State | `flush_state` | — | Flush cycle state |
+| Last Drain and Flush | `last_flush` | — | Timestamp of the last successful drain & flush, from the `flush_over` event |
+| Last Drain and Flush Result | `last_flush_result` | — | Result of the last drain & flush: `ok`, the device's error (`err`), or `error_<result>` |
 | Disinfect State | `disinfect_state` | — | Disinfect cycle state |
 | Disinfect Time | `disinfect_time` | s | Disinfect cycle duration |
 | Next Cube Change in Days | `cube_durability_in_days` | d | Days remaining until the cube should be replaced |
@@ -85,6 +88,9 @@ The `error` sensor reports the most severe active error:
 
 | Code | Meaning |
 |------|---------|
+| `tray_missing` | The drinking tray is not in place |
+| `waste_tank_missing` | The waste water tank is not in place |
+| `clean_tank_missing` | The clean water tank is not in place |
 | `water_tank_empty` | The clean water tank is empty |
 | `wastebin_full` | The waste water tank is full |
 | `valve_error` | Lift valve fault |
@@ -98,11 +104,17 @@ These appear as **Binary Sensor** entities in Home Assistant under the `diagnost
 
 | Name | Technical Name | Device Class | Description |
 |------|-----------------|--------------|-------------|
+| Tray Installed | `tray_installed` | — | `true` when the drinking tray is in place |
 | Clean Water Tank Installed | `clean_water_tank_installed` | — | `true` when the clean water tank is inserted |
+| Waste Water Tank Installed | `waste_tank_installed` | — | `true` when the waste water tank is inserted |
 | Add Water Too Frequent | `add_water_frequent` | problem | `true` when refill cycles happen too frequently |
-| Clean Water Tank Low | `clean_water_lack_light` | problem | `true` when the clean water level is low |
-| Clean Water Tank Empty | `clean_water_empty_light` | problem | `true` when the clean water tank is empty |
-| Waste Water Tank Full | `waste_water_full_light` | problem | `true` when the waste water tank is full |
+| Clean Water Tank Low | `clean_water_lack_light` | problem | `true` when `cwt_state` reports the clean water level as low (`3`) or empty (`2`) |
+| Clean Water Tank Empty | `clean_water_empty_light` | problem | `true` when `cwt_state` reports `2` (empty) |
+| Waste Water Tank Full | `waste_water_full_light` | problem | `true` when `wt_state` reports `2` (full) |
+
+::: info Where the tank sensors get their value
+The **Clean Water Tank** and **Waste Water Tank** problem sensors read the device's own tank states, not the warning-light settings: `cwt_state` is `0` when the tank is fine, `3` when it runs low and `2` when it is empty; `wt_state` is `1` when fine and `2` when the waste tank is full. The three install sensors (`tray_installed`, `clean_water_tank_installed`, `waste_tank_installed`) report whether each part is in place, and a missing part raises `tray_missing`, `clean_tank_missing` or `waste_tank_missing` on the **Error** sensor before any other fault. Every binary sensor of this device publishes `1`/`0`, which is what Home Assistant matches against.
+:::
 
 ## Switches
 
