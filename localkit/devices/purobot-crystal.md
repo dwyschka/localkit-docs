@@ -143,6 +143,10 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 
 Both lists are in seconds and come from the shared option classes (`CleaningIntervalOptions` for `auto_interval_min`, `DelayedCleaningOptions` for `still_time`), so they match the panel dropdowns. `sand_tray_standard_day` is the writable setting; `sand_tray_standard_day_max` is a separate, read-only sensor and not a second value for it.
 
+## Period settings
+
+The period windows (`cameraMultiRange`, `detectMultiRange`, `lightMultiRange`, `toneMultiRange`, `distrubMultiRange`, `lightAssistMultiRange`, `toiletLightAssistMultiRange`, `wifiLightAssistMultiRange`) are stored in the device configuration and are not exposed as Home Assistant entities. The device's multi-config reply uses the saved `cameraMultiRange`, `detectMultiRange`, `lightMultiRange` and `toneMultiRange` values — and sends the saved camera range under `cameraMultiNew` as well — instead of fixed full-day windows. They are not editable in the Crystal form yet; use the PetKit app if you need to change them.
+
 ## Camera Stream
 
 The camera feed can be pulled directly as an **RTSP** stream:

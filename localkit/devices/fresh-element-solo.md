@@ -100,6 +100,14 @@ These appear as **Number** entities in Home Assistant under the `config` categor
 The firmware stores `factor` unchecked: a feeding divides `amount` by it (integer division) into whole portions, and `real_amount` multiplies the portions back. Both steps are skipped when `factor` is `0`, so amounts are then counted in portions unchanged. Set it to your measured portion weight (about 8.9 g on a Fresh Element Solo) so the amounts shown in Home Assistant and the activity log read true. The same value is editable in the device form; the former read-only diagnostic sensor is replaced by this Number entity.
 :::
 
+## Settings without Home Assistant entities
+
+| Setting | Key | Section |
+|---------|-----|---------|
+| Indicator light period | `lightRange` | Settings |
+
+The indicator light period is edited as a single from/till minute pair in the device form and sent to the device in `dev_device_info`. The older `lightMultiRange` key was not part of the Fresh Element Solo device-info path and has been removed.
+
 ## Activity Events
 
 Feeding and errors are published as one **Event** entity per device — `history_event`, shown as *Activity* — with an `event_type` attribute rather than as binary sensors. Feeders fire `dispense` (with `source` and `success` attributes) and `error_start` / `error_over`. See [Activity Events](../overview/homeassistant#activity-events).

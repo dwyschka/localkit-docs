@@ -258,9 +258,9 @@ Each period is edited as one or more from/till minute pairs. `distrubMultiRange`
 
 The three Home Mode overrides use the firmware's own polarity, which is the opposite of what the key names suggest: "On" for the camera or the microphone means *turned off while you are home*. They only take effect while home mode itself is on.
 
-These settings are stored and forwarded to the device but have no Home Assistant entity: `preLive`, `soundEnable`, `volume`, `selectedSound`, `upload`, and `schedule`.
+These settings are stored and forwarded to the device but have no Home Assistant entity: `preLive`, `soundEnable`, `volume`, `selectedSound`, `upload`, and `schedule`. The device's schedule request (`/dev_schedule_get`) is answered with an empty list because Localkit has no schedule editor for it yet.
 
-The camera windows (`cameraMultiRange`, `cameraRangeTable`, `detectMultiRange`) are neither published to Home Assistant nor editable in the panel. Localkit answers the device's multi-config request with a full-day window; the per-day `cameraRangeTable` stays at its default. Use the PetKit app if you need real camera or detection windows.
+The camera windows (`cameraMultiRange`, `cameraRangeTable`, `detectMultiRange`) are neither published to Home Assistant nor editable in the panel. Localkit answers the device's multi-config request with the stored values for the screen, voice, do-not-disturb, camera and detection periods (`lightMultiRange`, `toneMultiRange`, `distrubMultiRange`, `cameraMultiRange`, `detectMultiRange`) instead of fixed full-day windows; the ranges editable in the panel are sent as saved, while the camera and detection windows and the per-day `cameraRangeTable` stay at their stored defaults. Use the PetKit app if you need different camera or detection windows.
 
 The litter and packaging thresholds (`sandSetUseConfig`, `sandFullWeight`, `packageStandard`) are device-internal and not exposed by the vendor app either.
 
