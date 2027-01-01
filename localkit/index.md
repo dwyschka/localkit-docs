@@ -77,7 +77,7 @@ The [Quick Start](/overview/quick-start) walks through it in six steps.
 ## Which PETKIT devices does Localkit support?
 
 - **Litter boxes:** [Pura Max](/devices/pura-max), [Purobot Crystal](/devices/purobot-crystal), [Purobot Max (Beta)](/devices/purobot-max), [Purobot Ultra (Beta)](/devices/purobot-ultra)
-- **Feeders:** [Fresh Element 3 (Beta)](/devices/fresh-element-3), [Fresh Element Solo](/devices/fresh-element-solo), [Yumshare Dual (Gen 2)](/devices/yumshare-dual2), [Yumshare Solo (Gen 1)](/devices/yumshare-solo)
+- **Feeders:** [Fresh Element 3 (Beta)](/devices/fresh-element-3), [Fresh Element Solo](/devices/fresh-element-solo), [Yumshare Dual (Gen 2)](/devices/yumshare-dual2), [Yumshare Solo (Gen 1)](/devices/yumshare-solo), [Yumshare Solo (Gen 2)](/devices/yumshare-solo2)
 - **Water fountains:** [Eversweet Ultra](/devices/eversweet-ultra), and the [W5 fountain](/bluetooth-devices/w5) over Bluetooth
 - **Bluetooth accessories:** the [K3 odor spray](/bluetooth-devices/k3), reached through a nearby PETKIT device
 
