@@ -32,6 +32,7 @@ Contact: support@localkit.io, Discord https://discord.gg/pprJVBsESd
 - [PETKIT Fresh Element 3 (Beta)](https://localkit.io/devices/fresh-element-3)
 - [PETKIT Fresh Element Solo](https://localkit.io/devices/fresh-element-solo)
 - [PETKIT Yumshare Solo (Gen 1)](https://localkit.io/devices/yumshare-solo)
+- [PETKIT Yumshare Solo (Gen 2)](https://localkit.io/devices/yumshare-solo2)
 - [PETKIT Yumshare Dual (Gen 2)](https://localkit.io/devices/yumshare-dual2)
 - [PETKIT Eversweet Ultra](https://localkit.io/devices/eversweet-ultra)
 - [Bluetooth Devices](https://localkit.io/bluetooth-devices/overview): W5 fountain and K3 spray through a PETKIT device as BLE proxy

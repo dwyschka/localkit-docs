@@ -73,7 +73,7 @@ Petkit secures MQTT connections using their own Certificate Authority (CA). Sinc
 ::: details Can I revert to the original firmware?
 Not yet — reverting to the original stock firmware is currently not implemented, but it is planned.
 
-For the embedded Linux models there is an uninstall script for installer version **1.0.0**, at `https://tool.localkit.io/scripts/<type>/1.0.0/uninstall` — the command is on each device page. It removes the files of that version again and restores the original app-run script. Newer installer versions (and `latest`) have no uninstall script yet.
+For most embedded Linux models there is an uninstall script for installer version **1.0.0**, at `https://tool.localkit.io/scripts/<type>/1.0.0/uninstall` — the command is on each device page where one exists. It removes the files of that version again and restores the original app-run script. Newer installer versions (and `latest`) and some models have no uninstall script yet.
 :::
 
 ::: details Do I have to open or solder my device?

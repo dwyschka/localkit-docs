@@ -16,7 +16,7 @@ The proxy device forwards the BLE data to Localkit over MQTT. Localkit decodes t
 
 ## Requirements
 
-- At least one WiFi-capable Petkit device configured in Localkit acting as the BLE proxy. Every supported WiFi device can act as a proxy: Pura Max, Fresh Element 3, Fresh Element Solo, Yumshare Dual, Yumshare Solo, Purobot Crystal, Purobot Max, Purobot Ultra and Eversweet Ultra.
+- At least one WiFi-capable Petkit device configured in Localkit acting as the BLE proxy. Every supported WiFi device can act as a proxy: Pura Max, Fresh Element 3, Fresh Element Solo, Yumshare Dual, Yumshare Solo (Gen 1 and Gen 2), Purobot Crystal, Purobot Max, Purobot Ultra and Eversweet Ultra.
 - The BLE device must be **within Bluetooth range** of the proxy device.
 - The BLE device must be **linked** to the proxy in Localkit (set via the device's Link With setting).
 - The proxy polls the BLE device for status at a configurable **interval** (minutes, minimum 10, default 240). For the W5 you can also press **Refresh Device Data** to request an immediate update.

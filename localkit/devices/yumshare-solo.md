@@ -9,6 +9,10 @@ description: "Run the PETKIT Yumshare Solo camera feeder locally with Localkit: 
 
 The Petkit Yumshare Solo is an automatic pet feeder with a built-in camera. In addition to scheduled feeding, it provides live video streaming, motion detection, pet detection, and eating detection. Localkit exposes all these features as Home Assistant entities via MQTT.
 
+::: tip Looking for the Gen 2?
+This page covers the first generation (Ingenic). The AX620Q/Axera based second generation is documented on [Yumshare Solo (Gen 2)](./yumshare-solo2).
+:::
+
 ## Installation
 
 Localkit is installed through the **Provisioning** entry in the Web UI navigation — the device does **not** have to be opened for this. Put it into pairing mode, pick it in the Bluetooth chooser and hand it your WiFi credentials, this server's address and its timezone. Once provisioning has succeeded, the device's built-in telnetd is running without you touching it, and the wizard offers to run the install script on the device, provided an install step has been configured.

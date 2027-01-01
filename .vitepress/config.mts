@@ -227,6 +227,7 @@ export default defineConfig({
               { text: 'PETKIT Fresh Element Solo', link: '/devices/fresh-element-solo' },
               { text: 'PETKIT Yumshare Dual (Gen 2)', link: '/devices/yumshare-dual2' },
               { text: 'PETKIT Yumshare Solo (Gen 1)', link: '/devices/yumshare-solo' },
+              { text: 'PETKIT Yumshare Solo (Gen 2)', link: '/devices/yumshare-solo2' },
             ]
           },
           {

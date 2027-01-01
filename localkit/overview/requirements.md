@@ -29,7 +29,7 @@ The device MQTT subdomain (`*.iot-as-mqtt.eu-central-1.aliyuncs.com`) has to res
 
 ### Hardware
 
-No extra hardware is needed. Every device gets its modified firmware over the network: the ESP32 models by OTA, the embedded Linux models (Yumshare Solo, Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) after [Bluetooth provisioning](./provisioning) over telnet — no opening the device, no soldering.
+No extra hardware is needed. Every device gets its modified firmware over the network: the ESP32 models by OTA, the embedded Linux models (Yumshare Solo Gen 1 and Gen 2, Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra) after [Bluetooth provisioning](./provisioning) over telnet — no opening the device, no soldering.
 
 ::: info Only if the firmware update fails
 A soldering iron, an FTDI adapter and a serial terminal are only needed when the firmware update does not go through and the device has to be reached over its serial port instead — see [Physical Access](../devices/yumshare-solo#physical-access) on the Yumshare Solo page.

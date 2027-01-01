@@ -8,7 +8,7 @@ description: "Which PETKIT feeders, litter boxes and water fountains run locally
 Currently, a growing set of Petkit devices is supported. Each device requires a separate implementation.
 
 ::: info
-ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Solo, Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra). Serial access is only the fallback if that fails.
+ESP32-based devices support firmware updates over the air (OTA). Embedded Linux devices (Ingenic/Axera) do not support OTA — they are declouded over telnet (Yumshare Solo Gen 1 and Gen 2, Yumshare Dual Gen2, Purobot Crystal, Purobot Max, Purobot Ultra, Eversweet Ultra). Serial access is only the fallback if that fails.
 
 Every model is set up through **Provisioning** in the Web UI: the device gets its WiFi credentials and this server's address over Bluetooth, and the answer to its heartbeat starts the built-in `telnetd`. See each device page for its install script.
 
@@ -134,6 +134,32 @@ Supported:
 - ✅ Bluetooth Proxy
 
 [Full documentation →](./devices/yumshare-solo)
+
+---
+
+## PETKIT Yumshare Solo Gen 2 (Axera / Embedded Linux)
+
+::: warning
+No OTA support. To enable local control, provision the device over Bluetooth and run the `d4h2` install script over telnet — no soldering or opening the device required.
+:::
+
+Second generation of the Yumshare Solo camera feeder on an Axera AX620Q SoC, with a built-in camera, microphone, and AI-based pet and eating detection. Localkit recognises it automatically from the Gen 2 sign-up and switches to the `d4h2` installer.
+
+Supported:
+- ✅ Manual feed trigger
+- ✅ Feeding schedules
+- ✅ Camera, microphone, night vision
+- ✅ Panel live view over WebRTC with MPEG-TS fallback, push-to-talk, installer update from the panel
+- ✅ Motion, pet visit, and eating detection
+- ✅ Move and pet tracking
+- ✅ Vomit detection and time-lapse video
+- ✅ Adjustable detection sensitivity and tracker settings
+- ✅ Volume control
+- ✅ Editable calibration factor
+- ✅ Desiccant tracking
+- ✅ Bluetooth Proxy
+
+[Full documentation →](./devices/yumshare-solo2)
 
 ---
 
