@@ -73,10 +73,11 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "localkit:dev": "vitepress dev",
-    "localkit:build": "vitepress build",
-    "localkit:preview": "vitepress preview"
+    "localkit:build": "sh scripts/build.sh",
+    "localkit:preview": "vitepress preview",
+    "build": "sh scripts/build.sh"
   },
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "Documentation site for Localkit, the self-hosted server for PETKIT devices: https://localkit.io"
 }

@@ -1,8 +1,9 @@
 ---
+title: "PETKIT Purobot Crystal Without the Cloud"
 description: "Run the PETKIT Purobot Crystal litter box locally with Localkit: camera, live view, health data and Home Assistant entities, without the cloud."
 ---
 
-# Petkit Purobot Crystal
+# PETKIT Purobot Crystal
 
 The Petkit Purobot Crystal is a self-cleaning litter box for **crystal litter** with a built-in camera, a deodorizing spray unit, and health monitoring features. Localkit exposes its full feature set as Home Assistant entities via MQTT.
 
@@ -141,6 +142,10 @@ These appear as **Select** entities in Home Assistant under the `config` categor
 | Delayed Cleaning | `still_time` | 0, 30, 60, 300, 600, 900, 1200, 1800, 2400, 3000, 3600 | 1200 | Wait time after a visit before cleaning starts |
 
 Both lists are in seconds and come from the shared option classes (`CleaningIntervalOptions` for `auto_interval_min`, `DelayedCleaningOptions` for `still_time`), so they match the panel dropdowns. `sand_tray_standard_day` is the writable setting; `sand_tray_standard_day_max` is a separate, read-only sensor and not a second value for it.
+
+## Period settings
+
+The period windows (`cameraMultiRange`, `detectMultiRange`, `lightMultiRange`, `toneMultiRange`, `distrubMultiRange`, `lightAssistMultiRange`, `toiletLightAssistMultiRange`, `wifiLightAssistMultiRange`) are stored in the device configuration and are not exposed as Home Assistant entities. The device's multi-config reply uses the saved `cameraMultiRange`, `detectMultiRange`, `lightMultiRange` and `toneMultiRange` values — and sends the saved camera range under `cameraMultiNew` as well — instead of fixed full-day windows. They are not editable in the Crystal form yet; use the PetKit app if you need to change them.
 
 ## Camera Stream
 

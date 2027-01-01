@@ -1,8 +1,9 @@
 ---
+title: "PETKIT Eversweet Ultra Without the Cloud"
 description: "Run the PETKIT Eversweet Ultra fountain locally with Localkit: camera, water change, heater, filter and Home Assistant entities, without the cloud."
 ---
 
-# Petkit Eversweet Ultra
+# PETKIT Eversweet Ultra
 
 The Petkit Eversweet Ultra is a smart water fountain with a built-in camera, automatic water change (drain & refill), a heater, separate clean and waste water tanks, and a replaceable filter **cube**. Localkit exposes its full feature set as Home Assistant entities via MQTT.
 

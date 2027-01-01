@@ -1,8 +1,21 @@
 ---
-description: "What changed in each Localkit release and in the current beta."
+title: "Release Notes and Changelog"
+description: "Release notes for every Localkit version and the current beta: new features, supported devices, breaking changes and upgrade notes."
 ---
 
 # Changelog
+
+## Unreleased (beta)
+
+*The version number and release date of this section are not decided yet.*
+
+### Fixes
+
+- **Trusted reverse proxies (#138):** `LOCALKIT_TRUSTED_PROXIES` is applied once the configuration is loaded, so `X-Forwarded-Proto: https` from a trusted proxy is honoured. Behind a TLS-terminating reverse proxy the panel no longer redirects to itself in a loop, and asset URLs use `https://`.
+- **Pura Max:** **Lightning Stop** now sends the end action (`end_action` 7) instead of starting the spray again. `dev_device_info` uses the stored do-not-disturb and light periods instead of fixed values, reports the configured `sandSaving` flag, and exposes the new **Scheduled Deodorizing** switch (`fixed_time_refresh`). The misspelled `disturbRage` field is gone in favour of `disturbRange`.
+- **Fresh Element Solo:** the indicator light period is edited and sent as `lightRange` throughout (the unused `lightMultiRange` setting is gone), so panel changes reach the device and `dev_device_info`.
+- **Purobot Ultra / Crystal:** the multi-config response uses the saved period settings instead of fixed 00:00–24:00 windows and the firmware keys (`cameraMultiRange`, `distrubMultiRange`, plus `cameraMultiNew` on the Crystal).
+- **Litter boxes:** a schedule request without a stored schedule answers with an empty list instead of placeholder times (07:40, 11:40, 16:40).
 
 ## 1.4.0 — December 28, 2026
 

@@ -1,5 +1,6 @@
 ---
-description: "The people behind Localkit, the local server for PETKIT devices."
+title: "Credits and Contributors"
+description: "The maintainer and contributors behind Localkit, the self-hosted server for PETKIT devices, and what each of them contributed."
 ---
 
 # Credits

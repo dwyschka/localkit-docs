@@ -1,8 +1,9 @@
 ---
+title: "PETKIT Pura Max Without the Cloud"
 description: "Run the PETKIT Pura Max litter box locally with Localkit: cleaning, deodorizing, OTA and Home Assistant entities, without the cloud."
 ---
 
-# Petkit Pura Max
+# PETKIT Pura Max
 
 ![Petkit Pura Max](../public/petkit-pura-max.webp)
 
@@ -93,6 +94,7 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 | Disable auto cleaning for light weight | `underweight` | Off | Skips auto cleaning if the detected weight is below **Minimum Weight** |
 | Kitten Protection | `kitten` | Off | Extends the wait time before cleaning to protect kittens that may re-enter the box |
 | Litter-saving Mode | `sand_saving` | Off | Adjusts the cycle to use less litter |
+| Scheduled Deodorizing | `fixed_time_refresh` | Off | Enables the cloud-managed deodorizing schedule; the schedule rows themselves are managed by the PetKit app |
 | Remove Sand | `remove_sand` | On | Firmware flag; the panel notes the meaning is unconfirmed |
 | Do not disturb | `disturb_mode` | Off | Suppresses automatic cleaning during the configured quiet hours |
 | Deep Cleaning | `deep_clean` | Off | Runs a more thorough cleaning cycle |

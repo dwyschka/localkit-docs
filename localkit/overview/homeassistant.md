@@ -1,5 +1,5 @@
 ---
-title: "Home Assistant Integration"
+title: "PETKIT in Home Assistant over MQTT"
 description: "Bring PETKIT devices into Home Assistant without the cloud: Localkit publishes MQTT discovery, so every state and control becomes a native entity."
 ---
 

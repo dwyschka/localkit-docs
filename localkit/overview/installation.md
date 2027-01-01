@@ -22,10 +22,10 @@ Since the devices connect on fixed, well-known ports (e.g. 443 for MQTT), port r
 :::
 
 ::: tip Image tags
-`:main` is the released image. `:beta` tracks the `beta` branch and contains the features this documentation describes, including Bluetooth provisioning and the new devices; it is built from every push, like a tag named after any other branch.
+`:main` is the latest release and contains everything this documentation describes, Bluetooth provisioning included. `:beta` tracks the `beta` branch and is built from every push, so new features and devices arrive there before a release; the [changelog](./changelog) lists what each release brought.
 :::
 
-The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is **generated on first start** and kept in the storage volume (`storage/app/private/certs/server.crt` and `server.key`). Every installation therefore has its own certificate and browsers warn once; or put your own certificate in front of the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard and push-to-talk need a secure page. The panel therefore **redirects from HTTP to HTTPS**; the device API is never redirected, because the devices only speak plain HTTP. With the compose file below, the container owns ports 80 and 443 on its own IP and nothing has to be set. When you publish the two on other ports instead (the development `docker-compose.yml` in the repository maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` to the published https port, and `LOCALKIT_HTTPS_REDIRECT=false` keeps only the hint without redirecting — see [Web UI](./web-ui#https-hint).
+The image serves the Web UI over **HTTP on port 80** and **HTTPS on port 443**, with a self-signed certificate that is **generated on first start** and kept in the storage volume (`storage/app/private/certs/server.crt` and `server.key`). Every installation therefore has its own certificate and browsers warn once; or put your own certificate in front of the container. HTTPS is not optional decoration: the [Bluetooth provisioning](./provisioning) wizard and push-to-talk need a secure page. The panel therefore **redirects from HTTP to HTTPS**; the device API is never redirected, because the devices only speak plain HTTP. With the compose file below, the container owns ports 80 and 443 on its own IP and nothing has to be set. When you publish the two on other ports instead (the development `docker-compose.yml` in the repository maps `8080:80` and `8081:443`), set `LOCALKIT_HTTPS_PORT` to the published https port, and `LOCALKIT_HTTPS_REDIRECT=false` keeps only the hint without redirecting — see [Web UI](./web-ui#https-hint). Behind your own reverse proxy that terminates TLS, set `LOCALKIT_TRUSTED_PROXIES` to the proxy address so Localkit trusts its `X-Forwarded-Proto` header and does not redirect in a loop.
 
 It also bundles **ffmpeg**, which the camera thumbnails and the live view need. Three long-running services come with it: `localkit-listen` (receives the devices' MQTT traffic) and `localkit-scheduler` (runs the daily cleanup schedule) start on boot, while `localkit-homeassistant` (publishes discovery and subscribes to the command topics) is only started when the integration is enabled under **System → Configuration → Integrations** — see [Home Assistant](./homeassistant#enable).
 
@@ -182,7 +182,7 @@ docker compose exec localkit php artisan make:filament-user
 ```
 :::
 
-Then visit the Web UI — you should be logged in automatically. The panel's own settings — Home Assistant, the device defaults, camera and storage — live under **System → Configuration**, see [System Configuration](./configuration).
+Then open the Web UI and log in with that user. To skip the login screen on a network you trust, see *What is BYPASS_AUTH?* in the [FAQ](./faq). The panel's own settings — Home Assistant, the device defaults, camera and storage — live under **System → Configuration**, see [System Configuration](./configuration).
 
 ### Verify Devices
 

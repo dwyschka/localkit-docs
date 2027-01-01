@@ -1,8 +1,9 @@
 ---
-description: "Run the PETKIT Yumshare Solo camera feeder locally with Localkit: feeding, live view with talk back, pet detection and Home Assistant, cloudfree."
+title: "PETKIT Yumshare Solo (Gen 1) Without the Cloud"
+description: "Run the PETKIT Yumshare Solo camera feeder locally with Localkit: feeding, live view with talk back, pet detection and Home Assistant, cloud-free."
 ---
 
-# Petkit Yumshare Solo (Gen 1)
+# PETKIT Yumshare Solo (Gen 1)
 
 ![Petkit Yumshare Solo](../public/yumshare-solo.png)
 
@@ -201,7 +202,7 @@ To access the device over serial:
 
 ### Soldering
 
-![Main PCB of the Yumshare Solo](../public/yumshare-pcb.png)
+![Main PCB of the Yumshare Solo](../public/yumshare-pcb.webp)
 
 The main PCB is located behind the camera. The back piece of the camera needs to be unscrewed to access the board. The connector is not soldered, and the PCB is coated. You need to scratch the coating off, or remove it with acetone.
 

@@ -1,4 +1,5 @@
 ---
+title: "Web UI: Device Cards, Live View and Logs"
 description: "The Localkit web panel: device cards, camera live view, activities, logs, services, updates and the HTTPS redirect."
 ---
 
@@ -10,7 +11,7 @@ The Localkit Web UI is dark only and shows the Localkit logo in the top bar. It 
 
 The panel redirects every page opened over plain HTTP to the same page over `https://`, with the port described below; `LOCALKIT_HTTPS_REDIRECT=false` turns the redirect off and leaves the hint. The device API is never redirected. The container serves HTTP and HTTPS side by side with a self-signed certificate generated on first start and kept in the storage volume. When the panel is opened over plain HTTP, a banner at the top of every page — including the login page — offers the same page over `https://`: the current path and query are kept, and the host is whichever one you reached the panel by. It is not shown over HTTPS, on a loopback address (`localhost`, `127.0.0.1`, `::1`), or when the hint is switched off. Dismissing it is remembered in the session only, so it comes back once the session has expired; a form post dismisses it and returns to the page it was shown on.
 
-The port is configurable because the shipped `docker-compose.yml` publishes HTTP and HTTPS on different ports (`8080:80` and `8081:443`), so a plain scheme swap would hit the HTTP port with a TLS handshake. `LOCALKIT_HTTPS_PORT` sets the port the link carries and that file sets it to `8081`; `0` drops the hint, and unset keeps a non-standard request port while omitting it at 80/443. Behind another reverse proxy that terminates TLS, set `LOCALKIT_TRUSTED_PROXIES` so the panel trusts the proxy's `X-Forwarded-*` headers and knows the connection is already encrypted — by default no proxy is trusted.
+The port is configurable because the shipped `docker-compose.yml` publishes HTTP and HTTPS on different ports (`8080:80` and `8081:443`), so a plain scheme swap would hit the HTTP port with a TLS handshake. `LOCALKIT_HTTPS_PORT` sets the port the link carries and that file sets it to `8081`; `0` drops the hint, and unset keeps a non-standard request port while omitting it at 80/443. Behind another reverse proxy that terminates TLS, set `LOCALKIT_TRUSTED_PROXIES` to the proxy's address, a CIDR range, or a comma-separated list (`*` trusts the calling address) so the panel trusts the proxy's `X-Forwarded-*` headers, knows the connection is already encrypted, and uses `https://` for asset URLs instead of redirecting to itself. By default no proxy is trusted and `X-Forwarded-Proto: https` is ignored, so the redirect loops when a proxy always forwards plain HTTP to Localkit.
 
 ## Devices
 

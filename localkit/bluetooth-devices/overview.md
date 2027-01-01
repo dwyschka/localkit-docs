@@ -1,5 +1,5 @@
 ---
-title: "Bluetooth Devices"
+title: "PETKIT Bluetooth Devices: W5 and K3"
 description: "How Localkit reaches PETKIT Bluetooth devices like the W5 fountain and the K3 spray through a nearby PETKIT device acting as a BLE proxy."
 ---
 

@@ -1,8 +1,9 @@
 ---
-description: "Run the PETKIT Yumshare Dual camera feeder locally with Localkit: two hoppers, live view with talk back, pet detection and Home Assistant, cloudfree."
+title: "PETKIT Yumshare Dual (Gen 2) Without the Cloud"
+description: "Run the PETKIT Yumshare Dual camera feeder locally with Localkit: two hoppers, live view with talk back, pet detection and Home Assistant, cloud-free."
 ---
 
-# Petkit Yumshare Dual (Gen 2)
+# PETKIT Yumshare Dual (Gen 2)
 
 The Petkit Yumshare Dual is an automatic pet feeder with **two food hoppers** and a built-in camera. Each feeding — manual or scheduled — can mix food from both hoppers independently. In addition to scheduled feeding, it provides live video streaming, motion detection, pet recognition, and eating detection. Localkit exposes all these features as Home Assistant entities via MQTT.
 

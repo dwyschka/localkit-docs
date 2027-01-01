@@ -19,7 +19,7 @@ Camera models get a **panel live view** in the device edit page — WebRTC first
 The telnet models above are set up with **[Bluetooth Provisioning](./overview/provisioning)** straight from the panel: the device gets your WiFi credentials and this server's address over Bluetooth, and Localkit starts its built-in telnetd for you, so you only log in over telnet and run the install script. See [Yumshare Solo](./devices/yumshare-solo#physical-access) for the one model where serial access is still documented as the fallback.
 :::
 
-## Petkit Pura Max (ESP32)
+## PETKIT Pura Max (ESP32)
 
 ![Petkit Pura Max](./public/petkit-pura-max.webp)
 
@@ -41,7 +41,7 @@ Supported:
 
 ---
 
-## Petkit Fresh Element Solo (ESP32)
+## PETKIT Fresh Element Solo (ESP32)
 
 ![Petkit Fresh Element Solo](./public/petkit-elements-solo.png)
 
@@ -61,7 +61,7 @@ Supported:
 
 ---
 
-## Petkit Fresh Element 3 (ESP32)
+## PETKIT Fresh Element 3 (ESP32)
 
 ![Petkit Fresh Element 3](./public/fresh-element-3.png)
 
@@ -86,7 +86,7 @@ Supported:
 
 ---
 
-## Petkit Yumshare Dual Gen2 (Axera / Embedded Linux)
+## PETKIT Yumshare Dual Gen2 (Axera / Embedded Linux)
 
 ::: warning
 No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
@@ -111,7 +111,7 @@ Supported:
 
 ---
 
-## Petkit Yumshare Solo (Ingenic / Embedded Linux)
+## PETKIT Yumshare Solo (Ingenic / Embedded Linux)
 
 ![Petkit Yumshare Solo](./public/yumshare-solo.png)
 
@@ -137,7 +137,7 @@ Supported:
 
 ---
 
-## Petkit Purobot Crystal (Ingenic / Embedded Linux)
+## PETKIT Purobot Crystal (Ingenic / Embedded Linux)
 
 ::: warning
 No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
@@ -161,7 +161,7 @@ Supported:
 
 ---
 
-## Petkit Purobot Max (Ingenic / Embedded Linux)
+## PETKIT Purobot Max (Ingenic / Embedded Linux)
 
 ::: warning
 No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
@@ -190,7 +190,7 @@ Supported:
 
 ---
 
-## Petkit Purobot Ultra (Ingenic / Embedded Linux)
+## PETKIT Purobot Ultra (Ingenic / Embedded Linux)
 
 ::: warning
 No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
@@ -219,7 +219,7 @@ Supported:
 
 ---
 
-## Petkit Eversweet Ultra (Ingenic / Embedded Linux)
+## PETKIT Eversweet Ultra (Ingenic / Embedded Linux)
 
 ::: warning
 No OTA support. To enable local control, access the device over telnet — no soldering or opening the device required.
