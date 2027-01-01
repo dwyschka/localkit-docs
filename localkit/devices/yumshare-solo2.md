@@ -52,6 +52,7 @@ The device card and the edit page header also offer an **Update** action that in
 - ✅ Night vision
 - ✅ Microphone
 - ✅ Food level warning
+- ✅ Feed completion sound
 - ✅ Editable calibration factor
 - ✅ Desiccant tracking
 - ✅ Volume control
@@ -141,6 +142,7 @@ These appear as **Switch** entities in Home Assistant under the `config` categor
 | Do Not Disturb | `tone_mode` | Off | Suppresses sounds during the quiet period |
 | Voice for Food Dispensing | `sound_enable` | Off | Plays a voice prompt when food is dispensed |
 | Voice Prompt | `system_sound_enable` | Off | Enables system voice guidance and status announcements |
+| Feed Completion Sound | `feed_sound` | On | Plays a sound when a food dispense completes |
 | Pet Tracking | `smart_frame` | On | Highlights the pet in the camera view |
 | Vomit Detection | `vomit_detection` | Off | Enables AI-based vomit detection |
 | Time Lapse Video | `lapse_video` | Off | Enables time-lapse recording |
