@@ -27,6 +27,14 @@ wget -qO- http://tool.localkit.io/scripts/d4h2/latest/install | sh
 
 The `d4h2` installer is published as version **1.0.0**, which is also `latest`. The script downloads all necessary files, patches the Localkit CA certificate into the device's `ctrl`, installs `raptor` (`rwd`, `rpd`, `rsd`, `rac`, `ringdump`) for the camera and live view, places everything under `/opt/localkit` and reboots the device to activate the changes.
 
+To remove Localkit again:
+
+```shell
+wget -qO- http://tool.localkit.io/scripts/d4h2/1.0.0/uninstall | sh
+```
+
+The uninstall script stops the raptor daemons, unmounts the patched `ctrl` and CA certificate bind mounts, restores the stock boot path, removes `/opt/localkit` and reboots the device. The API and DNS entries in `/opt/user.conf` are left unchanged.
+
 The device card and the edit page header also offer an **Update** action that installs the latest `d4h2` installer over telnet — see [Updates](../overview/web-ui#updates).
 
 ## Supported Features
